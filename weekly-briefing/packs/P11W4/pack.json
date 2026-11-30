@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "week": "P11W4",
- "build": "20261126031036",
- "buildRequest": "20261125-d8-rev4",
+ "build": "20261130141214",
+ "buildRequest": "20261130-d8-rev5",
  "district": "D8",
  "title": "Period 11 · Week 4",
  "dueAt": "2026-11-30T06:00:00-08:00",
@@ -52,7 +52,7 @@
    ]
   }
  ],
- "totalSeconds": 460.4,
+ "totalSeconds": 450.8,
  "questionCount": 16,
  "stops": [
   {
@@ -97,9 +97,9 @@
    "title": "Snack Nuts",
    "frame": "frames/f03.webp",
    "audio": "audio/a03.m4a",
-   "seconds": 56.08,
-   "narration": "Snack Nuts is the big set this week, four hours, and it is a flow change. Today the Our Brand canisters sit on shelves two, three, and four. They come off shelf four and stay on shelves two and three only, and shelf four goes to the new items. Trail mix reorganizes into two vertical ribbons: one of mainstream trail mix, and one of Natural trail mix and nut items. Multipacks move toward the bottom of whichever ribbon they belong to. Several new brands arrive, so set from the strips and not from memory. The mapping for your store is in this week's Dump Bin, under Mapping by Store. Snack Nuts is on the sign-off at thirty-one, two one five, three nine one, four five nine, and six five eight. Any other store in the district does not have it this week. One store callout. At two one five, the Packaged Bulk set next door gives up four feet to Snack Nuts, with shelf moves on both sets. Pull the mapping before touching either one.",
-   "words": 175,
+   "seconds": 54.48,
+   "narration": "Snack Nuts is the big set this week, four hours, and it is a flow change. Today the Our Brand canisters sit on shelves two, three, and four. They come off shelf four and stay on shelves two and three only, and shelf four goes to the new items. Trail mix reorganizes into two vertical ribbons: one of mainstream trail mix, and one of Natural trail mix and nut items. Multipacks move toward the bottom of whichever ribbon they belong to. Several new brands arrive, so set from the strips and not from memory. The mapping for your store is in this week's Dump Bin, under Mapping by Store. Snack Nuts is on the sign-off at the stores on screen. Any other store in the district does not have it this week. One store callout. At two one five, the Packaged Bulk set next door gives up four feet to Snack Nuts, with shelf moves on both sets. Pull the mapping before touching either one.",
+   "words": 165,
    "checkpoint": [
     {
      "id": "q02",
@@ -220,9 +220,9 @@
    "title": "Bird Seed and New Items",
    "frame": "frames/f06.webp",
    "audio": "audio/a06.m4a",
-   "seconds": 34.32,
-   "narration": "Wild Bird Seed runs at twenty-three, thirty-one, fifty-three, and three nine one this week. It is a one-hour update with full strips, and it changes departments on paper. The planogram moves from department zero one to department zero three, so look for it under zero three. The bird seed has not moved; the paperwork has. Its mapping is in the Dump Bin with the Snack Nuts mapping. Then four one-hour new item sets: Condiments and Sauces, Dishwasher Detergent, Feminine Hygiene, and Adult Nutrition. The Feminine Hygiene mapping is in the Dump Bin as well.",
-   "words": 94,
+   "seconds": 32.48,
+   "narration": "Wild Bird Seed runs at the stores on screen this week. It is a one-hour update with full strips, and it changes departments on paper. The planogram moves from department zero one to department zero three, so look for it under zero three. The bird seed has not moved; the paperwork has. Its mapping is in the Dump Bin with the Snack Nuts mapping. Then four one-hour new item sets: Condiments and Sauces, Dishwasher Detergent, Feminine Hygiene, and Adult Nutrition. The Feminine Hygiene mapping is in the Dump Bin as well.",
+   "words": 91,
    "checkpoint": [
     {
      "id": "q09",
@@ -365,9 +365,9 @@
    "title": "Looking Ahead",
    "frame": "frames/f10.webp",
    "audio": "audio/a10.m4a",
-   "seconds": 65.92,
-   "narration": "Looking ahead. Period twelve, week one, is twenty hours. Yogurt is eight of them, an update that runs cold, with high protein items, yogurt drinks, and multipacks picking up space from Kids and Natural items. In this district, twenty-three, fifty-three, two one five, three nine one, and six five eight get store-specific planograms, with a reflow and shelf moves, and slight shelf height changes are possible. Peanut Butter and Jelly is three hours of new items. On Frozen Breakfast, four five nine picks up the Kodiak assortment and gets update strips. On Salty Snacks, the limited edition Doritos Lemon Pepper goes on the planogram. The rest are one-hour new item sets. Three stores have a refrigerated beverage call-down that week, for awareness only: six eight two on Monday, December seventh, fifty-three on Tuesday the eighth, and twenty-eight on Wednesday the ninth, all at six in the morning. If call-down materials show up in your Vestcom box before then, label them and keep them on the Compass cart. After that, Period twelve, weeks two, three, and four carry no new sets.",
-   "words": 180,
+   "seconds": 59.76,
+   "narration": "Looking ahead. Period twelve, week one, is twenty hours. Yogurt is eight of them, an update that runs cold, with high protein items, yogurt drinks, and multipacks picking up space from Kids and Natural items. In this district, the stores on screen get store-specific planograms, with a reflow and shelf moves, and slight shelf height changes are possible. Peanut Butter and Jelly is three hours of new items. On Frozen Breakfast, four five nine picks up the Kodiak assortment and gets update strips. On Salty Snacks, the limited edition Doritos Lemon Pepper goes on the planogram. The rest are one-hour new item sets. Three stores have a refrigerated beverage call-down that week, for awareness only. The stores and dates are on screen, Monday through Wednesday, all at six in the morning. If call-down materials show up in your Vestcom box before then, label them and keep them on the Compass cart. After that, Period twelve, weeks two, three, and four carry no new sets.",
+   "words": 164,
    "checkpoint": [
     {
      "id": "q16",
