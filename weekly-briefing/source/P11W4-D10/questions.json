@@ -128,12 +128,12 @@
   "q": "Where do you get the planograms for the Specialty Bath peg sets?",
   "options": [
    "In the Vestcom box",
-   "In this week's Dump Bin, in the Specialty Bath Peg POGs folder",
+   "In your email, or by requesting them from me",
    "On the Kompass cart",
    "There are none; skip the peg sets"
   ],
   "correct": 1,
-  "explain": "The peg planograms were not ordered with the strips. They are in this week's Dump Bin, one file per store. Do not skip the peg sets."
+  "explain": "The peg planograms were not ordered with the strips. They are in your email. Request them from me if they are not. Do not skip the peg sets."
  },
  {
   "id": "q11",
