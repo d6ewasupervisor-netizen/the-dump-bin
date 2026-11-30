@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "week": "P11W4-D6",
- "build": "20261126032117",
- "buildRequest": "20261125-d6-rev4",
+ "build": "20261130142201",
+ "buildRequest": "20261130-d6-rev5",
  "district": "D6",
  "title": "Period 11 · Week 4",
  "dueAt": "2026-11-30T06:00:00-08:00",
@@ -53,7 +53,7 @@
    ]
   }
  ],
- "totalSeconds": 478.9,
+ "totalSeconds": 466.2,
  "questionCount": 17,
  "stops": [
   {
@@ -98,9 +98,9 @@
    "title": "Snack Nuts",
    "frame": "frames/f03.webp",
    "audio": "audio/a03.m4a",
-   "seconds": 49.04,
-   "narration": "Snack Nuts is the big set this week, four hours, and it is a flow change. Today the Our Brand canisters sit on shelves two, three, and four. They come off shelf four and stay on shelves two and three only, and shelf four goes to the new items. Trail mix reorganizes into two vertical ribbons: one of mainstream trail mix, and one of Natural trail mix and nut items. Multipacks move toward the bottom of whichever ribbon they belong to. Several new brands arrive, so set from the strips and not from memory. The mapping for your store is in this week's Dump Bin, under Mapping by Store. Snack Nuts is on the sign-off at forty-nine, one six three, two eight six, three five one, and six five seven. Any other store in the district does not have it this week.",
-   "words": 142,
+   "seconds": 42.8,
+   "narration": "Snack Nuts is the big set this week, four hours, and it is a flow change. Today the Our Brand canisters sit on shelves two, three, and four. They come off shelf four and stay on shelves two and three only, and shelf four goes to the new items. Trail mix reorganizes into two vertical ribbons: one of mainstream trail mix, and one of Natural trail mix and nut items. Multipacks move toward the bottom of whichever ribbon they belong to. Several new brands arrive, so set from the strips and not from memory. The mapping for your store is in this week's Dump Bin, under Mapping by Store. Snack Nuts is on the sign-off at the stores on screen. Any other store in the district does not have it this week.",
+   "words": 132,
    "checkpoint": [
     {
      "id": "q02",
@@ -221,9 +221,9 @@
    "title": "Bird Seed and New Items",
    "frame": "frames/f06.webp",
    "audio": "audio/a06.m4a",
-   "seconds": 33.76,
-   "narration": "Wild Bird Seed runs at forty-nine, one six three, and six five four this week. It is a one-hour update with full strips, and it changes departments on paper. The planogram moves from department zero one to department zero three, so look for it under zero three. The bird seed has not moved; the paperwork has. Its mapping is in the Dump Bin with the Snack Nuts mapping. Then four one-hour new item sets: Condiments and Sauces, Dishwasher Detergent, Feminine Hygiene, and Adult Nutrition. The Feminine Hygiene mapping is in the Dump Bin as well.",
-   "words": 95,
+   "seconds": 32.48,
+   "narration": "Wild Bird Seed runs at the stores on screen this week. It is a one-hour update with full strips, and it changes departments on paper. The planogram moves from department zero one to department zero three, so look for it under zero three. The bird seed has not moved; the paperwork has. Its mapping is in the Dump Bin with the Snack Nuts mapping. Then four one-hour new item sets: Condiments and Sauces, Dishwasher Detergent, Feminine Hygiene, and Adult Nutrition. The Feminine Hygiene mapping is in the Dump Bin as well.",
+   "words": 91,
    "checkpoint": [
     {
      "id": "q09",
@@ -395,9 +395,9 @@
    "title": "Looking Ahead",
    "frame": "frames/f11.webp",
    "audio": "audio/a11.m4a",
-   "seconds": 54.8,
-   "narration": "Looking ahead. Period twelve, week one, is twenty hours. Yogurt is eight of them for every store that did not run the test, an update that runs cold, with high protein items, yogurt drinks, and multipacks picking up space from Kids and Natural items. In this district, forty-nine, one six three, two one four, two eight six, three five one, four eight six, six five two, and six five seven get store-specific planograms, with a reflow and shelf moves, and slight shelf height changes are possible. Peanut Butter and Jelly is three hours of new items. On Natural Foods Water, if the mapping looks off at one six three, check it against the L-T-O Single Serve Beverage store list. On Salty Snacks, the limited edition Doritos Lemon Pepper goes on the planogram. The rest are one-hour new item sets. After that, Period twelve, weeks two, three, and four carry no new sets.",
-   "words": 152,
+   "seconds": 49.68,
+   "narration": "Looking ahead. Period twelve, week one, is twenty hours. Yogurt is eight of them for every store that did not run the test, an update that runs cold, with high protein items, yogurt drinks, and multipacks picking up space from Kids and Natural items. In this district, the stores on screen get store-specific planograms, with a reflow and shelf moves, and slight shelf height changes are possible. Peanut Butter and Jelly is three hours of new items. On Natural Foods Water, if the mapping looks off at one six three, check it against the L-T-O Single Serve Beverage store list. On Salty Snacks, the limited edition Doritos Lemon Pepper goes on the planogram. The rest are one-hour new item sets. After that, Period twelve, weeks two, three, and four carry no new sets.",
+   "words": 133,
    "checkpoint": [
     {
      "id": "q17",
