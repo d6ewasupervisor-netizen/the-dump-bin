@@ -1,3 +1,7 @@
+## 2026-11-30 — Field app 3.5.47: carry store no longer holds JPEGs
+
+After photos on the phone were saved a second time as full JPEG text in localStorage. That bucket is about 5 MB, so a normal morning filled it and the set screen said the carry-over store was full. The carry record is now the bay, the pipeline job id, and the server URL. The bytes stay in IndexedDB. On load, each old store-week bucket is rewritten without the JPEG. A phone that already has the app open needs a long-press on the version badge until it reads v3.5.47.
+
 ## 2026-11-25 — Current and future weeks stay on top
 
 The reel sorts by the week the notice is for. P12W1 stays above P11W4, and both stay above older weeks, even when an older week is posted later.

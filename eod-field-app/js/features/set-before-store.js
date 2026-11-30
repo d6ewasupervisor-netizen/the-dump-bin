@@ -1,16 +1,11 @@
-/* Set carry-forward store — AFTERS ONLY now.
-   Before photos used to be cached here (full base64, in localStorage) so a
-   backlog set's befores would survive to a later-shift revisit. PROD now
-   keeps that job: once a before photo lands, it shows up as
-   row.live.prodBeforeCount / status.prod.beforeCount, and the app already
-   treats those bays as covered (category-card-status.js, takenBays()).
-   Caching a second full-resolution copy here was pure duplication, and
-   because localStorage quota is tiny (~5-10MB) next to IndexedDB, a handful
-   of unsynced before photos was enough to fill a device and trip the
-   "storage full" state — which then stuck until the day reset. getBefores/
-   setBefores/appendBefore are kept as no-ops so existing callers don't need
-   to change; they just always see an empty before set now, and PROD's
-   status is the only source of truth for befores from here on. */
+/* Set carry-forward store — AFTERS ONLY, and pointers only.
+   Before photos used to be cached here (full base64, in localStorage). PROD
+   keeps that job now. Afters used to land here as a second full JPEG so a
+   later visit this week could still see them. localStorage is about 5 MB
+   for the whole origin, so a normal morning of afters filled it and the
+   carry write failed. The bytes stay in the photo pipeline (IndexedDB).
+   This store keeps bay, job id, and the server URL once one exists.
+   getBefores/setBefores/appendBefore stay no-ops. */
 (function (global) {
   'use strict';
 
@@ -83,10 +78,31 @@
     return dropped;
   }
 
+  /* A carry record is a pointer. JPEG data URLs are what filled the origin
+     quota (about eight afters). Drop them on every write, including buckets
+     loaded back from a phone that already stored the bytes. */
+  function leanCarryPhoto(p) {
+    if (!p || typeof p !== 'object') return p;
+    if (p.dataUrl == null && p.photoBase64 == null) return p;
+    const next = Object.assign({}, p);
+    delete next.dataUrl;
+    delete next.photoBase64;
+    return next;
+  }
+
+  function leanCarryMap(map) {
+    const out = {};
+    const src = map && typeof map === 'object' ? map : {};
+    for (const k of Object.keys(src)) {
+      out[k] = Array.isArray(src[k]) ? src[k].map(leanCarryPhoto) : src[k];
+    }
+    return out;
+  }
+
   function saveAfters(store, fiscalWeek, map) {
     const key = storageKey(store, fiscalWeek, AFTER_PREFIX);
     if (!key) return;
-    const json = JSON.stringify(map || {});
+    const json = JSON.stringify(leanCarryMap(map));
     const trySave = () => {
       try { localStorage.setItem(key, json); return true; } catch (_) { return false; }
     };
@@ -108,6 +124,40 @@
     err.name = 'QuotaExceededError';
     global.EodDiag?.note?.('set-store.quota', err);
     throw err;
+  }
+
+  function afterBucketKeys() {
+    const keys = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(AFTER_PREFIX)) keys.push(k);
+      }
+    } catch (_) { /* listing keys must not block boot */ }
+    return keys;
+  }
+
+  /* One bucket per call. Boot spaces these out so a full phone does not
+     parse every store-week on the same turn as first paint. */
+  function compactAfterBucket(key) {
+    if (!key || !String(key).startsWith(AFTER_PREFIX)) return false;
+    let raw = '';
+    try { raw = localStorage.getItem(key) || ''; } catch (_) { return false; }
+    if (!raw || (raw.indexOf('data:') === -1 && raw.indexOf('photoBase64') === -1)) return false;
+    let map;
+    try { map = JSON.parse(raw); } catch (_) { return false; }
+    const json = JSON.stringify(leanCarryMap(map));
+    if (json === raw) return false;
+    try {
+      localStorage.setItem(key, json);
+      quotaBlocked = false;
+      global.EodDiag?.note?.('set-store.lean', key);
+      return true;
+    } catch (err) {
+      quotaBlocked = true;
+      global.EodDiag?.note?.('set-store.quota', err);
+      return false;
+    }
   }
 
   function dbkeyKey(dbkey) {
@@ -209,6 +259,9 @@
     clearStoreWeek,
     clearAllForStore,
     pruneStaleWeeks,
+    afterBucketKeys,
+    compactAfterBucket,
+    leanCarryMap,
     storageKey,
     legacyBeforeKeys,
     purgeLegacyBefores,

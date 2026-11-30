@@ -4,6 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -87,8 +88,12 @@ test('a full device prunes dead after-weeks and retries before losing the after 
   const saveAfters = store.slice(store.indexOf('function saveAfters'), store.indexOf('function dbkeyKey'));
   assert.match(saveAfters, /pruneStaleWeeks\(fiscalWeek\)/);
   assert.match(saveAfters, /EodDiag\?\.note\?\.\('set-store\.quota'/);
+  assert.match(saveAfters, /leanCarryMap/);
   // It must rethrow, or the caller cannot tell the crew.
   assert.match(saveAfters, /throw err;/);
+  assert.match(store, /function compactAfterBucket/);
+  assert.match(read('js/boot.js'), /compactAfterBucket/);
+  assert.match(read('js/lib/set-photo-reconcile.js'), /bytesFromPipelineJob/);
 });
 
 test('a failed carry-forward write is reported instead of swallowed', () => {
@@ -103,4 +108,46 @@ test('a failed carry-forward write is reported instead of swallowed', () => {
   assert.match(read('js/features/set-before-store.js'), /set-store\.quota/);
   assert.match(chrome, /carry store full/);
   assert.match(chrome, /quotaBlocked\?\.\(\)/);
+});
+
+test('a stored JPEG carry bucket compacts to the job id, and a new write does not put the JPEG back', () => {
+  const memory = new Map();
+  const localStorage = {
+    get length() { return memory.size; },
+    key(i) { return [...memory.keys()][i] || null; },
+    getItem(k) { return memory.has(k) ? memory.get(k) : null; },
+    setItem(k, v) {
+      const s = String(v);
+      if (s.includes('data:image') && s.length > 200) {
+        const err = new Error('quota');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      memory.set(k, s);
+    },
+    removeItem(k) { memory.delete(k); },
+  };
+  const ctx = { console, localStorage };
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInNewContext(read('js/features/set-before-store.js'), ctx);
+  const Store = ctx.EodSetBeforeStore;
+  const fat = `data:image/jpeg;base64,${'A'.repeat(400)}`;
+  memory.set('eodSetAfters:351:P11W4', JSON.stringify({
+    1234567: [{ bay: 1, dataUrl: fat, jobId: 'job-1', workDate: '2026-11-30' }],
+  }));
+  assert.equal(Store.compactAfterBucket('eodSetAfters:351:P11W4'), true);
+  const stored = JSON.parse(memory.get('eodSetAfters:351:P11W4'));
+  assert.equal(stored['1234567'][0].dataUrl, undefined);
+  assert.equal(stored['1234567'][0].jobId, 'job-1');
+  assert.equal(stored['1234567'][0].bay, 1);
+
+  Store.setAfters('351', 'P11W4', '1234567', [
+    { bay: 2, dataUrl: fat, photoBase64: fat, jobId: 'job-2' },
+  ]);
+  const next = JSON.parse(memory.get('eodSetAfters:351:P11W4'));
+  assert.equal(next['1234567'][0].dataUrl, undefined);
+  assert.equal(next['1234567'][0].photoBase64, undefined);
+  assert.equal(next['1234567'][0].jobId, 'job-2');
+  assert.equal(Store.quotaBlocked(), false);
 });

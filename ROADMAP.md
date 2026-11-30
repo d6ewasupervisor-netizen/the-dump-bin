@@ -1,5 +1,7 @@
 # Roadmap
 
+- Field app 3.5.47 (2026-11-30): carry store is a pointer (bay, job id, server URL). Phones already open need a long-press on the version badge until it reads v3.5.47.
+
 - News reel (2026-11-23, branch `feat/news-reel`, not published). Page is `/newsreel/`. Publish with Pages only after eod-api migration 217 is live, or the list calls 404.
 
 

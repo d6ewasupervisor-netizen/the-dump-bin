@@ -89,6 +89,24 @@
       try { return await blobToDataUrl(p.file); } catch (_) { /* ignore */ }
     }
     if (looksLocal(raw) && !String(raw).startsWith('http')) return raw;
+    const fromJob = await bytesFromPipelineJob(p?.jobId);
+    if (fromJob) return fromJob;
+    return null;
+  }
+
+  function pipelineJob(id) {
+    if (!id || !global.EodPhotoPipeline?.listJobs) return null;
+    const want = String(id);
+    return (global.EodPhotoPipeline.listJobs() || []).find((j) => String(j.id) === want) || null;
+  }
+
+  async function bytesFromPipelineJob(id) {
+    const job = pipelineJob(id);
+    if (!job) return null;
+    if (job.dataUrl && String(job.dataUrl).startsWith('data:')) return job.dataUrl;
+    if (job.file instanceof Blob) {
+      try { return await blobToDataUrl(job.file); } catch (_) { /* fall through */ }
+    }
     return null;
   }
 
@@ -98,7 +116,9 @@
     if (!p) return false;
     if (p.file instanceof Blob) return true;
     if (p.blobId) return true;
-    return looksLocal(photoBytes(p));
+    if (looksLocal(photoBytes(p))) return true;
+    const job = pipelineJob(p.jobId);
+    return !!(job && (job.dataUrl || job.file || job.blobId));
   }
 
   /* Build the manifest WITHOUT decoding. The inventory call only needs
@@ -138,6 +158,7 @@
         resetId: p.resetId || warm?.prod?.resetId || null,
         taskId: p.taskId || warm?.si?.taskId || null,
         rowId: p.rowId || null,
+        workDate: p.workDate || pipelineJob(p.jobId)?.workDate || null,
         expectedBayCount: (global.EodBayCountLogic && global.EodBayCountLogic.knownBayCount({
           expectedBayCount: warm?.expectedBayCount,
           planogramBayCount: warm?.planogramBayCount,
@@ -213,14 +234,15 @@
 
   async function pushOne(item) {
     const S = global.EodSession;
+    const workDate = item.workDate || S.state.workDate;
     const headers = global.EodApi.dayConfirmHeaders({
       'Content-Type': 'application/json',
       Prefer: 'respond-async',
-      'Idempotency-Key': `device-reconcile:${S.state.storeNumber}:${S.state.workDate}:${item.dbkey}:${item.slot}:${item.bay}:${String(item.checksum || item.photoBase64 || '').slice(0, 24)}`,
+      'Idempotency-Key': `device-reconcile:${S.state.storeNumber}:${workDate}:${item.dbkey}:${item.slot}:${item.bay}:${String(item.checksum || item.photoBase64 || '').slice(0, 24)}`,
     });
     const body = {
       storeNumber: S.state.storeNumber,
-      workDate: S.state.workDate,
+      workDate,
       dbkey: item.dbkey,
       slot: item.slot,
       bay: item.bay,

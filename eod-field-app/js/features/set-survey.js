@@ -109,21 +109,21 @@
   }
 
   function deviceStoreRecord(p, { workDate } = {}) {
-    const dataUrl = /^(data:)/i.test(String(p?.photoBase64 || p?.dataUrl || ''))
-      ? (p.photoBase64 || p.dataUrl)
-      : '';
     const url = isOwnedPhotoUrl(p?.url) ? String(p.url).trim() : '';
     const thumbUrl = isOwnedPhotoUrl(p?.thumbUrl) ? String(p.thumbUrl).trim() : url;
-    if (!dataUrl && !url) return null;
+    const jobId = p?.jobId || null;
+    /* Bytes live on the pipeline job in IndexedDB. A data URL here is a
+       second full JPEG in a ~5 MB bucket, which is the "carry store full"
+       failure. Keep the pointer only. */
+    if (!jobId && !url) return null;
     return {
       bay: photoBay(p, 1),
-      dataUrl: url ? undefined : (dataUrl || undefined),
       url: url || undefined,
       thumbUrl: thumbUrl || undefined,
       source: p?.source || undefined,
       id: photoId(p) || undefined,
       uploadStatus: p?.uploadStatus || undefined,
-      jobId: p?.jobId || null,
+      jobId,
       offloaded: !!(p?.offloaded || url),
       workDate: workDate || p?.workDate || undefined,
       capturedAt: Date.now(),

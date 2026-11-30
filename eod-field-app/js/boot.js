@@ -158,6 +158,18 @@
         };
         if (keys.length) setTimeout(step, 0);
       } catch (_) {}
+      /* After buckets from older builds still hold full JPEGs. Strip one
+         store-week per turn so the next carry write fits. */
+      try {
+        const buckets = window.EodSetBeforeStore?.afterBucketKeys?.() || [];
+        const compact = () => {
+          const k = buckets.shift();
+          if (!k) return;
+          try { window.EodSetBeforeStore.compactAfterBucket(k); } catch (_) {}
+          if (buckets.length) setTimeout(compact, 0);
+        };
+        if (buckets.length) setTimeout(compact, 0);
+      } catch (_) {}
       try {
         const choosingPriorDay = window.EodVisit?.presentPriorDayChoice?.();
         if (!choosingPriorDay) window.EodVisit?.enforceDayConfirmGate?.();
@@ -165,7 +177,7 @@
       try {
         if ('serviceWorker' in navigator && /the-dump-bin\.com$/i.test(location.hostname || '')) {
           const hadController = !!navigator.serviceWorker.controller;
-          navigator.serviceWorker.register('sw.js?v=3.5.46').catch(() => {});
+          navigator.serviceWorker.register('sw.js?v=3.5.47').catch(() => {});
           if (hadController && !navigator.serviceWorker._eodControllerBound) {
             navigator.serviceWorker._eodControllerBound = true;
             let reloading = false;

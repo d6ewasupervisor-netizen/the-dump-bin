@@ -94,6 +94,30 @@ test('board placeholders persist without keeping the local JPEG', () => {
   assert.equal(photo.preview, rec.thumbUrl);
 });
 
+test('a carry record keeps the job id and leaves the JPEG out', () => {
+  const refs = loadPhotoRefs();
+  const rec = refs.deviceStoreRecord({
+    bay: 4,
+    photoBase64: 'data:image/jpeg;base64,YWJj',
+    jobId: 'job-4',
+    uploadStatus: 'uploading',
+  }, { workDate: '2026-11-30' });
+  assert.equal(rec.bay, 4);
+  assert.equal(rec.jobId, 'job-4');
+  assert.equal(rec.workDate, '2026-11-30');
+  assert.equal(rec.dataUrl, undefined);
+  assert.equal(rec.photoBase64, undefined);
+});
+
+test('a JPEG with no job and no server URL is not written into the carry store', () => {
+  const refs = loadPhotoRefs();
+  const rec = refs.deviceStoreRecord({
+    bay: 1,
+    photoBase64: 'data:image/jpeg;base64,YWJj',
+  });
+  assert.equal(rec, null);
+});
+
 test('selected set photos keep the device file order for bay assignment', () => {
   const refs = loadPhotoRefs();
   const files = [
