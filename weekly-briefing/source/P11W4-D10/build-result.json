@@ -1,23 +1,23 @@
 {
- "request": "20261125-d10-rev4",
+ "request": "20261130-d10-rev7",
  "week": "P11W4-D10",
  "mode": "live",
- "startedAt": "2026-11-26T03:14:18Z",
+ "startedAt": "2026-11-30T14:27:05Z",
  "tts": {
   "frames": 12,
-  "generated": 10,
-  "cached": 2,
-  "chars": 8646
+  "generated": 6,
+  "cached": 6,
+  "chars": 8224
  },
  "pack": {
-  "build": "20261126031625",
-  "totalSeconds": 537.4,
+  "build": "20261130142838",
+  "totalSeconds": 509.8,
   "stops": 12,
   "questions": 16
  },
  "mp4": {
-  "seconds": 537.8,
-  "bytes": 17944701,
+  "seconds": 510.3,
+  "bytes": 17008878,
   "r2": {
    "mp3": "Kompass/_briefing-builds/P11W4-D10/P11W4-D10_Narration.mp3",
    "srt": "Kompass/_briefing-builds/P11W4-D10/P11W4-D10_Narration.srt",
@@ -25,7 +25,7 @@
    "url": "Kompass/_briefing-builds/P11W4-D10/P11W4-D10 Weekly Briefing.url"
   }
  },
- "finishedAt": "2026-11-26T03:18:13Z",
+ "finishedAt": "2026-11-30T14:30:30Z",
  "ok": true,
- "seconds": 235.2
+ "seconds": 204.5
 }

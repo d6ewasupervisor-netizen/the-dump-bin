@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "week": "P11W4-D10",
- "build": "20261126031625",
- "buildRequest": "20261125-d10-rev4",
+ "build": "20261130142838",
+ "buildRequest": "20261130-d10-rev7",
  "district": "D10",
  "title": "Period 11 · Week 4",
  "dueAt": "2026-11-30T06:00:00-08:00",
@@ -53,7 +53,7 @@
    ]
   }
  ],
- "totalSeconds": 537.4,
+ "totalSeconds": 509.8,
  "questionCount": 16,
  "stops": [
   {
@@ -98,9 +98,9 @@
    "title": "Snack Nuts",
    "frame": "frames/f03.webp",
    "audio": "audio/a03.m4a",
-   "seconds": 63.12,
-   "narration": "Snack Nuts is the big set this week, four hours, and it is a flow change. Today the Our Brand canisters sit on shelves two, three, and four. They come off shelf four and stay on shelves two and three only, and shelf four goes to the new items. Trail mix reorganizes into two vertical ribbons: one of mainstream trail mix, and one of Natural trail mix and nut items. Multipacks move toward the bottom of whichever ribbon they belong to. Several new brands arrive, so set from the strips and not from memory. The mapping for your store is in this week's Dump Bin, under Mapping by Store. Snack Nuts is on the sign-off at twenty-one, thirty, one two six, one nine five, one nine six, two eight one, three two eight, four six four, and six five zero. Any other store in the district does not have it this week. One store callout. At two eight one, the Packaged Bulk set next door gives up four feet to Snack Nuts, with shelf moves on both sets. Pull the mapping before touching either one.",
-   "words": 185,
+   "seconds": 54.72,
+   "narration": "Snack Nuts is the big set this week, four hours, and it is a flow change. Today the Our Brand canisters sit on shelves two, three, and four. They come off shelf four and stay on shelves two and three only, and shelf four goes to the new items. Trail mix reorganizes into two vertical ribbons: one of mainstream trail mix, and one of Natural trail mix and nut items. Multipacks move toward the bottom of whichever ribbon they belong to. Several new brands arrive, so set from the strips and not from memory. The mapping for your store is in your email. If you do not have it, request it from me. Snack Nuts is on the sign-off at the stores on screen. Any other store in the district does not have it this week. One store callout. At two eight one, the Packaged Bulk set next door gives up four feet to Snack Nuts, with shelf moves on both sets. Pull the mapping before touching either one.",
+   "words": 169,
    "checkpoint": [
     {
      "id": "q02",
@@ -221,9 +221,9 @@
    "title": "Bird Seed and New Items",
    "frame": "frames/f06.webp",
    "audio": "audio/a06.m4a",
-   "seconds": 42.64,
-   "narration": "Wild Bird Seed runs at thirty, fifty, one two six, one six five, one nine five, one nine six, two two seven, three two five, three two eight, four six four, and six five zero this week. It is a one-hour update with full strips, and it changes departments on paper. The planogram moves from department zero one to department zero three, so look for it under zero three. The bird seed has not moved; the paperwork has. Its mapping is in the Dump Bin with the Snack Nuts mapping. Then four one-hour new item sets: Condiments and Sauces, Dishwasher Detergent, Feminine Hygiene, and Adult Nutrition. The Feminine Hygiene mapping is in the Dump Bin as well.",
-   "words": 117,
+   "seconds": 32.48,
+   "narration": "Wild Bird Seed runs at the stores on screen this week. It is a one-hour update with full strips, and it changes departments on paper. The planogram moves from department zero one to department zero three, so look for it under zero three. The bird seed has not moved; the paperwork has. Its mapping is in that same email. Then four one-hour new item sets: Condiments and Sauces, Dishwasher Detergent, Feminine Hygiene, and Adult Nutrition. The Feminine Hygiene mapping is in your email as well.",
+   "words": 85,
    "checkpoint": [
     {
      "id": "q09",
@@ -246,9 +246,9 @@
    "title": "Specialty Bath",
    "frame": "frames/f07.webp",
    "audio": "audio/a07.m4a",
-   "seconds": 29.92,
-   "narration": "Specialty Bath is a quarter-hour maintenance, deletes only, with one catch. The peg sets, meaning Earth Therapeutics, the face masks, and the Miss Spa panel, did not get planograms ordered with the maintenance strips, and they are not in your box. The planograms for your store are in this week's Dump Bin, in the Specialty Bath peg planograms folder. On screen is which peg planograms each store has. Find your store, pull those planograms, and set the peg sets from them. Do not skip the peg sets.",
-   "words": 87,
+   "seconds": 30.8,
+   "narration": "Specialty Bath is a quarter-hour maintenance, deletes only, with one catch. The peg sets, meaning Earth Therapeutics, the face masks, and the Miss Spa panel, did not get planograms ordered with the maintenance strips, and they are not in your box. The planograms for your store are in your email. If you do not have them, request them from me. On screen is which peg planograms each store has. Find your store, pull those planograms, and set the peg sets from them. Do not skip the peg sets.",
+   "words": 88,
    "checkpoint": [
     {
      "id": "q10",
@@ -256,12 +256,12 @@
      "q": "Where do you get the planograms for the Specialty Bath peg sets?",
      "options": [
       "In the Vestcom box",
-      "In this week's Dump Bin, in the Specialty Bath Peg POGs folder",
+      "In your email, or by requesting them from me",
       "On the Kompass cart",
       "There are none; skip the peg sets"
      ],
      "correct": 1,
-     "explain": "The peg planograms were not ordered with the strips. They are in this week's Dump Bin, one file per store. Do not skip the peg sets."
+     "explain": "The peg planograms were not ordered with the strips. They are in your email. Request them from me if they are not. Do not skip the peg sets."
     },
     {
      "id": "q11",
@@ -324,9 +324,9 @@
    "title": "Coverage This Week",
    "frame": "frames/f09.webp",
    "audio": "audio/a09.m4a",
-   "seconds": 59.76,
-   "narration": "Now, coverage. Your supervisor is out this week, and I am covering District ten. Questions, issues, running late, anything that would normally go to your supervisor comes to me, and my number is on screen. Issues come to me first, before any issue email goes out. Your Monday call and your daily routine stay exactly as they are. Vestcom boxes. Six were still in transit as of Wednesday: twenty-one, thirty, fifty, one two six, one nine five, and one nine six. Every other box in the district is delivered. Look for yours first thing Monday, and if it is not there, text me. Four stores have a refrigerated drinks call-down coming in Period twelve, week one: one nine six, two eight one, three two five, and four one seven. The materials for it arrive in the Vestcom box, and they are not on prod or on the sign-out sheet. That is expected. Label them and store them on the Compass cart for the Relay crew. Your supervisor emailed those stores the details.",
-   "words": 172,
+   "seconds": 51.84,
+   "narration": "Now, coverage. Your supervisor is out this week, and I am covering District ten. Questions, issues, running late, anything that would normally go to your supervisor comes to me, and my number is on screen. Issues come to me first, before any issue email goes out. Your Monday call and your daily routine stay exactly as they are. Vestcom boxes. Every box in the district is delivered except twenty-one, which is out for delivery on Monday. If your box is not in the building, text me. Four stores have a refrigerated drinks call-down coming in Period twelve, week one, and they are on screen as well. The materials for it arrive in the Vestcom box, and they are not on prod or on the sign-out sheet. That is expected. Label them and store them on the Compass cart for the Relay crew. Your supervisor emailed those stores the details.",
+   "words": 149,
    "checkpoint": []
   },
   {
@@ -377,9 +377,9 @@
    "title": "Looking Ahead",
    "frame": "frames/f11.webp",
    "audio": "audio/a11.m4a",
-   "seconds": 49.28,
-   "narration": "Looking ahead. Period twelve, week one, is twenty hours. Yogurt is eight of them, an update that runs cold, with high protein items, yogurt drinks, and multipacks picking up space from Kids and Natural items. In this district, thirty, one two six, two two seven, and three two five get store-specific planograms, with a reflow and shelf moves, and slight shelf height changes are possible. Peanut Butter and Jelly is three hours of new items. On Frozen Breakfast, fifty and one nine five pick up the Kodiak assortment. Fifty gets new item strips, and one nine five gets update strips. On Salty Snacks, the limited edition Doritos Lemon Pepper goes on the planogram. The rest are one-hour new item sets. After that, Period twelve, weeks two, three, and four carry no new sets.",
-   "words": 133,
+   "seconds": 48.56,
+   "narration": "Looking ahead. Period twelve, week one, is twenty hours. Yogurt is eight of them, an update that runs cold, with high protein items, yogurt drinks, and multipacks picking up space from Kids and Natural items. In this district, the stores on screen get store-specific planograms, with a reflow and shelf moves, and slight shelf height changes are possible. Peanut Butter and Jelly is three hours of new items. On Frozen Breakfast, fifty and one nine five pick up the Kodiak assortment. Fifty gets new item strips, and one nine five gets update strips. On Salty Snacks, the limited edition Doritos Lemon Pepper goes on the planogram. The rest are one-hour new item sets. After that, Period twelve, weeks two, three, and four carry no new sets.",
+   "words": 126,
    "checkpoint": [
     {
      "id": "q16",
@@ -402,9 +402,9 @@
    "title": "Key Facts",
    "frame": "frames/f12.webp",
    "audio": "audio/a12.m4a",
-   "seconds": 37.36,
-   "narration": "That is the week. On Snack Nuts, canisters on shelves two and three, trail mix in two ribbons, and two eight one takes four feet from Packaged Bulk. On Packaged Bulk, check every strip image. On fuel, nothing gets carried between the store and the fuel center, and it goes first thing along with Specialty Cheese. Specialty Bath peg planograms are in the Dump Bin, not in the box. A change is not a delete. Call-down materials go on the Compass cart, labeled. And for this week, when something goes sideways, I am the one you tell. I would rather hear it early than read about it later. That is the briefing.",
-   "words": 112,
+   "seconds": 36.16,
+   "narration": "That is the week. On Snack Nuts, canisters on shelves two and three, trail mix in two ribbons, and two eight one takes four feet from Packaged Bulk. On Packaged Bulk, check every strip image. On fuel, nothing gets carried between the store and the fuel center, and it goes first thing along with Specialty Cheese. Specialty Bath peg planograms are in your email, not in the box. A change is not a delete. Call-down materials go on the Compass cart, labeled. And for this week, when something goes sideways, I am the one you tell. I would rather hear it early than read about it later. That is the briefing.",
+   "words": 111,
    "checkpoint": []
   }
  ]
