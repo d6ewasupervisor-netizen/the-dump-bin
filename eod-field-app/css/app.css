@@ -2834,6 +2834,16 @@ body.set-media-open .bottom-nav { display: none !important; }
   min-height: 0;
   overflow: hidden;
 }
+.si-pog-bay.is-foot {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: var(--bay-w) / var(--bay-h);
+  margin: 0 auto;
+}
+.si-pog-bay.is-foot .si-pog-peg-board.is-inch {
+  background-size: calc(100% / var(--bay-w)) calc(100% / var(--bay-h));
+}
 .si-pog-peg-board.is-inch .si-pog-item.si-pog-peg-item {
   position: absolute;
   height: auto;

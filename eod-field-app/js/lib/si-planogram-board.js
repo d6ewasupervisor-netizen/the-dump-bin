@@ -418,6 +418,79 @@
       <ul class="eod-pog-pull-list">${rows}</ul></div>`;
   }
 
+  /* A 1 ft bay numbers peg holes across the whole planogram. Fold the column
+     back into this bay so C20 on a 12-peg bay hangs at hole 8, not off the side. */
+  function localPegColumn(pegC, bayWidth) {
+    const c = Number(pegC);
+    const w = Math.round(Number(bayWidth));
+    if (!Number.isFinite(c) || c <= 0 || !w) return c;
+    if (c <= w) return c;
+    return ((Math.round(c) - 1) % w) + 1;
+  }
+
+  function narrowBayHtml(bay, highlightUpc) {
+    const width = Number(bay.bayWidthIn) || 12;
+    const height = Number(bay.merchHeightIn) || 60;
+    const shelves = (bay.shelves || []).slice().sort((a, b) => (Number(a.headIn) || 0) - (Number(b.headIn) || 0));
+    const boxes = [];
+    shelves.forEach((shelf, index) => {
+      const topFromBase = Number(shelf.headIn);
+      const lower = index === 0 ? 0 : Number(shelves[index - 1].headIn) || 0;
+      if (shelf.kind === 'peg') {
+        (shelf.items || []).forEach((item) => {
+          const col = localPegColumn(item.pegC, width);
+          const w = Math.max(1, Number(item.widthIn) || 2);
+          const h = Math.max(1, Number(item.heightIn) || 4);
+          boxes.push({
+            item,
+            left: col - (w / 2),
+            top: Number(item.pegR) || 0,
+            w,
+            h,
+          });
+        });
+        return;
+      }
+      const bandH = Math.max(1, topFromBase - lower);
+      const pieces = [];
+      (shelf.items || []).slice()
+        .sort((a, b) => (Number(a.position) || 0) - (Number(b.position) || 0))
+        .forEach((item) => {
+          const copies = Math.max(1, Number(item.h) || 1);
+          const w = Math.max(0.5, Number(item.widthIn) || (width / Math.max(1, copies)));
+          for (let n = 0; n < copies; n += 1) pieces.push({ item, w });
+        });
+      const sum = pieces.reduce((total, piece) => total + piece.w, 0) || 1;
+      const scale = sum > width ? width / sum : 1;
+      let x = 0;
+      pieces.forEach((piece) => {
+        const w = piece.w * scale;
+        boxes.push({
+          item: piece.item,
+          left: x,
+          top: height - topFromBase,
+          w,
+          h: bandH,
+        });
+        x += w;
+      });
+    });
+    const frame = {
+      placements: boxes.map((box) => ({
+        item: box.item,
+        inch: true,
+        left: (box.left / width) * 100,
+        top: (box.top / height) * 100,
+        width: (box.w / width) * 100,
+        height: (box.h / height) * 100,
+      })),
+    };
+    return `<section class="si-pog-bay is-foot" style="--bay-w:${width};--bay-h:${height}">
+      ${bayHeadHtml(bay, `Bay ${esc(bay.bay)}`)}
+      ${inchBoardHtml(frame, bay.bay, highlightUpc)}
+    </section>`;
+  }
+
   function inchBoardHtml(frame, bayNum, highlightUpc) {
     return `<div class="si-pog-peg-board is-inch">${frame.placements.map((placement) => (
       itemHtml(placement.item, bayNum, highlightUpc, 1, placement)
@@ -425,6 +498,9 @@
   }
 
   function bayHtml(bay, highlightUpc, aisle, ctx) {
+    if (Number(bay.bayWidthIn) > 0 && Number(bay.bayWidthIn) <= 18 && Number(bay.merchHeightIn) > 0) {
+      return narrowBayHtml(bay, highlightUpc);
+    }
     const shelves = (bay.shelves || []).map((sh) => ({
       ...sh,
       items: (sh.items || []).map((it) => ({ ...it, aisle: it.aisle || aisle || '' })),
@@ -1051,6 +1127,7 @@
     pegItemNumber,
     packPegItems,
     pegFrame,
+    localPegColumn,
     bayHeadHtml,
     filterHtml,
     isPegBay,

@@ -14,6 +14,7 @@ const {
   packPegItems,
   pegColumns,
   pegFrame,
+  localPegColumn,
   bayHeadHtml,
 } = require('../js/lib/si-planogram-board');
 
@@ -186,6 +187,13 @@ test('peg frame hangs merch coordinates instead of one row', () => {
   assert.ok(book.top > brush.top);
   assert.ok(book.left > brush.left);
   assert.equal(book.inch, true);
+});
+
+test('a 12 inch bay folds planogram-wide peg columns back into 12 holes', () => {
+  assert.equal(localPegColumn(20, 12), 8);
+  assert.equal(localPegColumn(18, 12), 6);
+  assert.equal(localPegColumn(10, 12), 10);
+  assert.equal(localPegColumn(36, 12), 12);
 });
 
 test('checklane pegs hang from explicit inches across the real board width', () => {

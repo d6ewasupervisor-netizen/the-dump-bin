@@ -1,3 +1,7 @@
+## 2026-11-30 — Field app specialty bath bay width
+
+A 1-foot specialty bath bay is drawn at 12 inches by its merchandise height, with peg columns folded into 12 holes. Hold the version badge until it reads the new version.
+
 ## 2026-11-30 — Field app 3.5.48: phone header is one row
 
 On a phone the header is one row: store number, scan icon, section icon, PROD light, SI light, version. The uploading banner and the "on device" count ignore photos the server already accepted and photos from another visit. Clear on the banner, or a tap on the count, removes the ones still waiting. Hold the version badge until it reads v3.5.48.
