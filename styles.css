@@ -193,6 +193,27 @@ a:hover { color: var(--color-accent-light); }
   line-height: 1.45;
 }
 
+#weekly-briefing-card:hover { transform: none; }
+.card__districts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.card__district {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: 14px 12px;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: #1a1408;
+}
+.card__district:hover { background: var(--color-accent-light); color: #1a1408; }
+.card__district:not([href]) { opacity: .45; pointer-events: none; }
+
 /* A hidden card is hidden. `.card { display: flex }` otherwise outranks the
    browser's UA `[hidden]` rule, so every gated card rendered for everyone. */
 .card[hidden] { display: none; }

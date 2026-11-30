@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
 
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20261130">
   <script src="/auth-gate.js?v=20260813-hub-restrict"></script>
 </head>
 <body>
@@ -38,11 +38,15 @@
       <h2 class="card-section__title">Daily Tools</h2>
       <div class="card-grid">
 
-        <a href="/weekly-briefing/" class="card">
+        <div class="card" id="weekly-briefing-card">
           <span class="card__icon">🚶</span>
           <span class="card__title">Weekly Briefing</span>
-          <span class="card__desc">This week's walk through the briefing — stops, checkpoints, and your score. Due Monday morning.</span>
-        </a>
+          <span class="card__districts">
+            <a class="card__district" id="wb-d6">District 6</a>
+            <a class="card__district" href="/weekly-briefing/">District 8</a>
+            <a class="card__district" id="wb-d10">District 10</a>
+          </span>
+        </div>
 
         <a href="/dump-bin/" class="card">
           <span class="card__icon">📦</span>
@@ -482,6 +486,22 @@
         /* the card still works without a count */
       }
       document.documentElement.setAttribute('data-notice-badge', badge.hidden ? 'hidden' : 'shown');
+    })();
+  </script>
+  <script>
+    (function () {
+      var d6 = document.getElementById('wb-d6');
+      var d10 = document.getElementById('wb-d10');
+      if (!d6 || !d10) return;
+      fetch('/weekly-briefing/packs/current.json', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (cur) {
+          var week = String(cur && cur.week || '').trim();
+          if (!/^P\d{2}W\d$/.test(week)) return;
+          d6.href = '/weekly-briefing/?pack=' + week + '-D6';
+          d10.href = '/weekly-briefing/?pack=' + week + '-D10';
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
