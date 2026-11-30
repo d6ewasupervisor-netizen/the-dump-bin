@@ -190,6 +190,19 @@ describe('photo-pipeline-logic', () => {
     assert.equal(logic.hasLocalBytes(null), false);
   });
 
+  it('the phone banner ignores accepted jobs and other visits', () => {
+    const counts = logic.indicatorCounts([
+      { status: 'accepted', storeNumber: '19', workDate: '2026-11-30', dataUrl: 'data:x' },
+      { status: 'done', storeNumber: '19', workDate: '2026-11-30', dataUrl: 'data:y' },
+      { status: 'uploading', storeNumber: '28', workDate: '2026-11-30', dataUrl: 'data:z' },
+      { status: 'compressed', storeNumber: '19', workDate: '2026-11-29', dataUrl: 'data:q' },
+      { status: 'uploading', storeNumber: '19', workDate: '2026-11-30', blob: {} },
+    ], { storeNumber: '19', workDate: '2026-11-30' });
+    assert.equal(counts.open, 1);
+    assert.equal(counts.upload, 1);
+    assert.equal(counts.protectedOnDevice, 1);
+  });
+
   it('countJobs: protectedOnDevice counts jobs still holding local bytes', () => {
     const counts = logic.countJobs([
       { status: 'done', dataUrl: 'data:x' }, // done but not yet offloaded

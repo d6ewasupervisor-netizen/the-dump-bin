@@ -406,6 +406,35 @@
     return `${parts.join(' \u00b7 ')} \u2014 keep going, this finishes in the background.`;
   }
 
+  const INDICATOR_OPEN = new Set(['queued', 'compressing', 'compressed', 'uploading', 'reconciling']);
+
+  function normVisitStore(v) {
+    return String(v == null ? '' : v).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+  }
+
+  /* The banner and the "N on device" badge. Accepted and done jobs have
+     already left the phone's problem — the server has the handoff, or the
+     upload finished. Other visits do not keep a number on this screen. */
+  function indicatorCounts(jobList, session) {
+    const wantStore = normVisitStore(session?.storeNumber);
+    const wantDate = String(session?.workDate || '').slice(0, 10);
+    const moving = (jobList || []).filter((j) => {
+      if (!j || isSuperseded(j)) return false;
+      if (!INDICATOR_OPEN.has(j.status)) return false;
+      if (wantStore && wantDate) {
+        const gotStore = normVisitStore(j.storeNumber);
+        const gotDate = String(j.workDate || '').slice(0, 10);
+        if (gotStore && gotStore !== wantStore) return false;
+        if (gotDate && gotDate !== wantDate) return false;
+      }
+      return true;
+    });
+    const counts = countJobs(moving);
+    counts.protectedOnDevice = moving.filter(hasLocalBytes).length;
+    counts.open = counts.compress + counts.upload;
+    return counts;
+  }
+
   function queueBannerShouldShow(counts, { mergeUntil = 0, now = Date.now() } = {}) {
     const open = Number(counts?.open || 0);
     if (open > 0) return { show: true, copy: queueProgressCopy(counts), merging: false };
@@ -422,6 +451,7 @@
     ACCEPTED_STALL_MS,
     UPLOAD_STALL_MS,
     queueProgressCopy,
+    indicatorCounts,
     stallKind,
     countStalled,
     pickNextUpload,

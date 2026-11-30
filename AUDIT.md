@@ -1,5 +1,7 @@
 # Audit
 
+Phone header (2026-11-30, 3.5.48). Under 768px `#appChrome` is one row. Scan and the section button are icons. PROD and SI are the dots. The date line and the signed-in name stay on the store tap. `indicatorCounts` is what the banner and the "on device" badge use: this visit, and only jobs still queued or uploading. Accepted and done jobs are released on load. Clear removes the ones still waiting.
+
 Field app carry store (2026-11-30, 3.5.47). `eodSetAfters:{store}:{week}` keeps bay, job id, and an owned URL. `deviceStoreRecord` does not write a data URL. `saveAfters` and `compactAfterBucket` strip `dataUrl` and `photoBase64` from buckets already on the phone. Boot compacts one bucket per turn after first paint. A later visit resolves bytes with `bytesFromPipelineJob` and posts that photo's own work date. The upload queue is still IndexedDB.
 
 News reel (2026-11-23, not published). `/newsreel/?reel=kompass` and `?reel=cp`. Cards call `GET /api/reel/:reel`. A message is `?p=`. The PDF viewer is `MaterialsPdfViewer`. Old `/central-pet/updates/?p=` replaces to the Central Pet reel. Both hub cards are `data-card="news-reel"`.

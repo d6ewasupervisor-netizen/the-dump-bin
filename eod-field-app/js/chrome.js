@@ -105,9 +105,26 @@
       || (progress.stages || []).slice(-1)[0]
       || null;
     nextBtn.hidden = !current;
-    nextBtn.textContent = current ? current.label : '';
-    nextBtn.dataset.route = current ? (STAGE_ROUTE[current.id] || current.id) : '';
-    nextBtn.title = current ? `On ${current.label}` : '';
+    const label = current ? current.label : '';
+    const route = current ? (STAGE_ROUTE[current.id] || current.id) : '';
+    nextBtn.dataset.route = route;
+    nextBtn.title = current ? label : '';
+    nextBtn.setAttribute('aria-label', label || 'Current section');
+    const src = route
+      ? (document.querySelector(`#bottomNav [data-nav="${route}"] .nav-ico-img`)?.getAttribute('src') || '')
+      : '';
+    nextBtn.replaceChildren();
+    if (src) {
+      const img = document.createElement('img');
+      img.className = 'chrome-next-ico';
+      img.alt = '';
+      img.src = src;
+      nextBtn.appendChild(img);
+    }
+    const text = document.createElement('span');
+    text.className = 'chrome-next-label';
+    text.textContent = label;
+    nextBtn.appendChild(text);
   }
 
   const BANNER_DISMISS_UNSENT = 'eodBannerDismissUnsent';
@@ -220,11 +237,17 @@
         : { show: open > 0, copy: 'Working in the background. Keep going. Give it a minute to catch up.' };
       if (!state.show) {
         bar.hidden = true;
-        bar.textContent = '';
+        bar.replaceChildren();
         return;
       }
       bar.hidden = false;
-      bar.textContent = state.copy;
+      const esc = global.EodApi?.escapeHtml || ((s) => String(s ?? ''));
+      bar.innerHTML = `<span class="eod-banner-copy">${esc(state.copy)}</span><button type="button" class="btn btn-secondary" id="queueBannerClear">Clear</button>`;
+      bar.querySelector('#queueBannerClear')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        void global.EodPhotoPipeline?.clearShownJobs?.();
+      });
     } catch (_) {
       bar.hidden = true;
     }

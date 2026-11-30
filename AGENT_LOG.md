@@ -1,3 +1,7 @@
+## 2026-11-30 — Field app 3.5.48: phone header is one row
+
+On a phone the header is one row: store number, scan icon, section icon, PROD light, SI light, version. The uploading banner and the "on device" count ignore photos the server already accepted and photos from another visit. Clear on the banner, or a tap on the count, removes the ones still waiting. Hold the version badge until it reads v3.5.48.
+
 ## 2026-11-30 — Field app 3.5.47: carry store no longer holds JPEGs
 
 After photos on the phone were saved a second time as full JPEG text in localStorage. That bucket is about 5 MB, so a normal morning filled it and the set screen said the carry-over store was full. The carry record is now the bay, the pipeline job id, and the server URL. The bytes stay in IndexedDB. On load, each old store-week bucket is rewritten without the JPEG. A phone that already has the app open needs a long-press on the version badge until it reads v3.5.47.

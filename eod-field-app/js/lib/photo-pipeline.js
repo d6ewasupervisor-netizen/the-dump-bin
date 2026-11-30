@@ -74,10 +74,13 @@
     const el = document.createElement('div');
     el.id = 'eod-photo-storage-badge';
     el.setAttribute('role', 'status');
-    el.style.cssText = 'position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));'
+    el.style.cssText = 'position:fixed;right:10px;'
+      + 'bottom:calc(var(--nav-h, 61px) + env(safe-area-inset-bottom, 0px) + 8px);'
       + 'z-index:39000;display:none;align-items:center;gap:6px;font-size:12px;line-height:1;'
       + 'padding:6px 10px;border-radius:999px;background:rgba(30,41,59,.9);color:#cbd5e1;'
-      + 'border:1px solid rgba(148,163,184,.35);pointer-events:none;transition:opacity .2s ease;';
+      + 'border:1px solid rgba(148,163,184,.35);cursor:pointer;transition:opacity .2s ease;';
+    el.title = 'Clear photos still waiting on this phone';
+    el.addEventListener('click', () => { void confirmClearShown(); });
     document.body.appendChild(el);
     storageBadgeEl = el;
     return el;
@@ -234,8 +237,105 @@
     });
   }
 
+  function shownJobs() {
+    const S = global.EodSession?.state;
+    const wantStore = String(S?.storeNumber || '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+    const wantDate = String(S?.workDate || '').slice(0, 10);
+    const open = new Set(['queued', 'compressing', 'compressed', 'uploading', 'reconciling']);
+    return [...jobs.values()].filter((j) => {
+      if (!j || isSuperseded(j) || !open.has(j.status)) return false;
+      if (!wantStore || !wantDate) return true;
+      const gotStore = String(j.storeNumber || '').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+      const gotDate = String(j.workDate || '').slice(0, 10);
+      if (gotStore && gotStore !== wantStore) return false;
+      if (gotDate && gotDate !== wantDate) return false;
+      return true;
+    });
+  }
+
+  /* Accepted means the server already has the photo. Done means the upload
+     finished. Neither should keep a number on the screen, and the bytes can
+     leave the phone. An accepted job with no server id still has the only
+     copy, so it goes back into the queue instead of being dropped. */
+  function releaseHandedOff() {
+    const now = Date.now();
+    let n = 0;
+    for (const job of [...jobs.values()]) {
+      if (!job || isSuperseded(job)) continue;
+      if (job.status === 'accepted') {
+        const serverHasIt = !!(job.bufferedId || job.statusUrl || job.serverJobId);
+        const bytes = !!(job.dataUrl || job.blob || job.file);
+        if (!serverHasIt && bytes) {
+          job.status = 'compressed';
+          job.error = null;
+          job.updatedAt = now;
+          n += 1;
+          continue;
+        }
+        job.status = 'done';
+        job.localMirrorOk = true;
+        job.skipProd = true;
+        job.skipSi = true;
+        job.error = null;
+        job.updatedAt = now;
+        maybeOffloadJob(job);
+        n += 1;
+        continue;
+      }
+      if (job.status === 'done' && !job.offloaded && (job.dataUrl || job.blob || job.file || job.hasPayload)) {
+        job.localMirrorOk = true;
+        job.skipProd = true;
+        job.skipSi = true;
+        maybeOffloadJob(job);
+        n += 1;
+      }
+    }
+    if (n) {
+      persist();
+      emit('restored', null);
+    }
+    return n;
+  }
+
+  async function confirmClearShown() {
+    const list = shownJobs();
+    if (!list.length) {
+      releaseHandedOff();
+      return 0;
+    }
+    let ok = false;
+    if (global.EodAlerts?.showDialog) {
+      const id = await global.EodAlerts.showDialog({
+        title: 'Clear waiting photos?',
+        message: 'Removes the copies still waiting on this phone.',
+        buttons: [
+          { id: 'keep', label: 'Keep' },
+          { id: 'clear', label: 'Clear', primary: true },
+        ],
+      });
+      ok = id === 'clear';
+    } else {
+      ok = window.confirm('Remove the photos still waiting on this phone?');
+    }
+    if (!ok) return 0;
+    let n = 0;
+    for (const job of shownJobs()) {
+      if (removeJob(job.id)) n += 1;
+    }
+    releaseHandedOff();
+    return n;
+  }
+
   function pendingCounts() {
-    if (Logic.countJobs) return Logic.countJobs([...jobs.values()]);
+    const all = [...jobs.values()];
+    if (Logic.indicatorCounts) {
+      const S = global.EodSession?.state;
+      return Logic.indicatorCounts(all, {
+        storeNumber: S?.storeNumber,
+        workDate: S?.workDate,
+      });
+    }
+    if (Logic.countJobs) return Logic.countJobs(all);
     let compress = 0;
     let upload = 0;
     let failed = 0;
@@ -1952,6 +2052,7 @@
   }
 
   async function sweepStalled() {
+    releaseHandedOff();
     const now = Date.now();
     const stuck = listStalled(now);
     if (!stuck.length) return 0;
@@ -1980,7 +2081,8 @@
         /* Still not visible in set status. The buffer ack is the durable
            handoff - the server worker owns delivery from there - so after a
            grace period stop reporting it as the lead's problem. */
-        if (job.bufferedId && now - (Number(job.updatedAt) || now) > BUFFERED_GIVE_UP_MS) {
+        const handedAt = Number(job.bufferedAt) || Number(job.updatedAt) || now;
+        if (job.bufferedId && now - handedAt > BUFFERED_GIVE_UP_MS) {
           job.status = 'done';
           job.error = null;
           job.settledFromBuffer = true;
@@ -2006,6 +2108,7 @@
     if (started) return;
     started = true;
     restore().then(() => {
+      releaseHandedOff();
       schedulePump();
       reconcileOpenJobs();
       scheduleAcceptedPoll();
@@ -2064,6 +2167,8 @@
     jobsForSet,
     statusLabel,
     pendingCounts,
+    releaseHandedOff,
+    clearShownJobs: confirmClearShown,
     onChange,
     retry,
     retryFailed,

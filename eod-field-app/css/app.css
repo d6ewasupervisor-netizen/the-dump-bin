@@ -832,6 +832,7 @@ body.needs-auth .app-shell {
   cursor: pointer;
   flex: 0 0 auto;
 }
+.chrome-next-ico { display: none; width: 22px; height: 22px; border-radius: 6px; object-fit: cover; }
 .chrome-workflow { margin-left: auto; flex: 0 0 auto; }
 .chrome-store {
   font-weight: 800;
@@ -1289,6 +1290,60 @@ body:not(.role-lead):not(.role-supervisor):not(.role-admin) .bottom-nav [data-na
     right: auto;
     bottom: auto;
   }
+  #appChrome {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  #appChrome .chrome-row-top,
+  #appChrome .chrome-conn {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    gap: 4px;
+    flex: 0 1 auto;
+  }
+  #appChrome .chrome-row-top { flex: 1 1 auto; min-width: 0; }
+  #appChrome .chrome-conn { flex: 0 0 auto; }
+  #appChrome .chrome-store-stack { flex-direction: row; align-items: center; }
+  #appChrome .chrome-meta,
+  #appChrome .chrome-scan-label,
+  #appChrome .conn-label,
+  #appChrome .eod-signed-in,
+  #appChrome .chrome-next-label { display: none; }
+  #appChrome .chrome-scan-btn,
+  #appChrome .chrome-next {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    padding: 0;
+    gap: 0;
+  }
+  #appChrome .chrome-next-ico { display: block; }
+  #appChrome .conn-dot { min-width: 44px; padding: 0; gap: 0; }
+  #appChrome .chrome-dots { padding: 0 2px; gap: 0; }
+  #appChrome .eod-version-badge { padding: 0 6px; font-size: 11px; }
+  .bottom-nav button { min-width: 0; }
+  .bottom-nav .nav-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(9px, 2.6vw, 11px);
+  }
+  .eod-photo-queue-banner {
+    flex-wrap: nowrap;
+    margin: 4px 8px 0;
+    padding: 6px 8px;
+  }
+  .eod-photo-queue-banner .eod-banner-copy {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #queueBannerClear { min-height: 44px; padding: 0 12px; flex: 0 0 auto; }
 }
 
 @media (max-width: 560px) {
@@ -1300,10 +1355,9 @@ body:not(.role-lead):not(.role-supervisor):not(.role-admin) .bottom-nav [data-na
 @media (max-width: 420px) {
   .bottom-nav .nav-label { display: block; font-size: 11px; }
   .bottom-nav .nav-ico-img { width: 24px; height: 24px; }
-  .bottom-nav button { min-width: 44px; padding: 4px 2px; }
+  .bottom-nav button { min-width: 0; padding: 4px 0; }
   .chrome-stages { gap: 4px; font-size: 11px; flex-wrap: wrap; }
-  .chrome-workflow { flex-wrap: nowrap; gap: 8px; }
-  .chrome-next { max-width: 38vw; }
+  .chrome-workflow { flex-wrap: nowrap; gap: 4px; }
   .eod-signed-in { max-width: 30vw; }
 }
 
