@@ -912,7 +912,18 @@
         S.removeNote?.(`Not in store: ${label}`);
         S.removeNote?.(`Help desk: Set not in store — ${label}`);
         const list = (S.state.notInStoreSelected || []).filter((n) => n !== label);
-        S.patch({ notInStoreSelected: list }, 'helpdesk-nis');
+        const rowKey = String(row?.dbkey || '').replace(/\D/g, '').replace(/^0+/, '');
+        const labelName = String(label || '').trim().toLowerCase();
+        const reports = (S.state.helpdeskSubmittedReports || []).filter((report) => {
+          if (String(report?.issueTypeId || '') !== 'not_in_store') return true;
+          const meta = report.setMeta || {};
+          const name = String(meta.categoryName || report.categoryName || '').trim().toLowerCase();
+          const dbkey = String(meta.dbkey || report.dbkey || '').replace(/\D/g, '').replace(/^0+/, '');
+          if (rowKey && dbkey && rowKey === dbkey) return false;
+          if (labelName && name && labelName === name) return false;
+          return true;
+        });
+        S.patch({ notInStoreSelected: list, helpdeskSubmittedReports: reports, helpdeskResolution: null }, 'helpdesk-nis');
       }
     }
   }

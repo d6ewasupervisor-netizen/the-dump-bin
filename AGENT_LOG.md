@@ -1,3 +1,7 @@
+## 2026-11-30 — Field app 3.5.50: each store keeps its own lead and help desk line
+
+The lead email follows the shift on this store. A help desk report from another store, or a Not in Store line whose sheet row is complete, stays off the EOD. Hold the version badge until it reads v3.5.50.
+
 ## 2026-11-30 — Field app specialty bath bay width
 
 A 1-foot specialty bath bay is drawn at 12 inches by its merchandise height, with peg columns folded into 12 holes. Hold the version badge until it reads the new version.

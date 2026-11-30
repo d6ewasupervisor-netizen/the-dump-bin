@@ -99,7 +99,29 @@
     ].join('|');
   }
 
-  function clearLocalIdentity({ holdMirror = false, reason = 'identity-clear' } = {}) {
+  function clearStoreDayWork() {
+    state.helpdeskSubmittedReports = [];
+    state.helpdeskResolution = null;
+    state.notInStoreSelected = [];
+    state.notInSiSelected = [];
+    state.leadEmail = '';
+    state.profileEmail = '';
+    state.notes = '';
+    try {
+      const prev = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null') || {};
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({
+        name: state.profileName || prev.name || '',
+        email: '',
+      }));
+    } catch (_) {}
+    try {
+      global.allShiftsSetsMap = {};
+      global.allShiftsSetsMapStore = '';
+    } catch (_) {}
+  }
+
+  function clearLocalIdentity({ holdMirror = false, reason = 'identity-clear', storeDay = false } = {}) {
+    if (storeDay) clearStoreDayWork();
     try {
       global.EodVisitMemory?.captureFromSession?.({ state, resolvedLeadName });
     } catch (_) {}
@@ -163,7 +185,7 @@
       state.shifts = [];
       state.extraVisitIds = [];
       state.emailRecipients = [];
-      clearLocalIdentity({ holdMirror: false, reason: 'day-identity-clear' });
+      clearLocalIdentity({ holdMirror: false, reason: 'day-identity-clear', storeDay: true });
     }
     emit('dayConfirm');
   }
@@ -398,7 +420,7 @@
     const hydrateReason = /^(visit-mirror|team-session|load|auth-)/.test(String(reason || ''));
     if (!hydrateReason) {
       if ((storeMoved || dateMoved) && reason !== 'day-identity-clear' && reason !== 'identity-clear') {
-        clearLocalIdentity({ holdMirror: false, reason: 'patch-day-clear' });
+        clearLocalIdentity({ holdMirror: false, reason: 'patch-day-clear', storeDay: true });
       } else if (visitMoved && !storeMoved && !dateMoved && reason !== 'identity-clear') {
         clearLocalIdentity({ holdMirror: true, reason: 'patch-visit-clear' });
       }
@@ -622,6 +644,7 @@
             storeNumber: state.selectedShift.storeNumber,
             projectName: state.selectedShift.projectName,
             visitLead: state.selectedShift.visitLead,
+            visitLeadEmail: state.selectedShift.visitLeadEmail || state.leadEmail || '',
           }
         : null,
       savedAt: Date.now(),

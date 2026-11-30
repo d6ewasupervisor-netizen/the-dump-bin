@@ -593,10 +593,16 @@
       nameEl.readOnly = false;
     }
     paintLeadNameChips(leadOption);
-    if (email && !(S.state.profileEmail || '').trim()) {
-      S.patch({ profileEmail: email }, 'lead-email');
-      const emailEl = document.getElementById('visitEmail');
-      if (emailEl && !emailEl.value.trim()) emailEl.value = email;
+    const shiftEmail = String(source?.visitLeadEmail || source?.leadEmail || source?.email || '').trim();
+    const shown = shiftEmail || email;
+    const emailEl = document.getElementById('visitEmail');
+    if (shown) {
+      const current = String(S.state.profileEmail || '').trim().toLowerCase();
+      const leadCurrent = String(S.state.leadEmail || '').trim().toLowerCase();
+      if (current !== shown.toLowerCase() || leadCurrent !== shown.toLowerCase()) {
+        S.patch({ profileEmail: shown, leadEmail: shown }, 'lead-email');
+      }
+      if (emailEl) emailEl.value = shown;
     }
     const editBtn = document.getElementById('unlockProfileBtn');
     if (editBtn) editBtn.hidden = false;
@@ -637,12 +643,13 @@
         const email = resp.ok && data.email ? String(data.email).trim() : '';
         if (!email) return;
         if (visitId && String(S.state.selectedShift?.visitId || '') !== visitId) return;
-        if ((S.state.profileEmail || '').trim()) return;
-        S.patch({ profileEmail: email, profileLocked: true }, 'lead-email');
+        const current = String(S.state.profileEmail || '').trim().toLowerCase();
+        if (current === email.toLowerCase()) return;
+        S.patch({ profileEmail: email, leadEmail: email, profileLocked: false }, 'lead-email');
         const emailEl = document.getElementById('visitEmail');
-        if (emailEl && !emailEl.value.trim()) {
+        if (emailEl) {
           emailEl.value = email;
-          emailEl.readOnly = true;
+          emailEl.readOnly = false;
         }
       } catch (_) { /* optional */ }
     })();
@@ -1457,7 +1464,7 @@
         </div>
         <div class="field">
           <label>Lead email</label>
-          <input type="email" id="visitEmail" value="${esc(S.state.profileEmail)}" placeholder="you@example.com" ${S.state.profileLocked ? 'readonly' : ''}>
+          <input type="email" id="visitEmail" value="${esc(S.state.selectedShift?.visitLeadEmail || S.state.leadEmail || S.state.profileEmail || '')}" placeholder="you@example.com" ${S.state.profileLocked ? 'readonly' : ''}>
         </div>
         <button type="button" class="btn btn-secondary btn-block" id="unlockProfileBtn" ${S.state.profileLocked || S.state.selectedShift ? '' : 'hidden'}>Edit name / email</button>
       </div>

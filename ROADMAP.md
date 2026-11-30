@@ -1,5 +1,7 @@
 # Roadmap
 
+- Field app 3.5.50 (2026-11-30): the lead email and the EOD help desk line stay on this store. Hold the version badge until it reads v3.5.50.
+
 - Field app 3.5.48 (2026-11-30): phone header is one row of icons and lights. Waiting-photo counts clear once the server has them. Hold the version badge until it reads v3.5.48.
 
 - News reel (2026-11-23, branch `feat/news-reel`, not published). Page is `/newsreel/`. Publish with Pages only after eod-api migration 217 is live, or the list calls 404.

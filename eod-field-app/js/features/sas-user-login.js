@@ -61,8 +61,9 @@
       || st.leadName || st.profileName || shift.visitLead || shift.leadName || ''
     ).trim();
     const email = String(
-      st.profileEmail
-      || shift.visitLeadEmail || shift.leadEmail || shift.email
+      shift.visitLeadEmail || shift.leadEmail || shift.email
+      || st.leadEmail
+      || st.profileEmail
       || global.EodRoles?.getMe?.()?.email
       || ''
     ).trim();

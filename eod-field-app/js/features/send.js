@@ -335,6 +335,8 @@
   function helpdeskReports(S) {
     const raw = S.state.helpdeskSubmittedReports || [];
     const L = global.EodSendSheetsLogic;
+    const rows = S.state.sheet?.rows || [];
+    if (L?.reportsForStore) return L.reportsForStore(raw, S.state.storeNumber, rows);
     if (L?.realHelpdeskReports) return L.realHelpdeskReports(raw);
     return raw.filter((r) => r && typeof r === 'object' && (r.issueTypeId || r.details || r.customIssue));
   }

@@ -140,8 +140,20 @@
   }
 
   async function loadSets() {
+    const store = storeNo();
+    const key = `${store}|${todayIso()}`;
+    if (global.allShiftsSetsMapStore !== key) {
+      global.allShiftsSetsMap = {};
+      global.allShiftsSetsMapStore = key;
+      setsLoad = null;
+    }
     const existing = setsMap();
-    if (Object.keys(existing).length) return existing;
+    const shiftIds = new Set((st().shifts || []).map((shift) => visitKey(shift.visitId)));
+    const mine = {};
+    for (const [id, entry] of Object.entries(existing)) {
+      if (shiftIds.has(visitKey(id))) mine[id] = entry;
+    }
+    if (Object.keys(mine).length && Object.keys(mine).length === shiftIds.size) return mine;
     if (setsLoad) return setsLoad;
     setsLoad = (async () => {
       const shifts = Array.isArray(st().shifts) ? st().shifts : [];
@@ -161,6 +173,7 @@
         } catch (_) { /* optional */ }
       }));
       global.allShiftsSetsMap = map;
+      global.allShiftsSetsMapStore = key;
       return map;
     })();
     try {
@@ -170,8 +183,17 @@
     }
   }
 
+  function setsForThisStore() {
+    const shiftIds = new Set((st().shifts || []).map((shift) => visitKey(shift.visitId)));
+    const mine = {};
+    for (const [id, entry] of Object.entries(setsMap())) {
+      if (!shiftIds.size || shiftIds.has(visitKey(id))) mine[id] = entry;
+    }
+    return mine;
+  }
+
   function matchRowSet(row) {
-    const matched = global.EodSheetRowMatch?.matchProdSetForRow?.(row, setsMap());
+    const matched = global.EodSheetRowMatch?.matchProdSetForRow?.(row, setsForThisStore());
     if (matched) return matched;
     const dbkey = String(row?.dbkey || row?.dbKey || '').trim();
     if (!dbkey) return null;
@@ -614,6 +636,9 @@
     const shiftLabel = row.shiftType || st().selectedShift?.projectName || '';
     const name = row.catName || row.catId || row.dbkey || 'Unnamed set';
     if (match?.set) {
+      const setName = String(match.set.name || '').trim().toLowerCase();
+      const rowName = String(row.catName || '').trim().toLowerCase();
+      if (!rowName || !setName || rowName === setName) {
       return {
         issueTypeId: 'not_in_store',
         setEntryManual: false,
@@ -627,6 +652,7 @@
         details: 'Not in store.',
         sourceRowId: row.id || '',
       };
+      }
     }
     return {
       issueTypeId: 'not_in_store',
@@ -881,7 +907,8 @@
         }
         if (result.status === 'pending_approval') pendingApprover = result.approver || '';
         submitted.push(Object.assign({}, issue, {
-          setMeta: meta,
+          storeNumber: store,
+          setMeta: Object.assign({}, meta, { storeNumber: store }),
           details: issueDetails,
           issueTypeLabel: opt?.label || issue.issueTypeId,
           photos: [],

@@ -21,7 +21,12 @@
     const state = S?.state || {};
     // The lead the app actually knows is the selected shift's visit lead; a rep
     // never has state.leadEmail, which is why the column used to stay empty.
-    const leadEmail = state.leadEmail || state.selectedShift?.visitLeadEmail || '';
+    const shiftStore = String(state.selectedShift?.storeNumber || '').replace(/\D/g, '').replace(/^0+/, '');
+    const here = String(state.storeNumber || '').replace(/\D/g, '').replace(/^0+/, '');
+    const shiftOk = !shiftStore || !here || shiftStore === here;
+    const leadEmail = shiftOk
+      ? (state.selectedShift?.visitLeadEmail || state.leadEmail || '')
+      : '';
     return {
       storeNumber: state.storeNumber,
       workDate: state.workDate,
@@ -49,9 +54,7 @@
         extraVisitIds: Array.isArray(state.extraVisitIds) ? state.extraVisitIds.map(String) : [],
         managerNamePool: Array.isArray(state.managerNamePool) ? state.managerNamePool.slice() : [],
         fredmeyerEmailPool: Array.isArray(state.fredmeyerEmailPool) ? state.fredmeyerEmailPool.slice() : [],
-        helpdeskSubmittedReports: Array.isArray(state.helpdeskSubmittedReports)
-          ? state.helpdeskSubmittedReports.slice()
-          : [],
+        helpdeskSubmittedReports: scopedHelpdeskReports(state),
         helpdeskResolution: state.helpdeskResolution || null,
         addRetailOdysseyTeam: !!state.addRetailOdysseyTeam,
         selectedShift: state.selectedShift
@@ -68,6 +71,18 @@
         lieuSignoffStamp: state.lieuSignoffStamp || '',
       },
     };
+  }
+
+  function scopedHelpdeskReports(state) {
+    const raw = Array.isArray(state?.helpdeskSubmittedReports) ? state.helpdeskSubmittedReports : [];
+    const store = state?.storeNumber || '';
+    const rows = state?.sheet?.rows || [];
+    const list = global.EodSendSheetsLogic?.reportsForStore
+      ? global.EodSendSheetsLogic.reportsForStore(raw, store, rows)
+      : raw;
+    return list.map((report) => Object.assign({}, report, {
+      storeNumber: report.storeNumber || store,
+    }));
   }
 
   function hasWork(payload) {
@@ -140,11 +155,15 @@
       if (Array.isArray(p.fredmeyerEmailPool) && p.fredmeyerEmailPool.length) {
         patch.fredmeyerEmailPool = p.fredmeyerEmailPool.slice();
       }
-      if (Array.isArray(p.helpdeskSubmittedReports) && p.helpdeskSubmittedReports.length) {
-        const kept = global.EodSendSheetsLogic?.realHelpdeskReports
-          ? global.EodSendSheetsLogic.realHelpdeskReports(p.helpdeskSubmittedReports)
+      if (Array.isArray(p.helpdeskSubmittedReports)) {
+        const kept = global.EodSendSheetsLogic?.reportsForStore
+          ? global.EodSendSheetsLogic.reportsForStore(
+            p.helpdeskSubmittedReports,
+            S.state.storeNumber,
+            S.state.sheet?.rows
+          )
           : p.helpdeskSubmittedReports.filter((r) => r && typeof r === 'object');
-        if (kept.length) patch.helpdeskSubmittedReports = kept;
+        patch.helpdeskSubmittedReports = kept;
       }
       if (p.helpdeskResolution && typeof p.helpdeskResolution === 'object') {
         patch.helpdeskResolution = p.helpdeskResolution;

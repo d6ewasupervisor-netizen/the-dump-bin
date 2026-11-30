@@ -664,6 +664,69 @@
     return (Array.isArray(reports) ? reports : []).filter(isHelpdeskReport);
   }
 
+  function digitsOnly(value) {
+    return String(value == null ? '' : value).replace(/\D/g, '').replace(/^0+/, '');
+  }
+
+  function reportDbkey(report) {
+    const meta = (report && report.setMeta) || {};
+    return digitsOnly(meta.dbkey || report.dbkey || report.manualDbkey);
+  }
+
+  function reportStoreNumber(report) {
+    const meta = (report && report.setMeta) || {};
+    return digitsOnly(report.storeNumber || meta.storeNumber);
+  }
+
+  function reportCategoryName(report) {
+    const meta = (report && report.setMeta) || {};
+    return String(meta.categoryName || report.categoryName || report.manualSetName || '').trim().toLowerCase();
+  }
+
+  function sheetRowDbkey(row) {
+    return digitsOnly(row && (row.dbkey || row.dbKey));
+  }
+
+  function rowMarkedNis(row) {
+    const marks = (row && (row.marks || row.mark)) || {};
+    return !!(marks.notInStore || marks.not_in_store);
+  }
+
+  function rowMarkedComplete(row) {
+    if (rowMarkedNis(row)) return false;
+    const marks = (row && (row.marks || row.mark)) || {};
+    if (marks.complete || marks.completed) return true;
+    const live = (row && row.live) || {};
+    return !!(live.bothComplete || live.prodComplete);
+  }
+
+  function reportBelongsToStore(report, store, rows) {
+    const want = digitsOnly(store);
+    if (!want || !isHelpdeskReport(report)) return false;
+    const got = reportStoreNumber(report);
+    if (got && got !== want) return false;
+    const list = Array.isArray(rows) ? rows : [];
+    const dbkey = reportDbkey(report);
+    const name = reportCategoryName(report);
+    const byKey = dbkey ? list.find((row) => sheetRowDbkey(row) === dbkey) : null;
+    if (dbkey && list.length && !byKey) return false;
+    if (byKey && name) {
+      const rowName = String(byKey.catName || byKey.categoryName || '').trim().toLowerCase();
+      if (rowName && rowName !== name) return false;
+    }
+    if (byKey && String(report.issueTypeId || '') === 'not_in_store' && rowMarkedComplete(byKey)) return false;
+    if (!got && !dbkey) {
+      if (!name || !list.length) return false;
+      const named = list.filter((row) => String(row.catName || row.categoryName || '').trim().toLowerCase() === name);
+      return named.length === 1;
+    }
+    return true;
+  }
+
+  function reportsForStore(reports, store, rows) {
+    return realHelpdeskReports(reports).filter((report) => reportBelongsToStore(report, store, rows));
+  }
+
   function resolutionFromReports(list) {
     if (!list.length || !list.every((r) => r.resolved === 'Yes' || r.resolved === 'No')) return null;
     if (list.every((r) => r.resolved === 'Yes')) return { resolved: 'Yes', tempSolution: '' };
@@ -709,6 +772,8 @@
     helpdeskSignature,
     isHelpdeskReport,
     realHelpdeskReports,
+    reportBelongsToStore,
+    reportsForStore,
     helpdeskEodFields,
     padStore,
     receiptBelongsToVisit,
