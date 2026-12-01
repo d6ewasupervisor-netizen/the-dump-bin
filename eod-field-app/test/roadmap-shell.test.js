@@ -16,6 +16,8 @@ const {
   pegFrame,
   localPegColumn,
   bayHeadHtml,
+  facingPhrase,
+  itemHtml,
 } = require('../js/lib/si-planogram-board');
 
 function fakeDocument() {
@@ -134,6 +136,60 @@ test('feedback hub exposes persisted report history and review status', () => {
   assert.match(feedback, /\/api\/app-feedback\/mine\?limit=10/);
   assert.match(feedback, /item\.reviewStatus/);
   assert.match(feedback, /id="eodFbHistoryBtn"/);
+});
+
+test('shelf planogram repeats the product once per facing', () => {
+  if (!globalThis.EodApi) {
+    globalThis.EodApi = {
+      escapeHtml: (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
+    };
+  }
+  const wide = itemHtml({
+    name: 'Planters Deluxe Mixed Nuts',
+    upc: '0002900002388',
+    h: 2,
+    shelf: 1,
+    position: 1,
+    imageUrl: '/api/field-set/planogram-image?productId=1',
+  }, 1, '', 1, null);
+  assert.equal((wide.match(/data-pog-src=/g) || []).length, 2);
+  assert.match(wide, /data-facings="2"/);
+  assert.match(wide, /flex:2 1 0/);
+  assert.match(wide, /2 facings/);
+  const single = itemHtml({
+    name: 'Kroger Freeze Dried Strawberries',
+    upc: '011110159748',
+    h: 1,
+    shelf: 10,
+    position: 1,
+    imageUrl: '/api/field-set/planogram-image?productId=2',
+  }, 1, '', 1, null);
+  assert.equal((single.match(/data-pog-src=/g) || []).length, 1);
+  assert.match(single, /data-facings="1"/);
+  assert.equal(facingPhrase('1'), '1 facing');
+  assert.equal(facingPhrase('4'), '4 facings');
+  const scaled = itemHtml({ name: 'Solo', h: 1, upc: '1', shelf: 2, position: 1, imageUrl: '/x' }, 1, '', 2, null);
+  assert.match(scaled, /flex:2 1 0/);
+  const peg = itemHtml({
+    name: 'Brush',
+    h: 2,
+    upc: '3',
+    shelf: 1,
+    position: 1,
+    imageUrl: '/peg',
+  }, 1, '', 1, { col: 1, row: 1, span: 2 });
+  assert.equal((peg.match(/data-pog-src=/g) || []).length, 2);
+  assert.match(peg, /grid-column:1\/span 2/);
+  const inch = itemHtml({
+    name: 'Planters Dry Roasted Peanuts',
+    h: 4,
+    upc: '4',
+    shelf: 1,
+    position: 3,
+    imageUrl: '/inch',
+  }, 1, '', 1, { inch: true, left: 0, top: 0, width: 10, height: 20 });
+  assert.equal((inch.match(/data-pog-src=/g) || []).length, 1);
+  assert.match(inch, /data-facings="4"/);
 });
 
 test('planogram normalizes every shelf to the widest shelf without gaps', () => {

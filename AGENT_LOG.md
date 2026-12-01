@@ -1,3 +1,7 @@
+## 2026-12-01 — Field app 3.5.51: planogram facings are drawn across the shelf
+
+A shelf item is as wide as its facing count, and the product photo is repeated once per facing. The item detail names the count (1 facing, 4 facings). A bay that is already drawn in inches still places one photo per facing. Hold the version badge until it reads v3.5.51.
+
 ## 2026-11-30 — Field app 3.5.50: each store keeps its own lead and help desk line
 
 The lead email follows the shift on this store. A help desk report from another store, or a Not in Store line whose sheet row is complete, stays off the EOD. Hold the version badge until it reads v3.5.50.

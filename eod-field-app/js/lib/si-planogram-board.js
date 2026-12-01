@@ -248,6 +248,12 @@
     return it && CHG_LABEL[it.pogAction] ? it.pogAction : '';
   }
 
+  function facingPhrase(raw) {
+    const faces = Math.round(Number(raw));
+    if (!Number.isFinite(faces) || faces < 1) return '';
+    return faces === 1 ? '1 facing' : `${faces} facings`;
+  }
+
   function itemHtml(it, bay, highlightUpc, widthScale, pegPlacement) {
     const change = chgKey(it);
     const chg = change ? ` chg chg-${change}` : '';
@@ -258,8 +264,9 @@
     const peg = pegPlacement ? ' si-pog-peg-item' : '';
     const loc = locLine(it, bay);
     const faces = facingUnits(it);
+    const copies = inch ? 1 : faces;
     const faceMark = faces > 1 ? `<span class="si-pog-face-count">x${faces}</span>` : '';
-    const grow = Math.max(0.0001, Number(widthScale) || 1);
+    const grow = Math.max(0.0001, Number(widthScale) || 1) * (pegPlacement ? 1 : faces);
     const noImg = it.imageUrl ? '' : ' no-img';
     const label = it.name || it.brand || it.upc || '';
     const style = inch
@@ -268,8 +275,10 @@
         ? `grid-column:${pegPlacement.col}/span ${pegPlacement.span};grid-row:${pegPlacement.row}`
         : `flex:${grow} 1 0`;
     const position = it.itemPosition || it.position || '';
+    const oneThumb = `<div class="si-pog-thumb">${it.imageUrl ? `<img alt="" data-pog-src="${esc(it.imageUrl)}">` : ''}<div class="si-pog-fallback">${esc(label)}</div></div>`;
+    const faceStrip = `<div class="si-pog-faces">${oneThumb.repeat(copies)}</div>`;
     return `<article class="si-pog-item${peg}${chg}${st}${hit}${noImg}" style="${style}" role="button" tabindex="0"
-      aria-label="${esc(`${label}${position ? `, position ${position}` : ''}`)}"
+      aria-label="${esc(`${label}${position ? `, position ${position}` : ''}, ${facingPhrase(faces)}`)}"
       data-name="${esc(it.name || '')}"
       data-upc="${esc(it.upc || '')}"
       data-brand="${esc(it.brand || '')}"
@@ -280,17 +289,15 @@
       data-bay="${esc(bay)}"
       data-aisle="${esc(it.aisle || '')}"
       data-loc="${esc(loc)}"
+      data-facings="${esc(faces)}"
       data-pog-action="${esc(it.pogAction || '')}"
       data-pog-handle="${esc(it.pogHandle || '')}"
       data-pog-was="${esc(it.pogWas || '')}"
       data-image="${esc(it.imageUrl || '')}">
       ${chgBadge}
       ${pegPlacement ? `<span class="si-pog-peg-pos">${esc(position)}</span>` : ''}
-      ${pegPlacement && faces > 1 ? `<span class="si-pog-face-count si-pog-face-count-peg">x${faces}</span>` : ''}
-      <div class="si-pog-thumb">
-        ${it.imageUrl ? `<img alt="" data-pog-src="${esc(it.imageUrl)}">` : ''}
-        <div class="si-pog-fallback">${esc(label)}</div>
-      </div>
+      ${pegPlacement && faces > 1 && copies === 1 ? `<span class="si-pog-face-count si-pog-face-count-peg">x${faces}</span>` : ''}
+      ${faceStrip}
       <div class="si-pog-meta">
         <div class="si-pog-name">${esc(it.name || '')}</div>
         ${it.size ? `<div class="si-pog-size">${esc(it.size)}</div>` : ''}
@@ -595,15 +602,28 @@
     img.removeAttribute('src');
   }
 
+  function paintBlob(imgs, blob) {
+    const url = URL.createObjectURL(blob);
+    imgs.forEach((img) => {
+      img.src = url;
+      img.removeAttribute('data-pog-src');
+    });
+  }
+
   async function hydrateImages(root) {
     if (!root) return { wanted: 0, loaded: 0 };
     const imgs = [...root.querySelectorAll('img[data-pog-src]')];
-    let loaded = 0;
-    await mapPool(imgs, IMAGE_CONCURRENCY, async (img) => {
+    const groups = new Map();
+    imgs.forEach((img) => {
       const path = img.getAttribute('data-pog-src') || '';
+      if (!groups.has(path)) groups.set(path, []);
+      groups.get(path).push(img);
+    });
+    let loaded = 0;
+    await mapPool([...groups.entries()], IMAGE_CONCURRENCY, async ([path, group]) => {
       const abs = absUrl(path);
       if (!path || !abs) {
-        failImage(img);
+        group.forEach(failImage);
         return;
       }
       try {
@@ -611,29 +631,27 @@
         if (cached && cached.ok) {
           const blob = await cached.blob();
           if (blob && blob.size) {
-            img.src = URL.createObjectURL(blob);
-            img.removeAttribute('data-pog-src');
-            loaded += 1;
+            paintBlob(group, blob);
+            loaded += group.length;
             return;
           }
         }
         const resp = await global.authFetch(abs, { skipBusy: true });
         if (!resp.ok) {
-          failImage(img);
+          group.forEach(failImage);
           return;
         }
         const copy = resp.clone();
         await cachePut(abs, copy);
         const blob = await resp.blob();
         if (!blob || !blob.size) {
-          failImage(img);
+          group.forEach(failImage);
           return;
         }
-        img.src = URL.createObjectURL(blob);
-        img.removeAttribute('data-pog-src');
-        loaded += 1;
+        paintBlob(group, blob);
+        loaded += group.length;
       } catch (_) {
-        failImage(img);
+        group.forEach(failImage);
       }
     });
     return { wanted: imgs.length, loaded };
@@ -725,6 +743,7 @@
     const size = el.getAttribute('data-size') || '';
     const image = el.getAttribute('data-image') || '';
     const handle = el.getAttribute('data-pog-handle') || '';
+    const faceLine = facingPhrase(el.getAttribute('data-facings'));
     const loc = el.getAttribute('data-loc') || locLine({
       aisle: el.getAttribute('data-aisle') || '',
       shelf: el.getAttribute('data-shelf'),
@@ -747,6 +766,7 @@
         ${priceBlock}
         ${upc ? `<div>UPC ${esc(upc)}</div>` : ''}
         <div>${esc(loc)}</div>
+        ${faceLine ? `<div>${esc(faceLine)}</div>` : ''}
         ${handle ? `<div class="eod-pog-item-handle">${esc(handle)}</div>` : ''}
         ${brand ? `<div>${esc(brand)}</div>` : ''}
         ${size ? `<div>${esc(size)}</div>` : ''}
@@ -1129,6 +1149,8 @@
     pegFrame,
     localPegColumn,
     bayHeadHtml,
+    facingPhrase,
+    itemHtml,
     filterHtml,
     isPegBay,
   };
