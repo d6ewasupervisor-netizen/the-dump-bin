@@ -151,6 +151,31 @@
   // every URL in a message (some scans run page scripts), so an automatic
   // exchange would burn the single-use link before the person taps it. Show one
   // "Continue to sign in" button and POST /api/verify-token only on that click.
+  function whenBody() {
+    if (document.body) return Promise.resolve();
+    return new Promise(function (resolve) {
+      document.addEventListener('DOMContentLoaded', function () { resolve(); }, { once: true });
+    });
+  }
+
+  // This script is the first tag in <head>, so document.body is still null
+  // when a magic link arrives. Building the Continue card immediately throws,
+  // the hub paints with no session, and the next click is a fresh sign-in.
+  // Hold every click that is not the Continue card until the session is stored.
+  function holdClicksUntilSession() {
+    function block(event) {
+      if (getSession()) {
+        document.removeEventListener('click', block, true);
+        return;
+      }
+      var el = event.target;
+      if (el && el.closest && el.closest('#__dumpbin_auth_gate_continue')) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    document.addEventListener('click', block, true);
+  }
+
   function exchangeLinkToken() {
     var qp = new URLSearchParams(location.search);
     var linkToken = qp.get('token');
@@ -161,8 +186,9 @@
     var newUrl = location.pathname + (qp.toString() ? ('?' + qp.toString()) : '') + location.hash;
     try { history.replaceState({}, '', newUrl); } catch (_) {}
 
-    return new Promise(function (resolve) {
-      revealPage();
+    holdClicksUntilSession();
+    return whenBody().then(function () {
+      return new Promise(function (resolve) {
       var overlay = document.createElement('div');
       overlay.id = '__dumpbin_auth_gate_continue';
       overlay.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,32,.78);z-index:2147483000;'
@@ -194,6 +220,7 @@
       card.appendChild(alt);
       overlay.appendChild(card);
       document.body.appendChild(overlay);
+      revealPage();
 
       btn.addEventListener('click', async function () {
         btn.disabled = true;
@@ -213,6 +240,12 @@
             return;
           }
           setSession(data.token);
+          if (!getSession()) {
+            err.textContent = 'This browser blocked sign-in. Open the link in Chrome or Safari, then press Continue.';
+            btn.disabled = false;
+            btn.textContent = 'Continue to sign in';
+            return;
+          }
           if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
           resolve(true);
         } catch (_) {
@@ -220,6 +253,7 @@
           btn.disabled = false;
           btn.textContent = 'Continue to sign in';
         }
+      });
       });
     });
   }
@@ -393,6 +427,7 @@
     }
 
     if (hasToken) {
+      hidePage();
       var ok = await exchangeLinkToken();
       if (!ok) {
         bounceToSignIn('verify-token did not produce a session');
