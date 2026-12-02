@@ -1,3 +1,7 @@
+## 2026-12-02 — Magic-link sign-in keeps the session
+
+`auth-gate.js` runs in the page head, before `document.body` exists. The Continue card never mounted, the hub showed with no session, and the next click returned to the login page. The card now waits for the body. Home loads `auth-gate.js?v=20261202-signin-hold`.
+
 ## 2026-12-01 — Field app 3.5.51: planogram facings are drawn across the shelf
 
 A shelf item is as wide as its facing count, and the product photo is repeated once per facing. The item detail names the count (1 facing, 4 facings). A bay that is already drawn in inches still places one photo per facing. Hold the version badge until it reads v3.5.51.
