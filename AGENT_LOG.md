@@ -1,3 +1,7 @@
+## 2026-12-03 — CAF 1.8 on behalf and rehearsal
+
+The form records the selected supervisor. Rehearsal keeps the send off the associate and that supervisor. Version 1.8.
+
 ## 2026-12-03 — CAF 1.7 supervisor roster
 
 Issue CAF has a supervisor list and that supervisor's associates, with email and phone filled from the roster. Refresh roster asks eod-api to walk the Employee Data Extractor through the Automator PC bridge. Needs the matching eod-api deploy.

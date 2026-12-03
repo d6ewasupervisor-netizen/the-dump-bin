@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="caf-app-version" content="1.7">
+<meta name="caf-app-version" content="1.8">
 <title>Corrective Action Forms</title>
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -169,6 +169,9 @@ textarea{min-height:96px;resize:vertical}
               <option value="both">Email + Text</option>
               <option value="link_only">Link only (copy yourself)</option>
             </select>
+            <label style="margin-top:10px;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)">
+              <input id="rehearsalDelivery" type="checkbox" style="width:auto;margin-right:8px"> Rehearsal
+            </label>
             <p class="muted" style="margin-top:6px">Email is primary. Texts require prior JOIN opt-in; daily caps also apply.</p>
           </div>
         </div>
@@ -646,7 +649,10 @@ textarea{min-height:96px;resize:vertical}
     el.innerHTML = data.items.map(function (c) {
       return '<div class="card list-item" data-id="' + c.id + '">'
         + '<div><h3>' + escapeHtml(c.associateName) + ' — ' + escapeHtml(c.subject) + '</h3>'
-        + '<div class="muted">' + escapeHtml(c.discussionDate || '') + ' · ' + escapeHtml(c.supervisorName || '') + '</div>'
+        + '<div class="muted">' + escapeHtml(c.discussionDate || '') + ' · ' + escapeHtml(c.supervisorName || '')
+        + (c.onBehalf ? ' · issued by ' + escapeHtml(c.issuedByName || c.issuedByEmail || '') : '')
+        + (c.testDelivery ? ' · rehearsal' : '')
+        + '</div>'
         + '<div style="margin-top:8px">' + badge(c.status)
         + (c.viewCount ? ' · views ' + c.viewCount : '')
         + (c.signedAt ? ' · signed ' + new Date(c.signedAt).toLocaleString() : '')
@@ -701,6 +707,10 @@ textarea{min-height:96px;resize:vertical}
           }).join('<br>')
           : escapeHtml((c.priorDate || '—') + (c.priorSubject ? (' · ' + c.priorSubject) : ''))
       ) + '</dd>'
+      + '<dt>Supervisor</dt><dd>' + escapeHtml(c.supervisorName || '—')
+      + (c.onBehalf ? ' · issued by ' + escapeHtml(c.issuedByName || c.issuedByEmail || '') : '')
+      + (c.testDelivery ? ' · rehearsal' : '')
+      + '</dd>'
       + '<dt>Store</dt><dd>' + escapeHtml(c.storeLocation || '—') + '</dd>'
       + '<dt>Delivery</dt><dd>' + escapeHtml(c.deliveryMethod || '') + ' · ' + escapeHtml(c.deliveryTarget || '—') + '</dd>'
       + '<dt>Sign link</dt><dd><a href="' + escapeHtml(c.signUrl) + '" style="color:var(--accent)">' + escapeHtml(c.signUrl) + '</a></dd>'
@@ -788,6 +798,7 @@ textarea{min-height:96px;resize:vertical}
     e.preventDefault();
     if (supPad.isEmpty()) { showMsg('Supervisor signature is required.', false); return; }
     var pick = reports.find(function (r) { return String(r.workdayId || r.sasEmployeeId) === $('associatePick').value; });
+    var sup = selectedSupervisor();
     var body = {
       templateKey: $('templateKey').value,
       subject: $('subject').value,
@@ -805,7 +816,8 @@ textarea{min-height:96px;resize:vertical}
       details: $('details').value,
       requiredImprovement: $('requiredImprovement').value,
       supervisorSignature: supPad.toDataURL(),
-      supervisorName: actor && actor.displayName
+      supervisorWorkdayId: sup && sup.workdayId,
+      testDelivery: !!($('rehearsalDelivery') && $('rehearsalDelivery').checked)
     };
     $('submitBtn').disabled = true;
     try {
