@@ -1,3 +1,7 @@
+## 2026-12-03 — CAF 1.9
+
+Version badge only. The PDF placement fix is on eod-api.
+
 ## 2026-12-03 — CAF 1.8 on behalf and rehearsal
 
 The form records the selected supervisor. Rehearsal keeps the send off the associate and that supervisor. Version 1.8.
