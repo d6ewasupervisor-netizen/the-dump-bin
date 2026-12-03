@@ -1,5 +1,7 @@
 # Roadmap
 
+- CAF 1.7 (2026-12-03): supervisor picker, associate contact from the roster, Refresh roster. Pages publish plus the eod-api deploy. Refresh does nothing until that API is live and the Automator tab is signed into SAS.
+
 - Field app 3.5.50 (2026-11-30): the lead email and the EOD help desk line stay on this store. Hold the version badge until it reads v3.5.50.
 
 - Field app 3.5.48 (2026-11-30): phone header is one row of icons and lights. Waiting-photo counts clear once the server has them. Hold the version badge until it reads v3.5.48.

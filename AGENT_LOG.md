@@ -1,3 +1,7 @@
+## 2026-12-03 — CAF 1.7 supervisor roster
+
+Issue CAF has a supervisor list and that supervisor's associates, with email and phone filled from the roster. Refresh roster asks eod-api to walk the Employee Data Extractor through the Automator PC bridge. Needs the matching eod-api deploy.
+
 ## 2026-12-02 — Magic-link sign-in keeps the session
 
 `auth-gate.js` runs in the page head, before `document.body` exists. The Continue card never mounted, the hub showed with no session, and the next click returned to the login page. The card now waits for the body. Home loads `auth-gate.js?v=20261202-signin-hold`.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="caf-app-version" content="1.6">
+<meta name="caf-app-version" content="1.7">
 <title>Corrective Action Forms</title>
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -112,6 +112,14 @@ textarea{min-height:96px;resize:vertical}
 
     <section class="panel" id="panel-create">
       <form id="createForm" class="card">
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+          <div style="flex:1;min-width:220px">
+            <label>Supervisor</label>
+            <select id="supervisorPick"></select>
+          </div>
+          <button type="button" class="btn" id="refreshRosterBtn">Refresh roster</button>
+        </div>
+        <p class="muted" id="supervisorContact" style="margin:-4px 0 12px"></p>
         <div class="grid">
           <div class="row">
             <label>CAF type</label>
@@ -134,7 +142,7 @@ textarea{min-height:96px;resize:vertical}
             <input id="storeLocation" placeholder="e.g. FM 28">
           </div>
           <div class="row">
-            <label>Associate (direct reports)</label>
+            <label>Associate</label>
             <select id="associatePick"><option value="">— Select or type below —</option></select>
           </div>
           <div class="row">
@@ -237,7 +245,10 @@ textarea{min-height:96px;resize:vertical}
 (function () {
   var templates = [];
   var reports = [];
+  var supervisors = [];
   var actor = null;
+  var rosterRefreshTimer = null;
+  var rosterPollSawRunning = false;
   var current = null;
   var templateMap = {};
   var priorTypes = ['Verbal Correction', 'Written Warning'];
@@ -253,6 +264,147 @@ textarea{min-height:96px;resize:vertical}
   function employeeIdForReport(r) {
     if (!r) return '';
     return String(r.sasEmployeeId || r.workdayId || '');
+  }
+
+  function personOptionLabel(r) {
+    var idPart = employeeIdForReport(r);
+    return (r.name || 'Associate')
+      + (idPart ? ' · ID ' + idPart : '')
+      + (r.title ? ' — ' + r.title : '');
+  }
+
+  function contactLine(person) {
+    if (!person) return '';
+    var bits = [];
+    if (person.email) bits.push(person.email);
+    if (person.phone) bits.push(person.phone);
+    return bits.join(' · ');
+  }
+
+  function selectedSupervisor() {
+    return supervisors.find(function (s) {
+      return String(s.workdayId || '') === $('supervisorPick').value;
+    }) || null;
+  }
+
+  function associatesForSupervisor(workdayId) {
+    var id = String(workdayId || '');
+    if (!id) return [];
+    return reports.filter(function (r) { return String(r.supervisorId || '') === id; });
+  }
+
+  function renderSupervisorContact() {
+    var el = $('supervisorContact');
+    if (!el) return;
+    el.textContent = contactLine(selectedSupervisor());
+  }
+
+  function renderAssociates() {
+    var ap = $('associatePick');
+    if (!ap) return;
+    var current = ap.value;
+    var list = associatesForSupervisor($('supervisorPick').value);
+    ap.innerHTML = '<option value="">— Select or type below —</option>';
+    list.forEach(function (r) {
+      var o = document.createElement('option');
+      o.value = String(r.workdayId || r.sasEmployeeId);
+      o.textContent = personOptionLabel(r);
+      ap.appendChild(o);
+    });
+    if (current && list.some(function (r) { return String(r.workdayId || r.sasEmployeeId) === current; })) {
+      ap.value = current;
+    }
+  }
+
+  function applyRoster(data) {
+    supervisors = data.supervisors || [];
+    reports = data.reports || [];
+    var sel = $('supervisorPick');
+    var current = sel.value;
+    sel.innerHTML = '';
+    if (!supervisors.length) {
+      var empty = document.createElement('option');
+      empty.value = '';
+      empty.textContent = '— No supervisors on the roster —';
+      sel.appendChild(empty);
+    }
+    supervisors.forEach(function (s) {
+      var o = document.createElement('option');
+      o.value = String(s.workdayId || '');
+      o.textContent = personOptionLabel(s);
+      sel.appendChild(o);
+    });
+    var prefer = current || (actor && actor.workdayId) || '';
+    if (prefer && Array.prototype.some.call(sel.options, function (o) { return o.value === String(prefer); })) {
+      sel.value = String(prefer);
+    }
+    renderSupervisorContact();
+    renderAssociates();
+  }
+
+  function stopRosterPoll() {
+    if (rosterRefreshTimer) {
+      clearInterval(rosterRefreshTimer);
+      rosterRefreshTimer = null;
+    }
+  }
+
+  function startRosterPoll() {
+    if (rosterRefreshTimer) return;
+    rosterPollSawRunning = true;
+    rosterRefreshTimer = setInterval(function () {
+      api('/api/caf/roster').then(function (data) {
+        applyRoster(data);
+        var refresh = data.refresh || {};
+        if (refresh.running) return;
+        stopRosterPoll();
+        $('refreshRosterBtn').disabled = false;
+        if (refresh.error) showMsg(refresh.error, false);
+        else if (rosterPollSawRunning) showMsg('Roster updated.', true);
+        rosterPollSawRunning = false;
+      }).catch(function () {});
+    }, 4000);
+  }
+
+  function rosterNeedsRefresh(data) {
+    var sups = data.supervisors || [];
+    if (sups.length < 2) return true;
+    var ids = {};
+    sups.forEach(function (s) { if (s.workdayId) ids[String(s.workdayId)] = true; });
+    var linked = (data.reports || []).some(function (r) { return ids[String(r.supervisorId || '')]; });
+    return !linked;
+  }
+
+  async function startRosterRefresh() {
+    $('refreshRosterBtn').disabled = true;
+    try {
+      var data = await api('/api/caf/roster/refresh', { method: 'POST' });
+      if (data.started || data.alreadyRunning) {
+        showMsg('Refreshing roster from SAS.', true);
+        startRosterPoll();
+      }
+    } catch (err) {
+      $('refreshRosterBtn').disabled = false;
+      showMsg(err.message, false);
+    }
+  }
+
+  async function loadRoster() {
+    var data = await api('/api/caf/roster');
+    applyRoster(data);
+    var refresh = data.refresh || {};
+    if (refresh.running) {
+      $('refreshRosterBtn').disabled = true;
+      startRosterPoll();
+      return;
+    }
+    if (refresh.error) showMsg(refresh.error, false);
+    var attempted = false;
+    try { attempted = sessionStorage.getItem('cafRosterRefresh') === '1'; } catch (_) {}
+    if (!attempted && rosterNeedsRefresh(data)) {
+      try { sessionStorage.setItem('cafRosterRefresh', '1'); } catch (_) {}
+      await startRosterRefresh();
+    }
   }
 
   function renderPriorSlots() {
@@ -675,6 +827,15 @@ textarea{min-height:96px;resize:vertical}
     }
   };
 
+  $('supervisorPick').onchange = function () {
+    renderSupervisorContact();
+    renderAssociates();
+    $('associateName').value = '';
+    $('associateEmail').value = '';
+    $('associatePhone').value = '';
+    $('associateEmployeeId').value = '';
+  };
+  $('refreshRosterBtn').onclick = function () { startRosterRefresh(); };
   $('associatePick').onchange = function () {
     var pick = reports.find(function (r) { return String(r.workdayId || r.sasEmployeeId) === $('associatePick').value; });
     if (!pick) return;
@@ -727,19 +888,10 @@ textarea{min-height:96px;resize:vertical}
       renderPriorSlots();
       $('discussionDate').value = localDateInputValue(new Date());
       try {
-        var rep = await api('/api/caf/reports');
-        reports = rep.reports || [];
-        var ap = $('associatePick');
-        reports.forEach(function (r) {
-          var o = document.createElement('option');
-          o.value = String(r.workdayId || r.sasEmployeeId);
-          var idPart = employeeIdForReport(r);
-          o.textContent = (r.name || 'Associate')
-            + (idPart ? ' · ID ' + idPart : '')
-            + (r.title ? ' — ' + r.title : '');
-          ap.appendChild(o);
-        });
-      } catch (_) {}
+        await loadRoster();
+      } catch (rosterErr) {
+        showMsg(rosterErr.message || 'Roster did not load.', false);
+      }
       $('app').hidden = false;
       await loadList();
     } catch (err) {
