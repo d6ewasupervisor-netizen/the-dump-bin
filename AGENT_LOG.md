@@ -1,3 +1,7 @@
+## 2026-12-03 — CAF 1.10 employee id
+
+The associate field and the dropdown show the PROD id, the same number on the PROD profile.
+
 ## 2026-12-03 — CAF 1.9
 
 Version badge only. The PDF placement fix is on eod-api.
