@@ -1,3 +1,7 @@
+## 2026-12-03 — CAF 1.11 sent-by wording
+
+Version badge. The email wording is on eod-api.
+
 ## 2026-12-03 — CAF 1.10 employee id
 
 The associate field and the dropdown show the PROD id, the same number on the PROD profile.
