@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="caf-app-version" content="1.12">
+<meta name="caf-app-version" content="1.13">
 <title>Corrective Action Forms</title>
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -220,8 +220,10 @@ textarea{min-height:96px;resize:vertical}
         <button class="btn" id="pdfBtn">Download SAS PDF</button>
         <button class="btn" id="resendBtn">Resend</button>
         <button class="btn" id="faxBtn">Fax to store</button>
+        <button class="btn" id="noticeBtn" hidden>24-hour notice</button>
+        <button class="btn danger" id="finalBtn" hidden>Termination email</button>
         <button class="btn danger" id="voidBtn">Void</button>
-        <button class="btn danger" id="deleteBtn">Delete</button>
+        <button class="btn danger" id="deleteBtn" hidden>Delete</button>
         <button class="btn" id="copyLinkBtn">Copy sign link</button>
       </div>
       <div class="card" id="faxPanel" hidden style="margin-top:12px">
@@ -659,7 +661,10 @@ textarea{min-height:96px;resize:vertical}
         + (c.signedAt ? ' · signed ' + new Date(c.signedAt).toLocaleString() : '')
         + '</div></div>'
         + '<div class="actions"><button class="btn" data-open="' + c.id + '">Open</button>'
-        + '<button class="btn danger" data-delete="' + c.id + '" data-name="' + escapeHtml(c.associateName) + '">Delete</button></div></div>';
+        + (c.status === 'voided'
+          ? '<button class="btn danger" data-delete="' + c.id + '" data-name="' + escapeHtml(c.associateName) + '">Delete</button>'
+          : '')
+        + '</div></div>';
     }).join('');
     el.querySelectorAll('[data-open]').forEach(function (b) {
       b.onclick = function () { openDetail(Number(b.getAttribute('data-open'))); };
@@ -758,6 +763,14 @@ textarea{min-height:96px;resize:vertical}
         + note
         + '</div>';
     }).join('') || 'No events.';
+    var notice = (data.events || []).filter(function (e) { return e.eventType === 'noncomm_notice'; }).pop();
+    var finalEv = (data.events || []).filter(function (e) { return e.eventType === 'noncomm_final'; }).pop();
+    var voided = c.status === 'voided';
+    $('deleteBtn').hidden = !voided;
+    $('noticeBtn').hidden = voided || !!notice;
+    var noticeReady = notice && (Date.now() >= new Date(notice.createdAt).getTime() + 24 * 60 * 60 * 1000);
+    $('finalBtn').hidden = voided || !notice || !!finalEv;
+    $('finalBtn').disabled = !noticeReady;
     if (c.storeLocation) {
       $('faxStoreNumber').value = String(c.storeLocation).replace(/[^\d]/g, '') || c.storeLocation;
     }
@@ -771,6 +784,24 @@ textarea{min-height:96px;resize:vertical}
       showMsg('Resent.', true);
       await openDetail(current.id);
       await loadList();
+    } catch (err) { showMsg(err.message, false); }
+  };
+  $('noticeBtn').onclick = async function () {
+    if (!current) return;
+    if (!confirm('Send the 24-hour notice to ' + current.associateName + '?')) return;
+    try {
+      await api('/api/caf/' + current.id + '/noncomm/notice', { method: 'POST', body: '{}' });
+      showMsg('24-hour notice sent.', true);
+      await openDetail(current.id);
+    } catch (err) { showMsg(err.message, false); }
+  };
+  $('finalBtn').onclick = async function () {
+    if (!current || $('finalBtn').disabled) return;
+    if (!confirm('Send the termination email to ' + current.associateName + '?')) return;
+    try {
+      await api('/api/caf/' + current.id + '/noncomm/final', { method: 'POST', body: '{}' });
+      showMsg('Termination email sent.', true);
+      await openDetail(current.id);
     } catch (err) { showMsg(err.message, false); }
   };
   $('deleteBtn').onclick = function () {

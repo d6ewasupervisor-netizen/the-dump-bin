@@ -1,3 +1,7 @@
+## 2026-12-04 — CAF 1.13 escalation
+
+Detail page has 24-hour notice, then Termination email after 24 hours. Delete is only on a voided CAF.
+
 ## 2026-12-04 — CAF 1.12 delete
 
 Each board row and the detail page can delete a CAF after a confirm.
