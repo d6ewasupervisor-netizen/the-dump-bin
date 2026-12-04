@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="caf-app-version" content="1.11">
+<meta name="caf-app-version" content="1.12">
 <title>Corrective Action Forms</title>
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -221,6 +221,7 @@ textarea{min-height:96px;resize:vertical}
         <button class="btn" id="resendBtn">Resend</button>
         <button class="btn" id="faxBtn">Fax to store</button>
         <button class="btn danger" id="voidBtn">Void</button>
+        <button class="btn danger" id="deleteBtn">Delete</button>
         <button class="btn" id="copyLinkBtn">Copy sign link</button>
       </div>
       <div class="card" id="faxPanel" hidden style="margin-top:12px">
@@ -657,11 +658,35 @@ textarea{min-height:96px;resize:vertical}
         + (c.viewCount ? ' · views ' + c.viewCount : '')
         + (c.signedAt ? ' · signed ' + new Date(c.signedAt).toLocaleString() : '')
         + '</div></div>'
-        + '<button class="btn" data-open="' + c.id + '">Open</button></div>';
+        + '<div class="actions"><button class="btn" data-open="' + c.id + '">Open</button>'
+        + '<button class="btn danger" data-delete="' + c.id + '" data-name="' + escapeHtml(c.associateName) + '">Delete</button></div></div>';
     }).join('');
     el.querySelectorAll('[data-open]').forEach(function (b) {
       b.onclick = function () { openDetail(Number(b.getAttribute('data-open'))); };
     });
+    el.querySelectorAll('[data-delete]').forEach(function (b) {
+      b.onclick = function () {
+        removeCaf(Number(b.getAttribute('data-delete')), b.getAttribute('data-name'));
+      };
+    });
+  }
+
+  function showList() {
+    current = null;
+    $('detailTab').hidden = true;
+    document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === 'list'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-list'); });
+  }
+
+  async function removeCaf(id, name) {
+    var who = name || ('CAF #' + id);
+    if (!confirm('Delete the CAF for ' + who + '?')) return;
+    try {
+      await api('/api/caf/' + id, { method: 'DELETE' });
+      if (current && current.id === id) showList();
+      showMsg('Deleted.', true);
+      await loadList();
+    } catch (err) { showMsg(err.message, false); }
   }
 
   $('faxBtn').onclick = function () {
@@ -747,6 +772,10 @@ textarea{min-height:96px;resize:vertical}
       await openDetail(current.id);
       await loadList();
     } catch (err) { showMsg(err.message, false); }
+  };
+  $('deleteBtn').onclick = function () {
+    if (!current) return;
+    removeCaf(current.id, current.associateName);
   };
   $('voidBtn').onclick = async function () {
     if (!current) return;

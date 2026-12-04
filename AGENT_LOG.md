@@ -1,3 +1,7 @@
+## 2026-12-04 — CAF 1.12 delete
+
+Each board row and the detail page can delete a CAF after a confirm.
+
 ## 2026-12-03 — CAF 1.11 sent-by wording
 
 Version badge. The email wording is on eod-api.
