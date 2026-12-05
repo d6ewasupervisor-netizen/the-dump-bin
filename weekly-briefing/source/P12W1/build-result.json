@@ -1,0 +1,31 @@
+{
+ "request": "20261204-d8-rev2",
+ "week": "P12W1",
+ "mode": "live",
+ "startedAt": "2026-12-05T01:24:35Z",
+ "tts": {
+  "frames": 18,
+  "generated": 18,
+  "cached": 0,
+  "chars": 13037
+ },
+ "pack": {
+  "build": "20261205012749",
+  "totalSeconds": 776.6,
+  "stops": 18,
+  "questions": 25
+ },
+ "mp4": {
+  "seconds": 777.4,
+  "bytes": 26253436,
+  "r2": {
+   "mp3": "Kompass/_briefing-builds/P12W1/P12W1_Narration.mp3",
+   "srt": "Kompass/_briefing-builds/P12W1/P12W1_Narration.srt",
+   "mp4": "Kompass/Period 12 - 12.6.2026 to 1.2.2027/P12W1 - 12.6.2026 to 12.12.2026/P12W1 Weekly Briefing.mp4",
+   "url": "Kompass/Period 12 - 12.6.2026 to 1.2.2027/P12W1 - 12.6.2026 to 12.12.2026/P12W1 Weekly Briefing.url"
+  }
+ },
+ "finishedAt": "2026-12-05T01:30:05Z",
+ "ok": true,
+ "seconds": 330.3
+}
