@@ -1,0 +1,84 @@
+{
+ "week": "P12W1",
+ "district": "D8",
+ "title": "Period 12 · Week 1",
+ "dueAt": "2026-12-07T06:00:00-08:00",
+ "passPct": 80,
+ "board": "callsign",
+ "stops": [
+  "Welcome",
+  "The Week at a Glance",
+  "Yogurt",
+  "Yogurt Shelf 2",
+  "PB&J and Grocery",
+  "Frozen and Household",
+  "Water and Coolers",
+  "Mobility",
+  "Snack Nuts Make-Up",
+  "Meat Pusher Rails",
+  "Pet Wing Panels",
+  "Central Pet: Before You Scan",
+  "Central Pet: How Much",
+  "Central Pet: Outs",
+  "Central Pet: Submit and Floor",
+  "Callouts",
+  "Looking Ahead",
+  "Key Facts"
+ ],
+ "sections": [
+  {
+   "name": "Opening",
+   "stops": [
+    1,
+    2
+   ]
+  },
+  {
+   "name": "Yogurt",
+   "stops": [
+    3,
+    4
+   ]
+  },
+  {
+   "name": "New items",
+   "stops": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "Set by planogram",
+   "stops": [
+    8,
+    9
+   ]
+  },
+  {
+   "name": "Projects",
+   "stops": [
+    10,
+    11
+   ]
+  },
+  {
+   "name": "Central Pet",
+   "stops": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "name": "Wrap",
+   "stops": [
+    16,
+    17,
+    18
+   ]
+  }
+ ],
+ "closer": "Twelve hours of Kompass Yogurt, and shelf 2 gets measured first."
+}

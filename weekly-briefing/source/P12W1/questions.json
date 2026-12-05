@@ -1,0 +1,348 @@
+[
+ {
+  "id": "q01",
+  "stop": 2,
+  "type": "choice",
+  "q": "How many of this week's 25 hours belong to Yogurt?",
+  "options": [
+   "8",
+   "12",
+   "3",
+   "20"
+  ],
+  "correct": 1,
+  "explain": "Yogurt is 12 of the 25 hours, and it runs cold."
+ },
+ {
+  "id": "q02",
+  "stop": 3,
+  "type": "choice",
+  "q": "Where does Activia go in the new Yogurt flow?",
+  "options": [
+   "It stays where it is",
+   "To the opposite end, between drinkable yogurt and Natural",
+   "Into the Kids section",
+   "Onto the bottom shelf"
+  ],
+  "correct": 1,
+  "explain": "Activia moves to the opposite end of the set, between drinkable yogurt and Natural."
+ },
+ {
+  "id": "q03",
+  "stop": 3,
+  "type": "tf",
+  "q": "The test store was standard flow, so every store matches it exactly.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correct": 1,
+  "explain": "The test store was reverse flow. A standard-flow store mirrors it."
+ },
+ {
+  "id": "q04",
+  "stop": 3,
+  "type": "choice",
+  "q": "NF Milk strips arrive with the Yogurt set. Where do you report them?",
+  "options": [
+   "Under NF Water",
+   "Under Yogurt",
+   "Under PB&J",
+   "They are not reported"
+  ],
+  "correct": 1,
+  "explain": "NF Yogurt, NF Milk and NF Refrigerated Beverage strips all get reported under Yogurt."
+ },
+ {
+  "id": "q05",
+  "stop": 4,
+  "type": "choice",
+  "q": "The planogram shows shelf 2 at 12 in. What do you do first?",
+  "options": [
+   "Set it at 12 in and move on",
+   "Stack the large yogurt two high on the bottom shelf and check the room",
+   "Set it at 12.5 in",
+   "Skip the bottom shelf"
+  ],
+  "correct": 1,
+  "explain": "Stack it and look. If the large yogurt does not have room two high, leave shelf 2 at 13 in."
+ },
+ {
+  "id": "q06",
+  "stop": 4,
+  "type": "choice",
+  "q": "What was the tradeoff at the test store for keeping shelf 2 at 13 in?",
+  "options": [
+   "The Kids section lost a shelf",
+   "The shelf 3 multipacks lost the cap on top",
+   "Activia did not fit",
+   "There was none"
+  ],
+  "correct": 1,
+  "explain": "The only impact was that the multipacks on shelf 3 had no product laid down on top."
+ },
+ {
+  "id": "q07",
+  "stop": 5,
+  "type": "choice",
+  "q": "What goes on the Salty Snacks planogram with this reset?",
+  "options": [
+   "A new pretzel brand",
+   "The limited-edition Doritos Lemon Pepper",
+   "WOWZA rice crisps",
+   "Nothing new"
+  ],
+  "correct": 1,
+  "explain": "The quarterly limited-edition Doritos Lemon Pepper goes on the planogram."
+ },
+ {
+  "id": "q08",
+  "stop": 7,
+  "type": "choice",
+  "q": "What happens to the Water Cooler C035 VC57 strips at the stores on the hold list?",
+  "options": [
+   "Install them",
+   "Toss them",
+   "Hold them in a labeled container on the Kompass cart",
+   "Give them to the store"
+  ],
+  "correct": 2,
+  "explain": "Do not set that planogram and do not toss the strips. Hold them, labeled, on the Kompass cart. The Relay team sets it."
+ },
+ {
+  "id": "q09",
+  "stop": 7,
+  "type": "tf",
+  "q": "NF Water this week is item changes only, and the product stays on the shelf.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correct": 0,
+  "explain": "Same product, new code. It stays."
+ },
+ {
+  "id": "q10",
+  "stop": 8,
+  "type": "choice",
+  "q": "How is Mobility set this week?",
+  "options": [
+   "From strips in the Vestcom box",
+   "By the planogram, with strips arriving in P12W3",
+   "It waits until P12W3",
+   "By the vendor"
+  ],
+  "correct": 1,
+  "explain": "There are no strips and no planogram in the box. Set it by the planogram; strips and completion come in P12W3."
+ },
+ {
+  "id": "q11",
+  "stop": 9,
+  "type": "choice",
+  "q": "Before starting the Snack Nuts make-up, what do you match?",
+  "options": [
+   "The aisle number only",
+   "The full planogram ID, suffix included",
+   "Last week's strips",
+   "The store's old tags"
+  ],
+  "correct": 1,
+  "explain": "MH and MX are different planograms. Match the full ID for your store."
+ },
+ {
+  "id": "q12",
+  "stop": 9,
+  "type": "tf",
+  "q": "The Snack Nuts make-up work loads in Store Intelligence like any other set.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correct": 1,
+  "explain": "Nothing loads in Store Intelligence for this work. Strips arrive in P12W3."
+ },
+ {
+  "id": "q13",
+  "stop": 10,
+  "type": "choice",
+  "q": "A store has the pushers and most of the back rails. What do you do?",
+  "options": [
+   "Install what is there and return later",
+   "Do not start; stop and tell me",
+   "Borrow shelves from another section",
+   "Replace the grid pushers instead"
+  ],
+  "correct": 1,
+  "explain": "No partial installs and no revisits. If the whole set cannot finish in one visit, it does not start."
+ },
+ {
+  "id": "q14",
+  "stop": 11,
+  "type": "choice",
+  "q": "Which fastener tightens the wing panel bracket?",
+  "options": [
+   "The standard nut in the bag",
+   "The wing nut, with the washer on the back side",
+   "A zip tie",
+   "No fastener is needed"
+  ],
+  "correct": 1,
+  "explain": "Washer on the back side, then the wing nut. The standard nut in the bag is not used."
+ },
+ {
+  "id": "q15",
+  "stop": 11,
+  "type": "choice",
+  "q": "You remove an old panel with a Jacent sticker. Where does it go?",
+  "options": [
+   "In the trash",
+   "With the Jacent backstock in the Home backroom",
+   "On the Kompass cart",
+   "Back to Central Pet"
+  ],
+  "correct": 1,
+  "explain": "Jacent panels go with the Jacent backstock in the Home backroom."
+ },
+ {
+  "id": "q16",
+  "stop": 12,
+  "type": "choice",
+  "q": "What comes first on a Central Pet order visit?",
+  "options": [
+   "Scan every tag",
+   "Recover the set, pull backstock, and walk every section",
+   "Tap Submit",
+   "Take shift photos"
+  ],
+  "correct": 1,
+  "explain": "Recover, pull backstock, walk every section. Scan only after those three are done."
+ },
+ {
+  "id": "q17",
+  "stop": 12,
+  "type": "tf",
+  "q": "When a peg is empty, you order a quantity of 1.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correct": 1,
+  "explain": "A hole is never ordered as 1. The default quantity is not the order quantity."
+ },
+ {
+  "id": "q18",
+  "stop": 13,
+  "type": "choice",
+  "q": "After the load is worked, about how many should a standard item have on the peg?",
+  "options": [
+   "1",
+   "About 4",
+   "10",
+   "Whatever the default enters"
+  ],
+  "correct": 1,
+  "explain": "About 4 on a standard item, more on big sellers, the minimum where the item ships with a higher minimum."
+ },
+ {
+  "id": "q19",
+  "stop": 13,
+  "type": "choice",
+  "q": "During the holiday build, where does extra toy and rawhide product go?",
+  "options": [
+   "Crammed onto the pegs",
+   "Behind the baskets, and in the backroom with the store's approval",
+   "On the Kompass cart",
+   "Back to Central Pet"
+  ],
+  "correct": 1,
+  "explain": "Behind the baskets, with a couple of boxes in the backroom if the store approves. Pegs and baskets are not crammed past what they hold."
+ },
+ {
+  "id": "q20",
+  "stop": 14,
+  "type": "choice",
+  "q": "An item is on the long term out list and its peg is empty. What do you do?",
+  "options": [
+   "Stop ordering it and pull the tag",
+   "Keep ordering it and flex over with the adjacent product",
+   "Flip the tag to the blank side",
+   "Order a quantity of 1"
+  ],
+  "correct": 1,
+  "explain": "Long term outs do not autoship when they return. Keep ordering on every order visit."
+ },
+ {
+  "id": "q21",
+  "stop": 14,
+  "type": "choice",
+  "q": "A manufacturer discontinued item is 100% sold out. What happens to the tag?",
+  "options": [
+   "It stays and you keep ordering",
+   "Pull it and double face the adjacent item",
+   "Scan it one last time",
+   "Move it to an end cap"
+  ],
+  "correct": 1,
+  "explain": "Do not order it. Once it is sold out, pull the tag and double face the neighbor."
+ },
+ {
+  "id": "q22",
+  "stop": 15,
+  "type": "choice",
+  "q": "On Review, the order is mostly 1's. What do you do?",
+  "options": [
+   "Submit it",
+   "Go back to Add Items and set the quantities",
+   "Delete the order",
+   "Double every line"
+  ],
+  "correct": 1,
+  "explain": "An order that is mostly 1's goes back to Add Items before Submit."
+ },
+ {
+  "id": "q23",
+  "stop": 15,
+  "type": "choice",
+  "q": "Where do the clip strip items go?",
+  "options": [
+   "Behind the section as backstock",
+   "On end caps, on the clip strips",
+   "On any empty peg",
+   "In the baskets"
+  ],
+  "correct": 1,
+  "explain": "End caps, on the clip strips. Those sales are being tracked."
+ },
+ {
+  "id": "q24",
+  "stop": 16,
+  "type": "choice",
+  "q": "What is the backlog standard from this week forward?",
+  "options": [
+   "Carry it into next week",
+   "Zero by end of day Friday",
+   "Finish it during blackout",
+   "Report it monthly"
+  ],
+  "correct": 1,
+  "explain": "Every set finished in full by Friday. Anything open holds up the next load for that store."
+ },
+ {
+  "id": "q25",
+  "stop": 17,
+  "type": "multi",
+  "q": "What is true about the strips arriving in P12W3? Pick all that apply.",
+  "options": [
+   "They are for Mobility and the Snack Nuts make-up",
+   "They install on the maintenance visit",
+   "They will not be in Store Intelligence",
+   "They replace this week's Yogurt strips"
+  ],
+  "correct": [
+   0,
+   1,
+   2
+  ],
+  "explain": "They install on the P12W3 maintenance visit, and you sign on manually."
+ }
+]
