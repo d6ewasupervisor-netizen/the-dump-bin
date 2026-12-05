@@ -1,3 +1,7 @@
+## 2026-12-04 — D10 briefing from the home card
+
+The weekly briefing player asks the API which pack to open when the link has no pack query. District 10 opens P12W1-D10. The script cache key is v=4.
+
 ## 2026-12-04 — CAF 1.13 escalation
 
 Detail page has 24-hour notice, then Termination email after 24 hours. Delete is only on a voided CAF.

@@ -194,7 +194,12 @@
       userKey = String(m.email || 'anon').toLowerCase();
       if (PREVIEW_PACK) return { week: PREVIEW_PACK };
       if (TRACKED_PACK) return { week: TRACKED_PACK };
-      return fetch(PACKS_BASE + 'current.json', { cache: 'no-store' }).then(function (r) { return r.json(); });
+      return api('/home-pack').then(function (home) {
+        if (home && home.week) return { week: home.week };
+        return fetch(PACKS_BASE + 'current.json', { cache: 'no-store' }).then(function (r) { return r.json(); });
+      }).catch(function () {
+        return fetch(PACKS_BASE + 'current.json', { cache: 'no-store' }).then(function (r) { return r.json(); });
+      });
     }).then(function (cur) {
       packPath = cur.week;
       return fetch(PACKS_BASE + cur.week + '/pack.json', { cache: 'no-store' }).then(function (r) {
