@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "week": "P12W1-D10",
- "build": "20261205013932",
- "buildRequest": "20261204-d10-rev2",
+ "build": "20261205152727",
+ "buildRequest": "20261205-d10-rev3",
  "district": "D10",
  "title": "Period 12 · Week 1",
  "dueAt": "2026-12-07T06:00:00-08:00",
@@ -52,26 +52,29 @@
     12,
     13,
     14,
-    15
+    15,
+    16,
+    17,
+    18
    ]
   },
   {
    "name": "GM",
    "stops": [
-    16
+    19
    ]
   },
   {
    "name": "Wrap",
    "stops": [
-    17,
-    18,
-    19
+    20,
+    21,
+    22
    ]
   }
  ],
- "totalSeconds": 782.8,
- "questionCount": 25,
+ "totalSeconds": 873.4,
+ "questionCount": 29,
  "stops": [
   {
    "n": 1,
@@ -79,7 +82,7 @@
    "title": "Welcome",
    "frame": "frames/f01.webp",
    "audio": "audio/a01.m4a",
-   "seconds": 29.44,
+   "seconds": 28.96,
    "narration": "Here we go, folks. This is the briefing for Period twelve, week one, District ten. Twenty-five hours on the list, and twelve of them are Yogurt, which tells you most of what you need to know about the week. Two sets get built from a planogram with no strips, a cooler set we are specifically told to leave alone, and two side projects that arrived with their own hardware. It is the last full week of sets before the blackout weeks, and somebody decided to make it count. Checkpoints along the way, and they count too.",
    "words": 96,
    "checkpoint": []
@@ -90,7 +93,7 @@
    "title": "The Week at a Glance",
    "frame": "frames/f02.webp",
    "audio": "audio/a02.m4a",
-   "seconds": 33.84,
+   "seconds": 33.6,
    "narration": "Here is the week on one screen. Yogurt is twelve hours, Peanut Butter and Jelly is three, and the other ten are one-hour new item sets. Two sets run cold, Yogurt and Frozen Breakfast, and cold product stays out of the case no longer than twenty minutes. Mobility, in Pharmacy, is new to the list this week. Not every store has every set, and each stop shows which stores do. One set is not on this list at all: the Snack Nuts make-up, four hours, at the stores that were missed last week. It has its own stop. Your sign-off sheet is the final word.",
    "words": 105,
    "checkpoint": [
@@ -115,7 +118,7 @@
    "title": "Yogurt",
    "frame": "frames/f03.webp",
    "audio": "audio/a03.m4a",
-   "seconds": 57.28,
+   "seconds": 57.12,
    "narration": "Yogurt is twelve hours, it is cold, and it is a real reflow. Full strips. High protein items, yogurt drinks, and multipacks pick up space, and Kids and Natural give it up. The Kids section shrinks and regular yogurt moves in that direction. Activia moves to the opposite end of the set, between drinkable yogurt and Natural. In the Natural section, Oui goes between Icelandic and Siggi's, and Ellenos goes between Chobani and Noosa. Drinkable yogurt barely moves. The test store was a reverse flow store, so if yours is standard flow, mirror what you just heard. The stores on screen have store-specific planograms with a reflow and shelf moves. The stores on screen are also on a store-specific planogram, so check for shelf moves there before you start. Natural Foods Yogurt, Natural Foods Milk, and Natural Foods Refrigerated Beverage strips all get reported under Yogurt. Twenty minutes out of the case, no longer.",
    "words": 154,
    "checkpoint": [
@@ -164,7 +167,7 @@
    "title": "Yogurt Shelf 2",
    "frame": "frames/f04.webp",
    "audio": "audio/a04.m4a",
-   "seconds": 46.24,
+   "seconds": 46.56,
    "narration": "Here is your action item for this week, and it is on shelf two. The new Yogurt planograms round half inches to full inches, so a shelf two that used to sit at twelve and a half now reads twelve. At twelve inches, the large yogurt on the bottom shelf will not stack two high the way the planogram calls for. So before shelf two goes to twelve, stack the large yogurt two high on the bottom shelf and look at it. If there is not enough room, leave shelf two at thirteen inches. That is what the test store did. The only tradeoff was on shelf three, where the multipacks lost the cap, the product laid down on top. Work with the store on it. Most of them will want to keep the holding power for the large yogurt, and it is one of their strongest sellers. Measure, look, and do what makes sense.",
    "words": 155,
    "checkpoint": [
@@ -202,7 +205,7 @@
    "title": "PB&J and Grocery",
    "frame": "frames/f05.webp",
    "audio": "audio/a05.m4a",
-   "seconds": 32.08,
+   "seconds": 31.28,
    "narration": "Peanut Butter and Jelly is three hours of new items, and the Natural Foods Peanut Butter and Jelly strips get reported under it. Then four one-hour grocery sets. On Salty Snacks, the limited edition Doritos Lemon Pepper goes on the planogram. On Rice Cakes, the Quaker family size items move above core, a brand called Wowza is new to the set, and bagged items stay blocked apart from the pucks. Sugars and Sweeteners and Beverage Enhancers are new items and nothing more. Sugars is not on the list at thirty.",
    "words": 90,
    "checkpoint": [
@@ -227,7 +230,7 @@
    "title": "Frozen and Household",
    "frame": "frames/f06.webp",
    "audio": "audio/a06.m4a",
-   "seconds": 30.32,
+   "seconds": 30.0,
    "narration": "Frozen Breakfast is on the list at fifty and one nine five only. Those stores pick up the Kodiak assortment. Fifty gets new item strips, and one nine five gets update strips. It is a cold set, twenty minutes out of the case. Then the household sets. Laundry Detergent puts back one item that came off the planogram by mistake, Paper Towels is one new item, and Bath Tissue is two. Laundry is not on the list at the stores on screen. Bath Tissue is not on the list at one nine five and three two eight.",
    "words": 97,
    "checkpoint": []
@@ -238,7 +241,7 @@
    "title": "Water and Coolers",
    "frame": "frames/f07.webp",
    "audio": "audio/a07.m4a",
-   "seconds": 28.96,
+   "seconds": 28.8,
    "narration": "Natural Foods Water is one hour, and it is item changes only, same product with a new code, so the product stays on the shelf. Ready to drink Tea and Water strips get reported under Natural Foods Water. Now the one to leave alone. Do not set the Water Cooler planogram at the stores on screen. That planogram belongs to the single serve beverage cooler project, and the Relay crew sets it. The strips for it are in your box. Do not toss them. Hold them in a labeled container on the Compass cart.",
    "words": 94,
    "checkpoint": [
@@ -274,7 +277,7 @@
    "title": "Mobility",
    "frame": "frames/f08.webp",
    "audio": "audio/a08.m4a",
-   "seconds": 35.2,
+   "seconds": 35.04,
    "narration": "Mobility, in Pharmacy, is the set that was left off the calendar and then added back. It is at every store, one hour, and you set it by the planogram. There are no strips and no planogram in the Vestcom box. The planogram for your store is in your email, and if you do not have it, request it from your supervisor. Most of it is peg sets. The new Drive Medical product is in the stores now, and this finishes work that was scheduled two periods ago. The strips arrive in the Period twelve, week three box, and they get installed that week. Reset completion happens then too, not this week.",
    "words": 112,
    "checkpoint": [
@@ -299,7 +302,7 @@
    "title": "Snack Nuts Make-Up",
    "frame": "frames/f09.webp",
    "audio": "audio/a09.m4a",
-   "seconds": 38.8,
+   "seconds": 37.04,
    "narration": "Snack Nuts, round two. The stores on screen were left off last week's update, so they get it now: four hours, set by the planogram, no strips. It is the same flow change everyone else did. Our Brand canisters on shelves two and three, and trail mix in two vertical ribbons. There are two planograms in play, and they differ by the last two letters. Match the full planogram I D for your store, suffix included, before you start. The table on screen has it. The planogram is in your email. The strips arrive in the Period twelve, week three box and get installed that week. Nothing loads in Store Intelligence for this work.",
    "words": 114,
    "checkpoint": [
@@ -335,7 +338,7 @@
    "title": "Meat Pusher Rails",
    "frame": "frames/f10.webp",
    "audio": "audio/a10.m4a",
-   "seconds": 43.76,
+   "seconds": 41.92,
    "narration": "Meat pusher rails. The back rails started shipping to stores this week, through store distribution, five kits to a box. Find those boxes first. Then confirm every pusher, rail, clip, and part for the full set is in the building. Here is the rule: do not start a set unless the whole installation can finish in one visit. No partial installs, and no revisits. If parts are short, stop and tell your supervisor, and extras get redirected from stores that have more than they need. While you work, do not replace existing grid pushers, and do not install new shelves. Work the approved sections only, leave the bunkers and the slanted meat shelves alone, and move as little product as the install needs.",
    "words": 123,
    "checkpoint": [
@@ -360,7 +363,7 @@
    "title": "Pet Wing Panels",
    "frame": "frames/f11.webp",
    "audio": "audio/a11.m4a",
-   "seconds": 48.72,
+   "seconds": 47.68,
    "narration": "Second side project: Phillips Pet wing panels. The stores in the project and their earliest install dates are on screen, and the whole thing is due by Friday, December eighteenth. The panels ship with the pet order, so do not schedule a store before its date. Install them in the locations on that store's placement sheet. No tools. Each panel takes two brackets, one bolt, a washer on the back side, and a wing nut. There is a standard nut in the bag. Do not use it. Set the panel straight and tighten the wing nut all the way. If an old panel with a Jacent sticker is in the way, remove it and put it with the Jacent backstock in the Home backroom. The new panels may carry that same sticker, so attach the Phillips tag over it. Take after photos of every panel. There is no sign-off in Store Intelligence for this one.",
    "words": 155,
    "checkpoint": [
@@ -398,9 +401,9 @@
    "title": "Central Pet: Before You Scan",
    "frame": "frames/f12.webp",
    "audio": "audio/a12.m4a",
-   "seconds": 58.24,
-   "narration": "Central Pet, and this one gets four stops. Whether you service these sections or reset them, this is how every Central Pet order is written, and everyone needs to know the standard. It starts before the scanner comes out. Recover the set: front and face every peg, shelf, and basket, with dog toys, cat toys, and rawhide first. Pull the backstock onto the set, from behind the baskets, the overstock, and the backroom boxes. Then walk every Central Pet section in the store, including the Pet Center end caps, the wings, and the clip strips. Scan only after those three are done. An order written against an unrecovered set is a guess. When you scan, scan every tag in the section, left to right and top to bottom, and empty pegs and holes get scanned too. The app enters a default quantity on every scan. The default quantity is not the order quantity. Set the quantity on every line to what the shelf needs. And a hole is never ordered as one.",
-   "words": 172,
+   "seconds": 62.0,
+   "narration": "Central Pet, and this one gets seven stops: four on the ordering standard, and three on updates that arrived late. Whether you service these sections or reset them, this is how every Central Pet order is written, and everyone needs to know the standard. It starts before the scanner comes out. Recover the set: front and face every peg, shelf, and basket, with dog toys, cat toys, and rawhide first. Pull the backstock onto the set, from behind the baskets, the overstock, and the backroom boxes. Then walk every Central Pet section in the store, including the Pet Center end caps, the wings, and the clip strips. Scan only after those three are done. An order written against an unrecovered set is a guess. When you scan, scan every tag in the section, left to right and top to bottom, and empty pegs and holes get scanned too. The app enters a default quantity on every scan. The default quantity is not the order quantity. Set the quantity on every line to what the shelf needs. And a hole is never ordered as one.",
+   "words": 184,
    "checkpoint": [
     {
      "id": "q16",
@@ -434,7 +437,7 @@
    "title": "Central Pet: How Much",
    "frame": "frames/f13.webp",
    "audio": "audio/a13.m4a",
-   "seconds": 55.92,
+   "seconds": 55.2,
    "narration": "How much to order. Order the quantity that brings each item to the standard once the load is worked, and the standard is on screen. A standard item sits at about four. Big sellers get more than four. An item that ships with a higher minimum gets the minimum. Health, small animal, fish, wild bird, and leashes can run fewer than four. And dog toys, cat toys, and rawhide are on the holiday build, which is in effect now. Those sections are light almost everywhere, so write large orders. Extra product goes behind the baskets, and with the store's approval, a couple of boxes can live in the backroom. Fill every hole in the toy and rawhide locations, and double or triple face the neighboring item until the order lands. On the bulk rawhide in the baskets, stay sensible. Twenty of the small four inch bones is plenty, and nobody needs fifty of anything. Do not cram a peg or a basket past what it holds.",
    "words": 166,
    "checkpoint": [
@@ -472,9 +475,9 @@
    "title": "Central Pet: Outs",
    "frame": "frames/f14.webp",
    "audio": "audio/a14.m4a",
-   "seconds": 61.44,
-   "narration": "Outs and discontinued items, and these two get treated in opposite ways. Long term outs: keep ordering them, on every order visit. They do not autoship when they come back, so if you stop ordering, the peg stays empty for good. The current long term outs are on screen. Where the peg or shelf is empty, flex over with the adjacent product. Manufacturer discontinued items: do not order them. Once the item is completely sold out, pull the tag and double face the adjacent item. That list is on screen too. Add the Earthbath shampoos and sprays in the Health and Wellness sets to it. They are discontinued, so pull the tag and face over as each one runs out. On collars and leashes, a discontinued item gets its rack tag flipped to the blank side, and it does not get scanned. A new collar or lead with no rack tag gets ordered from the add and delete list or the invoice, by keying the last five digits of the U P C. Every other tagged item gets ordered on every order visit until Central Pet confirms it is out.",
-   "words": 190,
+   "seconds": 56.56,
+   "narration": "Outs and discontinued items, and these two get treated in opposite ways. Long term outs: keep ordering them, on every order visit. They do not autoship when they come back, so if you stop ordering, the peg stays empty for good. The current long term outs are on screen. Where the peg or shelf is empty, flex over with the adjacent product. Manufacturer discontinued items: do not order them. Once the item is completely sold out, pull the tag and double face the adjacent item. That list is on screen too. The Earthbath line is discontinued as well, and it has its own stop coming up. On collars and leashes, a discontinued item gets its rack tag flipped to the blank side, and it does not get scanned. A new collar or lead with no rack tag gets ordered from the add and delete list or the invoice, by keying the last five digits of the U P C. Every other tagged item gets ordered on every order visit until Central Pet confirms it is out.",
+   "words": 176,
    "checkpoint": [
     {
      "id": "q20",
@@ -510,9 +513,9 @@
    "title": "Central Pet: Submit and Floor",
    "frame": "frames/f15.webp",
    "audio": "audio/a15.m4a",
-   "seconds": 55.84,
-   "narration": "Last Central Pet stop: finishing the order. Before you tap Submit, tap Review and read the order top to bottom. Every line carries a quantity you set. Every hole on the set has a line on the order, unless the item is manufacturer discontinued. Toy and rawhide lines are at holiday build quantities. And an order that is mostly ones goes back to Add Items before it goes anywhere else. After you submit, take your shift photos once the set is recovered, and the photos show a faced set. The same day, tell your supervisor about any section still empty after the order, and any store inventory date posted in the backroom. On the floor, the clip strip items belong on end caps, on the clip strips. They have been turning up hidden behind sections and hung on empty pegs, and those sales are being tracked. Face over the out of stocks. The full steps and both item lists are in the ordering guide in your email.",
-   "words": 167,
+   "seconds": 54.8,
+   "narration": "Finishing the order. Before you tap Submit, tap Review and read the order top to bottom. Every line carries a quantity you set. Every hole on the set has a line on the order, unless the item is manufacturer discontinued. Toy and rawhide lines are at holiday build quantities. And an order that is mostly ones goes back to Add Items before it goes anywhere else. After you submit, take your shift photos once the set is recovered, and the photos show a faced set. The same day, tell your supervisor about any section still empty after the order, and any store inventory date posted in the backroom. On the floor, the clip strip items belong on end caps, on the clip strips. They have been turning up hidden behind sections and hung on empty pegs, and those sales are being tracked. Face over the out of stocks. The full steps and both item lists are in the ordering guide in your email.",
+   "words": 163,
    "checkpoint": [
     {
      "id": "q22",
@@ -545,26 +548,114 @@
   {
    "n": 16,
    "id": "s16",
-   "title": "GM Kompass",
+   "title": "Central Pet: Cookies",
    "frame": "frames/f16.webp",
    "audio": "audio/a16.m4a",
+   "seconds": 29.36,
+   "narration": "Now the late updates from Central Pet, and the first one is holiday cookies. Every Halloween, Thanksgiving, and Fall cookie goes to the receiver to mark down. Do not write credits on those cookies. Many stores get more holiday cookies the week of December seventh, and those go into the shipper right away. Do not stash holiday cookies under the leashes and collars. If your store only received a cookie clip strip, hang it from the holiday pallet. Central Pet can help with placement, a new shipper, or more cookies.",
+   "words": 90,
+   "checkpoint": [
+    {
+     "id": "q24",
+     "type": "choice",
+     "q": "What happens to the Halloween, Thanksgiving and Fall cookies?",
+     "options": [
+      "Write a credit on them",
+      "Give them to the receiver to mark down, with no credits",
+      "Stash them under the leashes and collars",
+      "Leave them in the shipper"
+     ],
+     "correct": 1,
+     "explain": "They go to the receiver to mark down. No credits get written on those cookies."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "id": "s17",
+   "title": "Central Pet: Holiday Pallet",
+   "frame": "frames/f17.webp",
+   "audio": "audio/a17.m4a",
+   "seconds": 32.72,
+   "narration": "The holiday pallet. Every store should have the Happy Pawlidays holiday dog toy pallet by now. If it is not on the salesfloor, work with store management to get it placed on your next visit. If your store received the holiday cat toy clip strip, hang it from the pallet. Freshen that pallet on every visit. As the top bins sell down, move product up from the bottom rows. Stores have put it in different places, so you may need to look: the open area around the Pet Center, the seasonal area at the front of the store, or the main drive aisle. The list is on screen.",
+   "words": 108,
+   "checkpoint": [
+    {
+     "id": "q25",
+     "type": "choice",
+     "q": "The top bins of the holiday dog toy pallet are selling down. What do you do?",
+     "options": [
+      "Leave it for the store",
+      "Move product up from the bottom rows",
+      "Write an order for a new pallet",
+      "Take the pallet down"
+     ],
+     "correct": 1,
+     "explain": "Freshen the pallet every visit by moving product from the bottom rows up to the top."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "id": "s18",
+   "title": "Central Pet: Earthbath",
+   "frame": "frames/f18.webp",
+   "audio": "audio/a18.m4a",
+   "seconds": 41.76,
+   "narration": "Last Central Pet stop: Earthbath. The manufacturer has discontinued the whole Earthbath line, shampoos and spritzes, and the warehouse is out of inventory. The stores with that product are on screen. Sell through what is in the store. Do not write credits on any Earthbath item. Once an item is out, pull the tag and double face. That leaves a large space on the shelf. Fill it with another row of the new Tropiclean products, and not the Tropiclean wipes, which are too tall to fit. The best option is to get tags made for that temporary duplicate row. If that is not possible, turn the shelf strip over to the white side. The planogram gets corrected in the Period four resets.",
+   "words": 122,
+   "checkpoint": [
+    {
+     "id": "q26",
+     "type": "choice",
+     "q": "An Earthbath item is still on the shelf. What do you do with it?",
+     "options": [
+      "Write a credit",
+      "Sell it through; pull the tag and double face once it is out",
+      "Pull it and give it to the receiver",
+      "Order more"
+     ],
+     "correct": 1,
+     "explain": "Sell through, no credits. Once it is out, pull the tag and double face."
+    },
+    {
+     "id": "q27",
+     "type": "choice",
+     "q": "What fills the space Earthbath leaves behind?",
+     "options": [
+      "Tropiclean wipes",
+      "Another row of the new Tropiclean products, not the wipes",
+      "Holiday cookies",
+      "Nothing; leave the hole"
+     ],
+     "correct": 1,
+     "explain": "A duplicate row of Tropiclean. The wipes are too tall to fit."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "id": "s19",
+   "title": "GM Kompass",
+   "frame": "frames/f19.webp",
+   "audio": "audio/a19.m4a",
    "seconds": 16.88,
    "narration": "On the general merchandise side, the stores on screen have G M Compass sets this week. Floor Coverings is the big one, an eight hour update. Beverage, Dinnerware and Serveware, and Closet are half-hour maintenances. Those hours are separate from the twenty-five on the grocery list.",
    "words": 46,
    "checkpoint": []
   },
   {
-   "n": 17,
-   "id": "s17",
+   "n": 20,
+   "id": "s20",
    "title": "Callouts",
-   "frame": "frames/f17.webp",
-   "audio": "audio/a17.m4a",
-   "seconds": 44.0,
+   "frame": "frames/f20.webp",
+   "audio": "audio/a20.m4a",
+   "seconds": 42.48,
    "narration": "Callouts. All fourteen Vestcom boxes in the district are delivered, the last one on Friday. The big one: zero backlog by Friday. Every set finished in full by end of day Friday, and that is the standard from here forward. Anything still open in Store Intelligence or in prod holds up the next load for that store. If a set cannot finish, tell your supervisor the same day, not on Friday afternoon. The table on screen shows where the Natural Foods strips get reported: under Yogurt, under Peanut Butter and Jelly, and under Natural Foods Water. And the standing ones. Planograms stay on the Compass cart, and check for expired product while you reset: pull it, label it, box it, and give it to the store.",
    "words": 126,
    "checkpoint": [
     {
-     "id": "q24",
+     "id": "q28",
      "type": "choice",
      "q": "What is the backlog standard from this week forward?",
      "options": [
@@ -579,17 +670,17 @@
    ]
   },
   {
-   "n": 18,
-   "id": "s18",
+   "n": 21,
+   "id": "s21",
    "title": "Looking Ahead",
-   "frame": "frames/f18.webp",
-   "audio": "audio/a18.m4a",
-   "seconds": 32.08,
+   "frame": "frames/f21.webp",
+   "audio": "audio/a21.m4a",
+   "seconds": 31.28,
    "narration": "Looking ahead. Period twelve, weeks two, three, and four carry no new sets. Week two is the last week for the wing panels, due Friday, December eighteenth. In week three, the Mobility strips arrive for every store, along with the Snack Nuts strips for the make-up stores. They get installed during that week's maintenance visit. Those strips will not be in Store Intelligence, so you sign on manually. And the single serve cooler relay keeps moving. The tentative dates for this district are on screen, for awareness only. The Relay crew runs it.",
    "words": 93,
    "checkpoint": [
     {
-     "id": "q25",
+     "id": "q29",
      "type": "multi",
      "q": "What is true about the strips arriving in P12W3? Pick all that apply.",
      "options": [
@@ -608,12 +699,12 @@
    ]
   },
   {
-   "n": 19,
-   "id": "s19",
+   "n": 22,
+   "id": "s22",
    "title": "Key Facts",
-   "frame": "frames/f19.webp",
-   "audio": "audio/a19.m4a",
-   "seconds": 33.76,
+   "frame": "frames/f22.webp",
+   "audio": "audio/a22.m4a",
+   "seconds": 32.32,
    "narration": "That is the week. Yogurt is twelve hours, and shelf two gets measured before it gets moved. Mobility and the Snack Nuts make-up are set by the planogram, with strips two weeks out. The Water Cooler planogram stays unset, and its strips stay on the cart. Meat pusher rails go in whole or not at all. Wing panels take the wing nut. Central Pet gets recovered first, scanned second, and ordered heavy. And nothing is left open on Friday. After this, three weeks with no new sets, which sounds restful until you remember what maintenance means. That is the briefing.",
    "words": 100,
    "checkpoint": []
