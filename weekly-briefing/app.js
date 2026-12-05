@@ -210,6 +210,7 @@
       pack = p;
       if (PREVIEW_PACK) pack.title = String(pack.title || pack.week) + ' · preview';
       buildFlat();
+      if (d8Board()) api('/crew?week=' + encodeURIComponent(pack.week)).then(renderCrew).catch(function () {});
       return api('/me?week=' + encodeURIComponent(pack.week)).catch(function () { return {}; });
     }).then(function (mine) {
       var local = loadLocal();
@@ -698,16 +699,56 @@
       api('/crew?week=' + encodeURIComponent(pack.week)).then(renderCrew).catch(function () {});
     }
   }
+  function d8Board() {
+    return pack && String(pack.district || 'D8').toUpperCase() === 'D8' && pack.board === 'callsign';
+  }
+  function ordinal(n) {
+    var v = n % 100;
+    var suf = (v - 20) % 10 === 1 || v === 1 ? 'st' : (v - 20) % 10 === 2 || v === 2 ? 'nd' : (v - 20) % 10 === 3 || v === 3 ? 'rd' : 'th';
+    return n + suf;
+  }
+  function clock(seconds) {
+    var s = Math.max(0, Math.round(seconds || 0));
+    var m = Math.floor(s / 60);
+    return m + ':' + String(s % 60).padStart(2, '0');
+  }
+  function boardHtml(rows) {
+    return (rows || []).map(function (row) {
+      var medal = row.rank === 1 ? ' gold' : row.rank === 2 ? ' silver' : row.rank === 3 ? ' bronze' : '';
+      var score = row.scorePct == null ? 'Walking' : row.scorePct + '%';
+      return '<li class="' + (row.me ? 'is-me' : '') + medal + '"><span class="who"><span class="rank">' + row.rank + '</span>' + esc(row.callsign) + '</span><span class="metrics">'
+        + '<span class="chip chip--score">' + score + '</span>'
+        + '<span class="chip chip--first">' + (row.firstTryPct == null ? '—' : row.firstTryPct + '% first') + '</span>'
+        + '<span class="chip chip--streak">' + row.streak + ' streak</span>'
+        + '<span class="chip chip--time">' + clock(row.elapsed) + '</span>'
+        + '<span class="chip chip--speed">' + (row.speed == null ? '—' : row.speed + 's/q') + '</span>'
+        + '</span></li>';
+    }).join('');
+  }
+  function placeText(data) {
+    if (!data || !data.place || !data.place.of) return 'Call signs are on the board. Names stay off it.';
+    if (!data.place.rank) return 'Your place shows when you start. ' + data.place.of + ' on the board.';
+    return 'You are ' + ordinal(data.place.rank) + ' of ' + data.place.of + (data.place.callsign ? ', walking as ' + data.place.callsign : '') + '.';
+  }
   function renderCrew(data) {
     if (!data || !data.crew) return;
-    $('pulse-card').hidden = false;
-    $('p-finished').textContent = data.crew.finished + (data.crew.roster ? '/' + data.crew.roster : '');
-    $('p-avg').textContent = data.crew.avgPct != null ? data.crew.avgPct + '%' : '—';
-    if (data.board && data.board.length && pack.board === 'callsign') {
+    if ($('pulse-card')) {
+      $('pulse-card').hidden = false;
+      $('p-finished').textContent = data.crew.finished + (data.crew.roster ? '/' + data.crew.roster : '');
+      $('p-avg').textContent = data.crew.avgPct != null ? data.crew.avgPct + '%' : '—';
+    }
+    if (!d8Board() || !data.board) return;
+    var html = boardHtml(data.board);
+    var place = placeText(data);
+    if ($('ent-standings')) {
+      $('ent-standings').hidden = false;
+      $('ent-place').textContent = place;
+      $('ent-board').innerHTML = html;
+    }
+    if ($('board-card')) {
       $('board-card').hidden = false;
-      $('board-list').innerHTML = data.board.map(function (row, i) {
-        return '<li class="' + (row.me ? 'is-me' : '') + '"><span><span class="rank">' + (i + 1) + '</span>' + esc(row.callsign) + '</span><span>' + row.scorePct + '%</span></li>';
-      }).join('');
+      $('exit-place').textContent = place;
+      $('board-list').innerHTML = html;
     }
   }
 

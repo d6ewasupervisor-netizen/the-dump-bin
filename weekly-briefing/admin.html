@@ -70,7 +70,7 @@
 
         <h2>Everyone</h2>
         <table>
-          <thead><tr><th>Name</th><th>Status</th><th class="num">Score</th><th class="num">Min</th><th class="num">Tries</th><th class="num">Stops</th><th>Last seen</th></tr></thead>
+          <thead><tr><th>Name</th><th>Status</th><th class="num">Score</th><th class="num">Min on the walk</th><th class="num">Tries</th><th class="num">Stops</th><th>Started</th><th>Last seen</th></tr></thead>
           <tbody id="people"></tbody>
         </table>
         <div class="footer" style="color:var(--ink-dim)">Retail Odyssey</div>
@@ -131,7 +131,7 @@
               + '<td><span class="pill ' + p.status + '">' + statusLabel(p.status) + '</span></td>'
               + '<td class="num">' + (p.scorePct == null ? '—' : p.scorePct + '%') + '</td>'
               + '<td class="num">' + (p.minutes || '—') + '</td><td class="num">' + (p.attempts || '—') + '</td><td class="num">' + (p.stopsDone || '—') + '</td>'
-              + '<td>' + ago(p.lastSeenAt) + '</td></tr>';
+              + '<td>' + ago(p.startedAt) + '</td><td>' + ago(p.lastSeenAt) + '</td></tr>';
           }).join('');
           msg('Updated ' + new Date(s.generatedAt).toLocaleTimeString());
         }).catch(function (e) { msg(e.message); });

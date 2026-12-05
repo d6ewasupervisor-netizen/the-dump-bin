@@ -301,6 +301,21 @@ img { display: block; max-width: 100%; }
 .board li:first-child { border-top: 0; }
 .board li.is-me { color: var(--yellow); font-weight: 700; }
 .board .rank { color: var(--on-navy-dim); width: 28px; display: inline-block; }
+.standings { margin: 8px 0 18px; }
+.standings__place { text-align: center; font-size: 18px; font-weight: 700; color: var(--yellow); margin-bottom: 8px; }
+.board--rich li { align-items: center; gap: 8px; }
+.board--rich .who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.board--rich .metrics { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.chip { font-size: 11px; font-weight: 700; letter-spacing: .02em; border-radius: 999px; padding: 2px 7px; background: rgba(255,255,255,.08); }
+.chip--score { background: #1F7A4D; color: #fff; }
+.chip--first { background: #0E6BA8; color: #fff; }
+.chip--streak { background: #C8102E; color: #fff; }
+.chip--time { background: #5C4B8A; color: #fff; }
+.chip--speed { background: #B86E00; color: #fff; }
+.board--rich li.gold .rank { color: #FFD100; }
+.board--rich li.silver .rank { color: #D5DDE8; }
+.board--rich li.bronze .rank { color: #E0A15A; }
+.board--rich li.is-me { background: rgba(255,209,0,.12); border-radius: 8px; padding-left: 8px; padding-right: 8px; }
 .pulse { display: flex; gap: 10px; }
 .pulse .fact { flex: 1; }
 .closer { text-align: center; font-style: italic; color: var(--on-navy-dim); font-size: 16px; margin: 20px 0 22px; line-height: 1.45; }
