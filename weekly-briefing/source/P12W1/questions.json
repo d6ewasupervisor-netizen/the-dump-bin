@@ -317,6 +317,62 @@
   "id": "q24",
   "stop": 16,
   "type": "choice",
+  "q": "What happens to the Halloween, Thanksgiving and Fall cookies?",
+  "options": [
+   "Write a credit on them",
+   "Give them to the receiver to mark down, with no credits",
+   "Stash them under the leashes and collars",
+   "Leave them in the shipper"
+  ],
+  "correct": 1,
+  "explain": "They go to the receiver to mark down. No credits get written on those cookies."
+ },
+ {
+  "id": "q25",
+  "stop": 17,
+  "type": "choice",
+  "q": "The top bins of the holiday dog toy pallet are selling down. What do you do?",
+  "options": [
+   "Leave it for the store",
+   "Move product up from the bottom rows",
+   "Write an order for a new pallet",
+   "Take the pallet down"
+  ],
+  "correct": 1,
+  "explain": "Freshen the pallet every visit by moving product from the bottom rows up to the top."
+ },
+ {
+  "id": "q26",
+  "stop": 18,
+  "type": "choice",
+  "q": "An Earthbath item is still on the shelf. What do you do with it?",
+  "options": [
+   "Write a credit",
+   "Sell it through; pull the tag and double face once it is out",
+   "Pull it and give it to the receiver",
+   "Order more"
+  ],
+  "correct": 1,
+  "explain": "Sell through, no credits. Once it is out, pull the tag and double face."
+ },
+ {
+  "id": "q27",
+  "stop": 18,
+  "type": "choice",
+  "q": "What fills the space Earthbath leaves behind?",
+  "options": [
+   "Tropiclean wipes",
+   "Another row of the new Tropiclean products, not the wipes",
+   "Holiday cookies",
+   "Nothing; leave the hole"
+  ],
+  "correct": 1,
+  "explain": "A duplicate row of Tropiclean. The wipes are too tall to fit."
+ },
+ {
+  "id": "q28",
+  "stop": 19,
+  "type": "choice",
   "q": "What is the backlog standard from this week forward?",
   "options": [
    "Carry it into next week",
@@ -328,8 +384,8 @@
   "explain": "Every set finished in full by Friday. Anything open holds up the next load for that store."
  },
  {
-  "id": "q25",
-  "stop": 17,
+  "id": "q29",
+  "stop": 20,
   "type": "multi",
   "q": "What is true about the strips arriving in P12W3? Pick all that apply.",
   "options": [

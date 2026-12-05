@@ -21,6 +21,9 @@
   "Central Pet: How Much",
   "Central Pet: Outs",
   "Central Pet: Submit and Floor",
+  "Central Pet: Cookies",
+  "Central Pet: Holiday Pallet",
+  "Central Pet: Earthbath",
   "Callouts",
   "Looking Ahead",
   "Key Facts"
@@ -68,15 +71,18 @@
     12,
     13,
     14,
-    15
+    15,
+    16,
+    17,
+    18
    ]
   },
   {
    "name": "Wrap",
    "stops": [
-    16,
-    17,
-    18
+    19,
+    20,
+    21
    ]
   }
  ],
