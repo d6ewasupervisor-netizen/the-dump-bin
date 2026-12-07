@@ -157,6 +157,7 @@
           <button type="button" class="btn-approve" id="btn-approve">Approve</button>
           <button type="button" class="btn-deny" id="btn-deny">Deny</button>
         </div>
+        <div id="shift-ask"></div>
         <div class="outcome" id="outcome">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" class="oc-ico"/>
@@ -189,6 +190,20 @@
   const btnDeny = $('btn-deny');
   const outcomeEl = $('outcome');
   const outcomeText = $('outcome-text');
+  const shiftAsk = $('shift-ask');
+  let shiftContext = { storeNumber: '', date: '' };
+
+  function shiftWhen(storeNumber, date) {
+    const store = 'Store ' + String(storeNumber || '').replace(/^#/, '');
+    let when = String(date || '');
+    const m = when.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) {
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      when = days[d.getDay()] + ' ' + (d.getMonth() + 1) + '/' + d.getDate();
+    }
+    return store + ', ' + when;
+  }
 
   function showError(msg) {
     loadingEl.style.display = 'none';
@@ -239,6 +254,7 @@
     }
     loadingEl.style.display = 'none';
     mainEl.style.display = 'block';
+    shiftContext = { storeNumber: data.storeNumber, date: data.date };
 
     const st = data.status;
     const parts = [
@@ -299,7 +315,34 @@
     }
   }
 
-  async function postDecision(decision) {
+  function showLeadPick(candidates) {
+    const prefix = shiftWhen(shiftContext.storeNumber, shiftContext.date);
+    const options = (candidates || []).map((person) =>
+      '<label style="display:block;margin:8px 0;"><input type="radio" name="new-lead" value="' + esc(person.employeeId) + '"> ' + esc(person.name || person.employeeId) + '</label>'
+    ).join('');
+    shiftAsk.innerHTML = '<p>' + esc(prefix) + ': this removes the lead. Pick who the lead will be.</p>' + options +
+      '<button type="button" class="btn-approve" id="btn-lead">Approve with this lead</button>';
+    document.getElementById('btn-lead').addEventListener('click', () => {
+      const picked = shiftAsk.querySelector('input[name="new-lead"]:checked');
+      if (!picked) return;
+      postDecision('approved', { newLeadId: picked.value });
+    });
+  }
+
+  function showDeleteAsk() {
+    const prefix = shiftWhen(shiftContext.storeNumber, shiftContext.date);
+    shiftAsk.innerHTML = '<p>' + esc(prefix) + ': this removes everyone on the shift. Delete the whole shift, including the visit?</p>' +
+      '<button type="button" class="btn-approve" id="btn-delete-shift">Delete the whole shift</button>' +
+      '<button type="button" class="btn-deny" id="btn-keep">Don\'t approve</button>';
+    document.getElementById('btn-delete-shift').addEventListener('click', () => postDecision('approved', { deleteVisit: true }));
+    document.getElementById('btn-keep').addEventListener('click', () => {
+      shiftAsk.innerHTML = '';
+      btnApprove.disabled = false;
+      btnDeny.disabled = false;
+    });
+  }
+
+  async function postDecision(decision, extra) {
     btnApprove.disabled = true;
     btnDeny.disabled = true;
     const url = API_BASE + '/api/decide/' + encodeURIComponent(type) + '/' + encodeURIComponent(id);
@@ -307,9 +350,21 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'omit',
-      body: JSON.stringify({ decision, token }),
+      body: JSON.stringify(Object.assign({ decision, token }, extra || {})),
     });
     const data = await r.json().catch(() => ({}));
+    if (r.status === 409 && data.error === 'needs_new_lead') {
+      btnApprove.disabled = false;
+      btnDeny.disabled = false;
+      showLeadPick(data.candidates);
+      return;
+    }
+    if (r.status === 409 && data.error === 'needs_delete_visit') {
+      btnApprove.disabled = false;
+      btnDeny.disabled = false;
+      showDeleteAsk();
+      return;
+    }
     if (!r.ok) {
       btnApprove.disabled = false;
       btnDeny.disabled = false;
@@ -317,6 +372,7 @@
       alert(err === 'sas_inactive' ? 'The scheduling backend is offline. Try again after the office SAS session is refreshed.' : 'Could not submit: ' + err);
       return;
     }
+    shiftAsk.innerHTML = '';
     await load();
   }
 
