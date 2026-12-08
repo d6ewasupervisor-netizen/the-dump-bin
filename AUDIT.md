@@ -1,5 +1,7 @@
 # Audit
 
+Employee Board v2.44 (2026-12-08). Time off detail keeps the request sentence, then Requested time as `05:00 AM – 01:00 PM` and Shift time as the same pair with the start editable. The end updates from the request hours. Blur posts `POST /api/pto/:id/run-time`. Create the paid shift posts `shiftStart` on `/build`. A finished or denied request leaves the field locked. Cache key is `welcome-letter-board.js?v=2.44`.
+
 CAF 1.7 (2026-12-03). `caf/index.html` loads `GET /api/caf/roster` and posts `POST /api/caf/roster/refresh`. The associate list is the selected supervisor's direct reports. Email and phone fill from that row. Version meta is 1.7. Open: Pages publish and the eod-api deploy.
 
 Phone header (2026-11-30, 3.5.48). Under 768px `#appChrome` is one row. Scan and the section button are icons. PROD and SI are the dots. The date line and the signed-in name stay on the store tap. `indicatorCounts` is what the banner and the "on device" badge use: this visit, and only jobs still queued or uploading. Accepted and done jobs are released on load. Clear removes the ones still waiting.

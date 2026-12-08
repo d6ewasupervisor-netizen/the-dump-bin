@@ -1,3 +1,7 @@
+## 2026-12-08 — Employee Board shift time
+
+Time off v2.44 shows the requested clock and a Shift time field in the same start–end layout. Create the paid shift sends that start. The end is the start plus the request's hours. Needs the matching eod-api deploy.
+
 ## 2026-12-04 — D10 briefing from the home card
 
 The weekly briefing player asks the API which pack to open when the link has no pack query. District 10 opens P12W1-D10. The script cache key is v=4.

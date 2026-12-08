@@ -1,5 +1,5 @@
 (function () {
-  const UI_VERSION = 'v2.42';
+  const UI_VERSION = 'v2.44';
   const API_PREFIX = '/api/welcome-letter/board';
 
   const state = {
@@ -2265,7 +2265,7 @@
   }
 
   function setPtoBusy(busy) {
-    ['ptoApprove', 'ptoDeny', 'ptoBuild', 'ptoFinish'].forEach((id) => {
+    ['ptoApprove', 'ptoDeny', 'ptoBuild', 'ptoFinish', 'ptoRunStart'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.disabled = busy;
     });
@@ -2384,6 +2384,77 @@
     placePtoDetail();
   }
 
+  function ptoEndFromStart(startText, hours) {
+    const match = String(startText || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!match) return '';
+    let hour = Number(match[1]);
+    const min = Number(match[2]);
+    const ampm = match[3].toUpperCase();
+    if (hour < 1 || hour > 12 || min > 59) return '';
+    if (ampm === 'PM' && hour !== 12) hour += 12;
+    if (ampm === 'AM' && hour === 12) hour = 0;
+    const startMin = hour * 60 + min;
+    const total = startMin + Math.round(Number(hours) * 60);
+    if (!Number.isFinite(total) || total <= startMin || total >= 24 * 60) return '';
+    const endH24 = Math.floor(total / 60) % 24;
+    const endMin = total % 60;
+    const endAmpm = endH24 >= 12 ? 'PM' : 'AM';
+    let hour12 = endH24 % 12;
+    if (hour12 === 0) hour12 = 12;
+    return `${String(hour12).padStart(2, '0')}:${String(endMin).padStart(2, '0')} ${endAmpm}`;
+  }
+
+  function paintPtoRunTime(item) {
+    const requested = document.getElementById('ptoRequestedClock');
+    const input = document.getElementById('ptoRunStart');
+    const end = document.getElementById('ptoRunEnd');
+    if (!requested || !input || !end || !item) return;
+    const asked = [item.startTime, item.endTime].filter(Boolean).join(' – ');
+    requested.textContent = asked || '—';
+    const locked = !!(item.ranAt || item.status === 'denied' || item.oracleStatus === 'rejected');
+    input.disabled = locked;
+    if (document.activeElement !== input) input.value = item.runStartTime || item.startTime || '';
+    end.textContent = ptoRunEndText(input.value, item);
+  }
+
+  function ptoRunEndText(startText, item) {
+    const typed = String(startText || '').trim();
+    const computed = ptoEndFromStart(typed, item && item.hours);
+    if (computed) return computed;
+    if (!typed) return (item && item.endTime) || '—';
+    return '—';
+  }
+
+  function refreshPtoRunEnd() {
+    const input = document.getElementById('ptoRunStart');
+    const end = document.getElementById('ptoRunEnd');
+    const item = (ptoState.items || []).find((row) => row.id === ptoState.selectedId);
+    if (!input || !end) return;
+    end.textContent = ptoRunEndText(input.value, item);
+  }
+
+  async function savePtoRunTime() {
+    const id = ptoState.selectedId;
+    const input = document.getElementById('ptoRunStart');
+    if (!id || !input || input.disabled) return;
+    const item = (ptoState.items || []).find((row) => row.id === id);
+    if (!item) return;
+    const shiftStart = input.value.trim();
+    if (shiftStart && !ptoEndFromStart(shiftStart, item.hours)) {
+      showPtoBanner('Enter a time like 05:00 AM.', false);
+      return;
+    }
+    const body = await api(`/api/pto/${encodeURIComponent(id)}/run-time`, {
+      method: 'POST',
+      body: JSON.stringify({ shiftStart }),
+    });
+    if (body.item) {
+      const idx = ptoState.items.findIndex((row) => row.id === id);
+      if (idx >= 0) ptoState.items[idx] = body.item;
+      paintPtoRunTime(body.item);
+    }
+  }
+
   function applyPtoSurfaces(item, surfaces) {
     const done = !!(item && item.ranAt);
     const shift = document.getElementById('ptoOpenShift');
@@ -2420,6 +2491,7 @@
     const oracleErr = item.oracleError ? ` ${item.oracleError}` : '';
     document.getElementById('ptoDetailMeta').textContent =
       `${ptoRequestLabel(item)}${clock ? ` · ${clock}` : ''}.${built}${err}${oracleErr}`;
+    paintPtoRunTime(item);
     const buildBtn = document.getElementById('ptoBuild');
     if (buildBtn) buildBtn.hidden = item.oracleStatus !== 'approved' || !!item.ranAt;
     document.getElementById('ptoNote').value = item.decisionNote || '';
@@ -2477,6 +2549,14 @@
   }
 
   async function runPtoBuild(id, note, status) {
+    const shiftInput = document.getElementById('ptoRunStart');
+    const shiftStart = shiftInput ? shiftInput.value.trim() : '';
+    const current = (ptoState.items || []).find((row) => row.id === id);
+    if (shiftStart && !ptoEndFromStart(shiftStart, current && current.hours)) {
+      status.textContent = 'Enter a time like 05:00 AM.';
+      showPtoBanner('Enter a time like 05:00 AM.', false);
+      return;
+    }
     const runId = `pto-${Date.now()}`;
     setPtoBusy(true);
     status.textContent = 'Working…';
@@ -2487,7 +2567,7 @@
     try {
       const body = await api(`/api/pto/${encodeURIComponent(id)}/build`, {
         method: 'POST',
-        body: JSON.stringify({ note, runId }),
+        body: JSON.stringify({ note, runId, shiftStart }),
       });
       renderPtoSteps(body.steps || []);
       if (body.closeout && body.closeout.message) {
@@ -3185,6 +3265,13 @@
     if (ptoBuild) ptoBuild.addEventListener('click', () => { ptoAct('build').catch((err) => showPtoBanner(err.message, false)); });
     const ptoFinish = document.getElementById('ptoFinish');
     if (ptoFinish) ptoFinish.addEventListener('click', () => { ptoAct('finish').catch((err) => showPtoBanner(err.message, false)); });
+    const ptoRunStart = document.getElementById('ptoRunStart');
+    if (ptoRunStart) {
+      ptoRunStart.addEventListener('input', refreshPtoRunEnd);
+      ptoRunStart.addEventListener('change', () => {
+        savePtoRunTime().catch((err) => showPtoBanner(err.message, false));
+      });
+    }
     const listBtn = document.getElementById('refViewList');
     const dueBtn = document.getElementById('refViewDue');
     if (listBtn) listBtn.addEventListener('click', () => setReferralView('list'));

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- welcome-letter-board v2.42 -->
+  <!-- welcome-letter-board v2.44 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="welcome-letter-version" content="v2.42">
+  <meta name="welcome-letter-version" content="v2.44">
   <title>Employee Board — The Dump Bin</title>
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 <link rel="apple-touch-icon" href="/favicon.png?v=2">
@@ -77,6 +77,19 @@
     }
     .wb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .wb-btn[hidden] { display: none !important; }
+    .wb-pto-times { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
+    .wb-pto-time-label { display: block; font-size: 12px; font-weight: 700; color: var(--wb-muted); margin-bottom: 4px; }
+    .wb-pto-clock, .wb-pto-clock-read {
+      display: flex; align-items: center; gap: 8px; margin: 0;
+      color: var(--wb-navy); font-weight: 700; font-size: 1.05rem;
+    }
+    .wb-pto-clock-read { font-weight: 400; color: var(--wb-muted); }
+    .wb-pto-clock input {
+      font: inherit; font-weight: 700; color: var(--wb-navy);
+      width: 8.2em; padding: 6px 8px;
+      border: 1px solid var(--wb-line); border-radius: 8px; background: #fff;
+    }
+    .wb-pto-clock input:disabled { background: var(--wb-bg); color: var(--wb-muted); }
     .wb-btn-primary { background: var(--wb-sky); color: #fff; }
     .wb-btn-primary:hover:not(:disabled) { background: #275f97; }
     .wb-btn-ghost { background: transparent; color: var(--wb-navy); border: 1px solid var(--wb-line); }
@@ -882,6 +895,20 @@ We will reassess at the end of the week.</textarea>
         <div id="ptoDetail" class="wb-card" style="margin-top:16px;" hidden>
           <h3 id="ptoDetailTitle" style="margin:0 0 8px;color:var(--wb-navy);font-size:1.05rem;"></h3>
           <p id="ptoDetailMeta" class="wb-muted" style="margin:0 0 12px;"></p>
+          <div id="ptoTimes" class="wb-pto-times">
+            <div>
+              <span class="wb-pto-time-label">Requested time</span>
+              <p id="ptoRequestedClock" class="wb-pto-clock-read"></p>
+            </div>
+            <div id="ptoRunWrap">
+              <label class="wb-pto-time-label" for="ptoRunStart">Shift time</label>
+              <div class="wb-pto-clock">
+                <input id="ptoRunStart" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Shift time">
+                <span aria-hidden="true">–</span>
+                <span id="ptoRunEnd"></span>
+              </div>
+            </div>
+          </div>
           <label class="wb-muted" for="ptoNote" style="display:block;margin-bottom:6px;">Note</label>
           <textarea id="ptoNote" style="width:100%;min-height:64px;margin-bottom:12px;"></textarea>
           <div class="wb-actions">
@@ -1142,10 +1169,10 @@ We will reassess at the end of the week.</textarea>
     <img src="/welcome-letter-board/assets/buffering.gif?v=2.42" alt="" width="40" height="40">
     <span>Working</span>
   </div>
-  <span class="wb-version" id="wbVersion" title="Employee Board version">v2.42</span>
+  <span class="wb-version" id="wbVersion" title="Employee Board version">v2.44</span>
 
   <script>window.EMPLOYEE_BOARD = 'd6';</script>
   <script src="/welcome-letter-board/assets/pathways-panel.js?v=2.42"></script>
-  <script src="/welcome-letter-board/assets/welcome-letter-board.js?v=2.43"></script>
+  <script src="/welcome-letter-board/assets/welcome-letter-board.js?v=2.44"></script>
 </body>
 </html>
