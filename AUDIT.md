@@ -1,5 +1,7 @@
 # Audit
 
+Employee Board v2.45 (2026-12-08). Get new requests posts `/api/pto/pull`, then polls `/api/pto/pull/:runId` every 2 seconds without the busy mark. A missing run says to try again. Cache key is `welcome-letter-board.js?v=2.45`.
+
 Employee Board v2.44 (2026-12-08). Time off detail keeps the request sentence, then Requested time as `05:00 AM – 01:00 PM` and Shift time as the same pair with the start editable. The end updates from the request hours. Blur posts `POST /api/pto/:id/run-time`. Create the paid shift posts `shiftStart` on `/build`. A finished or denied request leaves the field locked. Cache key is `welcome-letter-board.js?v=2.44`.
 
 CAF 1.7 (2026-12-03). `caf/index.html` loads `GET /api/caf/roster` and posts `POST /api/caf/roster/refresh`. The associate list is the selected supervisor's direct reports. Email and phone fill from that row. Version meta is 1.7. Open: Pages publish and the eod-api deploy.

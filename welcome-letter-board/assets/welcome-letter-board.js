@@ -1,5 +1,5 @@
 (function () {
-  const UI_VERSION = 'v2.44';
+  const UI_VERSION = 'v2.45';
   const API_PREFIX = '/api/welcome-letter/board';
 
   const state = {
@@ -68,16 +68,19 @@
 
   async function api(path, options = {}) {
     const fetchFn = window.dumpBinAuthFetch || fetch;
+    const quiet = !!options.quiet;
+    const request = { ...options };
+    delete request.quiet;
     const headers = {
       'Content-Type': 'application/json',
       ...(window.EMPLOYEE_BOARD ? { 'x-employee-board': window.EMPLOYEE_BOARD } : {}),
-      ...(options.headers || {}),
+      ...(request.headers || {}),
     };
-    showBusy(true);
+    if (!quiet) showBusy(true);
     try {
       const res = await fetchFn(path, {
         credentials: 'include',
-        ...options,
+        ...request,
         headers,
       });
       const text = await res.text();
@@ -91,7 +94,7 @@
       }
       return body;
     } finally {
-      showBusy(false);
+      if (!quiet) showBusy(false);
     }
   }
 
@@ -2537,6 +2540,37 @@
     }
   }
 
+  function ptoPullSummary(result) {
+    return `Oracle: ${result.seen || 0} open, ${result.created || 0} new, ${result.updated || 0} updated.`;
+  }
+
+  async function pullNewRequests() {
+    const start = await api('/api/pto/pull', { method: 'POST', body: '{}' });
+    if (!start.runId) {
+      await loadPto();
+      showPtoBanner(ptoPullSummary(start), true);
+      return;
+    }
+    showPtoBanner('Getting requests…', true);
+    const deadline = Date.now() + 200000;
+    while (Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      let run;
+      try {
+        run = await api(`/api/pto/pull/${encodeURIComponent(start.runId)}`, { quiet: true });
+      } catch (err) {
+        if (/not running/i.test(err.message)) throw new Error('Getting requests stopped. Try again.');
+        throw err;
+      }
+      if (run.status === 'running') continue;
+      if (run.status === 'error') throw new Error(run.error || 'The pull failed.');
+      await loadPto();
+      showPtoBanner(ptoPullSummary(run), true);
+      return;
+    }
+    throw new Error('Getting requests is taking too long. Try again.');
+  }
+
   async function pollPtoSteps(id, runId) {
     const log = await api(`/api/pto/log?requestId=${encodeURIComponent(id)}`);
     const rows = (log.items || []).filter((entry) => entry.detail?.step && entry.detail.runId === runId);
@@ -3246,14 +3280,7 @@
     const ptoPull = document.getElementById('ptoPull');
     if (ptoPull) ptoPull.addEventListener('click', () => {
       ptoPull.disabled = true;
-      api('/api/pto/pull', { method: 'POST', body: '{}' })
-        .then(async (result) => {
-          await loadPto();
-          showPtoBanner(
-            `Oracle: ${result.seen || 0} open, ${result.created || 0} new, ${result.updated || 0} updated.`,
-            true,
-          );
-        })
+      pullNewRequests()
         .catch((err) => showPtoBanner(err.message, false))
         .finally(() => { ptoPull.disabled = false; });
     });

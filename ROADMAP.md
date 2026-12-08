@@ -1,5 +1,7 @@
 # Roadmap
 
+- Employee Board v2.45 (2026-12-08): Get new requests starts the Oracle pull and polls for the count. Needs Pages and the matching eod-api deploy.
+
 - Employee Board v2.44 (2026-12-08): Time off shows the requested clock and a Shift time field. Create the paid shift uses that start. Needs Pages and the eod-api deploy that stores `run_start_time`.
 
 - CAF 1.7 (2026-12-03): supervisor picker, associate contact from the roster, Refresh roster. Pages publish plus the eod-api deploy. Refresh does nothing until that API is live and the Automator tab is signed into SAS.

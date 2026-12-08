@@ -1,3 +1,7 @@
+## 2026-12-08 — Get new requests waits on the page
+
+Employee Board v2.45 starts the Oracle pull and polls until it finishes. The button stays disabled while that runs. The count line is the same.
+
 ## 2026-12-08 — Employee Board shift time
 
 Time off v2.44 shows the requested clock and a Shift time field in the same start–end layout. Create the paid shift sends that start. The end is the start plus the request's hours. Needs the matching eod-api deploy.
