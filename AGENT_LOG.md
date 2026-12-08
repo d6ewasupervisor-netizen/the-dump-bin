@@ -1,3 +1,7 @@
+## 2026-12-08 — Opening a request no longer banners a dropped log call
+
+Employee Board v2.46 still shows the request when the log call does not return. Cache key is `welcome-letter-board.js?v=2.46`.
+
 ## 2026-12-08 — Get new requests waits on the page
 
 Employee Board v2.45 starts the Oracle pull and polls until it finishes. The button stays disabled while that runs. The count line is the same.

@@ -1,5 +1,5 @@
 (function () {
-  const UI_VERSION = 'v2.45';
+  const UI_VERSION = 'v2.46';
   const API_PREFIX = '/api/welcome-letter/board';
 
   const state = {
@@ -2509,7 +2509,12 @@
       }
     }
     applyPtoSurfaces(item, surfaces);
-    const log = await api(`/api/pto/log?requestId=${encodeURIComponent(id)}`);
+    let log;
+    try {
+      log = await api(`/api/pto/log?requestId=${encodeURIComponent(id)}`);
+    } catch (_err) {
+      log = { items: [] };
+    }
     const host = document.getElementById('ptoLog');
     const entries = log.items || [];
     const visible = entries.filter((entry) => !entry.detail?.step);
