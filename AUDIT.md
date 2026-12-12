@@ -1,5 +1,7 @@
 # Audit
 
+Newsreel v2 (2026-12-12, not published). `/newsreel/` loads `/auth-gate.js`, then `strings.js` and `newsreel.js` (`?v=8`). Feed, meta, and viewer are `/api/reel/feed`, `/api/reel/meta`, and `/api/reel/viewer`. A post is `?p=`. Old `?reel=` still selects the program. The page does not ship a store list.
+
 Employee Board v2.45 (2026-12-08). Get new requests posts `/api/pto/pull`, then polls `/api/pto/pull/:runId` every 2 seconds without the busy mark. A missing run says to try again. Cache key is `welcome-letter-board.js?v=2.45`.
 
 Employee Board v2.44 (2026-12-08). Time off detail keeps the request sentence, then Requested time as `05:00 AM – 01:00 PM` and Shift time as the same pair with the start editable. The end updates from the request hours. Blur posts `POST /api/pto/:id/run-time`. Create the paid shift posts `shiftStart` on `/build`. A finished or denied request leaves the field locked. Cache key is `welcome-letter-board.js?v=2.44`.

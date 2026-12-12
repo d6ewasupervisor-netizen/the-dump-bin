@@ -1,3 +1,7 @@
+## 2026-12-12 — Newsreel page is one feed
+
+`/newsreel/` reads `GET /api/reel/feed` and opens the post on the page. Strings are `newsreel/strings.js`. Stores and programs come from the API. Not published. Needs the matching eod-api branch before the page can load live posts.
+
 ## 2026-12-08 — Opening a request no longer banners a dropped log call
 
 Employee Board v2.46 still shows the request when the log call does not return. Cache key is `welcome-letter-board.js?v=2.46`.

@@ -1,261 +1,416 @@
 (function () {
   'use strict';
 
-  var DISTRICTS = {
-    49: '6', 657: '6', 214: '6', 351: '6', 163: '6', 286: '6', 486: '6', 652: '6', 654: '6',
-    19: '8', 23: '8', 28: '8', 31: '8', 53: '8', 215: '8', 391: '8', 459: '8', 658: '8', 682: '8',
-    156: '9', 198: '9', 226: '9', 260: '9', 383: '9', 439: '9', 449: '9', 613: '9', 662: '9', 685: '9',
+  var S = window.REEL_STRINGS;
+  var params = new URLSearchParams(location.search);
+  var state = {
+    program: params.get('reel') || params.get('program') || '',
+    stores: [],
+    week: params.get('week') || '',
+    scope: params.get('scope') === 'older' ? 'older' : 'active',
+    q: params.get('q') || '',
+    offset: 0,
+    posts: [],
+    total: 0,
+    slug: params.get('p') || '',
+    lang: 'en',
+    mine: [],
+    useMine: false,
+    meta: { programs: [], stores: [], weeks: [] },
   };
-  var STORES = [
-    { num: '19', city: 'Auburn' }, { num: '23', city: 'Bellevue' }, { num: '28', city: 'Burien' },
-    { num: '31', city: 'Renton' }, { num: '49', city: "Coeur d'Alene" }, { num: '53', city: 'Covington' },
-    { num: '163', city: 'Kennewick' }, { num: '214', city: 'Wandermere' }, { num: '215', city: 'Kent' },
-    { num: '286', city: 'Richland' }, { num: '351', city: 'Sullivan' }, { num: '391', city: 'Kirkland' },
-    { num: '459', city: 'Renton' }, { num: '486', city: 'Yakima' }, { num: '652', city: 'Ellensburg' },
-    { num: '654', city: 'East Wenatchee' }, { num: '657', city: 'Thor' }, { num: '658', city: 'Issaquah' },
-    { num: '682', city: 'Maple Valley' },
-  ];
-  var LOGO = 'assets/ro-new-logo.png';
-  var reel = new URLSearchParams(location.search).get('reel') === 'cp' ? 'cp' : 'kompass';
-  var posts = [];
-  var stopId = 'recent';
-  var openSlug = new URLSearchParams(location.search).get('p') || '';
-  var roller;
-  var pdfBlobUrl = '';
 
-  document.getElementById(reel === 'cp' ? 'linkCp' : 'linkKompass').classList.add('is-on');
+  document.getElementById('pageTitle').textContent = S.title;
+  document.getElementById('filterBtn').textContent = S.filters;
+  document.getElementById('sheetTitle').textContent = S.filters;
+  document.getElementById('sheetClose').textContent = S.close;
+  document.getElementById('mineBtn').textContent = S.myStores;
+  document.getElementById('allBtn').textContent = S.allStores;
+  document.getElementById('olderBtn').textContent = state.scope === 'older' ? S.activeOnly : S.showOlder;
+  document.getElementById('weekLabel').textContent = S.week;
+  document.getElementById('q').placeholder = S.searchPlaceholder;
+  document.getElementById('q').setAttribute('aria-label', S.search);
+  document.getElementById('q').value = state.q;
+  document.getElementById('zoomClose').textContent = S.close;
 
   function esc(value) {
-    return String(value || '').replace(/[&<>"']/g, function (ch) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
 
-  function weeksOf(post) {
-    if (post.periodWeeks && post.periodWeeks.length) return post.periodWeeks;
-    return post.periodWeek ? [post.periodWeek] : [];
-  }
-
-  function matches(post) {
-    var q = document.getElementById('q').value.trim().toLowerCase();
-    var store = document.getElementById('store').value.trim().replace(/^0+/, '');
-    var district = document.getElementById('district').value;
-    var day = document.getElementById('day').value;
-    if (stopId !== 'recent' && weeksOf(post).indexOf(stopId) === -1) return false;
-    if (q && (post.subject + ' ' + post.title + ' ' + (post.summary || '')).toLowerCase().indexOf(q) === -1) return false;
-    if (store && (post.stores || []).map(String).indexOf(store) === -1) return false;
-    if (district && !(post.stores || []).some(function (n) { return DISTRICTS[n] === district; })) return false;
-    if (day) {
-      var from = String(post.appliesFrom || '').slice(0, 10);
-      var to = String(post.appliesTo || from).slice(0, 10);
-      if (from && (day < from || day > to)) return false;
-    }
-    return true;
-  }
-
-  function weekRank(post) {
-    var best = 0;
-    weeksOf(post).forEach(function (week) {
-      var match = /^P(\d+)W(\d+)$/.exec(week);
-      if (!match) return;
-      var rank = Number(match[1]) * 10 + Number(match[2]);
-      if (rank > best) best = rank;
-    });
-    return best;
-  }
-
-  function byWeek(a, b) {
-    var diff = weekRank(b) - weekRank(a);
-    if (diff) return diff;
-    return String(b.sentAt || '').localeCompare(String(a.sentAt || ''));
-  }
-
-  function renderCards() {
-    var box = document.getElementById('cards');
-    var rows = posts.filter(matches).sort(byWeek);
-    if (!rows.length) {
-      box.innerHTML = '<p class="empty">Nothing in this stop.</p>';
-      return;
-    }
-    box.innerHTML = rows.map(function (post) {
-      var day = post.appliesFrom ? String(post.appliesFrom).slice(5, 10) : '';
-      var when = [post.periodWeek, day].filter(Boolean).join(' · ');
-      var stores = (post.stores || []).length > 8 ? 'All stores' : ((post.stores || []).join(', ') || 'All stores');
-      return '<button type="button" class="card-row" data-slug="' + esc(post.slug) + '">'
-        + '<img src="' + esc(post.thumbUrl || LOGO) + '" alt="">'
-        + '<span><strong>' + esc(post.subject || post.title) + '</strong>'
-        + '<span class="card-meta">' + esc(stores) + '<br>' + esc(when) + '</span></span></button>';
-    }).join('');
-  }
-
-  function stopsFrom(weeks) {
-    var ranked = (weeks || []).slice().sort(function (a, b) {
-      function rank(id) {
-        var m = /^P(\d+)W(\d+)$/.exec(id);
-        return m ? (Number(m[1]) * 10 + Number(m[2])) : 0;
-      }
-      return rank(b) - rank(a);
-    });
-    var stops = [{ id: 'recent', label: '2 weeks', sub: 'Newest' }];
-    ranked.forEach(function (week) {
-      stops.push({ id: week, label: week, sub: '' });
-    });
-    return stops;
-  }
-
-  function mountRoller(weeks) {
-    var root = document.getElementById('roller');
-    roller = WeekRoller.mount(root, {
-      stops: stopsFrom(weeks),
-      index: 0,
-      onChange: function (stop) {
-        stopId = stop.id;
-        renderCards();
-      },
+  function api(path) {
+    return dumpBinAuthFetch(path).then(function (res) {
+      if (!res.ok) throw new Error(S.loadError);
+      return res.json();
     });
   }
 
-  async function load() {
-    var res = await dumpBinAuthFetch('/api/reel/' + reel);
-    if (!res.ok) throw new Error('Could not load the reel');
-    var data = await res.json();
-    posts = data.posts || [];
-    mountRoller(data.weeks || []);
-    renderCards();
-    if (openSlug) openPost(openSlug, true);
+  function savedFilters() {
+    try { return JSON.parse(localStorage.getItem('reelFilters') || '{}'); } catch (err) { return {}; }
   }
 
   function remember() {
-    return {
-      reel: reel,
-      stop: stopId,
-      scroll: document.getElementById('cards').scrollTop,
-      slug: openSlug || '',
+    try {
+      localStorage.setItem('reelFilters', JSON.stringify({
+        program: state.program,
+        stores: state.stores,
+        week: state.week,
+        scope: state.scope,
+        useMine: state.useMine,
+      }));
+    } catch (err) { /* private mode */ }
+  }
+
+  function when(value) {
+    if (!value) return '';
+    var date = new Date(value);
+    if (Number.isNaN(date.getTime())) return esc(String(value).slice(0, 16));
+    return date.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function programLabel(id) {
+    var hit = (state.meta.programs || []).filter(function (row) { return row.id === id; })[0];
+    return hit ? hit.label : id;
+  }
+
+  function statusLabel(status) {
+    if (status === 'updated') return S.statusUpdated;
+    if (status === 'expired') return S.statusExpired;
+    return S.statusActive;
+  }
+
+  function queryString() {
+    var q = new URLSearchParams();
+    if (state.program) q.set('program', state.program);
+    if (state.stores.length) q.set('stores', state.stores.join(','));
+    if (state.week) q.set('week', state.week);
+    if (state.scope === 'older') q.set('scope', 'older');
+    if (state.q) q.set('q', state.q);
+    q.set('limit', '20');
+    q.set('offset', String(state.offset));
+    return q.toString();
+  }
+
+  function paintChips() {
+    var box = document.getElementById('chips');
+    var rows = [{ id: '', label: S.allPrograms }].concat(state.meta.programs || []);
+    box.innerHTML = rows.map(function (row) {
+      var on = state.program === row.id ? ' is-on' : '';
+      return '<button type="button" class="hit' + on + '" data-program="' + esc(row.id) + '">' + esc(row.label) + '</button>';
+    }).join('');
+  }
+
+  function paintStores() {
+    var box = document.getElementById('storeList');
+    var week = document.getElementById('week');
+    week.innerHTML = '<option value="">' + esc(S.anyWeek) + '</option>' + (state.meta.weeks || []).map(function (id) {
+      return '<option value="' + esc(id) + '">' + esc(id) + '</option>';
+    }).join('');
+    week.value = state.week;
+    box.innerHTML = (state.meta.stores || []).map(function (store) {
+      var on = state.stores.indexOf(String(store.number)) >= 0 ? ' checked' : '';
+      var city = store.city ? ' ' + store.city : '';
+      return '<label><input type="checkbox" value="' + esc(store.number) + '"' + on + '> ' + esc(store.number + city) + '</label>';
+    }).join('');
+    document.getElementById('mineBtn').classList.toggle('is-on', state.useMine);
+    document.getElementById('allBtn').classList.toggle('is-on', !state.stores.length);
+    document.getElementById('olderBtn').textContent = state.scope === 'older' ? S.activeOnly : S.showOlder;
+  }
+
+  function paintCards() {
+    var box = document.getElementById('cards');
+    if (!state.posts.length) {
+      box.innerHTML = '<p class="empty">' + esc(S.empty) + '</p>';
+      return;
+    }
+    box.innerHTML = state.posts.map(function (post) {
+      var badge = post.status === 'updated' ? '<span class="badge">' + esc(S.statusUpdated) + '</span> ' : (post.status === 'expired' ? '<span class="badge expired">' + esc(S.statusExpired) + '</span> ' : '');
+      var line = post.changeLine ? '<span class="meta">' + esc(post.changeLine) + '</span>' : '';
+      var where = post.matchWhere ? '<span class="where' + (post.previousMatch ? ' old' : '') + '">' + esc(post.matchWhere) + '</span>' : '';
+      var snippet = post.snippet ? '<span class="snippet">' + post.snippet + '</span>' : '';
+      return '<button type="button" class="card" data-slug="' + esc(post.slug) + '">'
+        + badge + '<strong>' + esc(post.title) + '</strong>'
+        + '<span class="meta">' + esc(programLabel(post.program || post.reel)) + ' · ' + esc((post.stores || []).join(', ') || S.allStores) + '</span>'
+        + line + where + snippet + '</button>';
+    }).join('') + (state.posts.length < state.total ? '<button type="button" id="more" class="hit wide">' + esc(S.more) + '</button>' : '');
+  }
+
+  function loadFeed(append) {
+    return api('/api/reel/feed?' + queryString()).then(function (data) {
+      var rows = data.posts || [];
+      state.posts = append ? state.posts.concat(rows) : rows;
+      state.total = Number(data.total || state.posts.length);
+      paintCards();
+    });
+  }
+
+  function syncUrl(push) {
+    var q = new URLSearchParams();
+    if (state.program) q.set('reel', state.program);
+    if (state.q) q.set('q', state.q);
+    if (state.week) q.set('week', state.week);
+    if (state.scope === 'older') q.set('scope', 'older');
+    if (state.stores.length) q.set('stores', state.stores.join(','));
+    if (state.slug) q.set('p', state.slug);
+    var url = '/newsreel/' + (q.toString() ? '?' + q.toString() : '');
+    if (push) history.pushState({ slug: state.slug }, '', url);
+    else history.replaceState({ slug: state.slug }, '', url);
+  }
+
+  function setProgram(id) {
+    state.program = id;
+    state.offset = 0;
+    remember();
+    paintChips();
+    syncUrl(false);
+    return loadFeed(false);
+  }
+
+  function applyStoreFilter() {
+    state.offset = 0;
+    remember();
+    paintStores();
+    syncUrl(false);
+    return loadFeed(false);
+  }
+
+  function renderPost(post) {
+    var lang = state.lang === 'pt' && post.translations && post.translations.pt ? post.translations.pt : null;
+    var title = lang && lang.title ? lang.title : post.title;
+    var summary = lang && lang.summaryShort ? lang.summaryShort : (post.summaryShort || post.summary || '');
+    var html = lang && lang.htmlBody ? lang.htmlBody : (post.html || '');
+    var stores = (post.stores || []).map(function (store) {
+      return '<button type="button" class="store-chip" data-store="' + esc(store) + '">' + esc(store) + '</button>';
+    }).join('') || esc(S.allStores);
+    var weeks = (post.periodWeeks && post.periodWeeks.length ? post.periodWeeks : (post.periodWeek ? [post.periodWeek] : [])).join(', ');
+    var dates = [post.appliesFrom, post.appliesTo].filter(Boolean).join(' – ');
+    var changes = (post.whatChanged || []).map(function (block, index) {
+      var lines = (block.lines || []).map(function (line) { return '<li>' + esc(line.text || '') + '</li>'; }).join('');
+      var prev = (block.previous || []).map(function (item) {
+        return '<li>' + esc(item.label) + ': ' + esc(item.value) + '</li>';
+      }).join('');
+      var body = '<p><strong>' + esc(S.updated) + ' ' + when(block.at) + '</strong></p>'
+        + '<h3>' + esc(S.whatChanged) + '</h3><ul>' + lines + '</ul>'
+        + '<h3>' + esc(S.previous) + '</h3><ul class="stale">' + prev + '</ul>';
+      if (index === 0 || block.open) return '<section class="changed">' + body + '</section>';
+      return '<details class="changed"><summary>' + esc(S.updated) + ' ' + when(block.at) + '</summary>' + body + '</details>';
+    }).join('');
+    var images = (post.images || []).map(function (image) {
+      return '<img loading="lazy" alt="" src="' + esc(image.url) + '" data-zoom="' + esc(image.url) + '">';
+    }).join('');
+    var docs = (post.documents || []).map(function (doc) {
+      var kind = doc.kind === 'generated' ? S.generated : S.source;
+      var pages = (doc.pages || []).map(function (page) {
+        if (!page.imageUrl) return '';
+        return '<img loading="lazy" alt="" src="' + esc(page.imageUrl) + '" data-zoom="' + esc(page.imageUrl) + '">';
+      }).join('');
+      return '<section class="doc"><p>' + esc(doc.title || '') + ' · ' + esc(kind) + '</p>'
+        + (doc.downloadUrl ? '<a class="hit" href="' + esc(doc.downloadUrl) + '">' + esc(S.download) + '</a>' : '')
+        + (pages ? '<div class="shots">' + pages + '</div>' : '')
+        + '</section>';
+    }).join('');
+    var tables = (post.tables || []).map(function (table) {
+      var cols = table.columns || [];
+      var sourceRows = table.rows || [];
+      if (state.stores.length) {
+        sourceRows = sourceRows.filter(function (row) {
+          return !row.store || state.stores.indexOf(String(row.store)) >= 0;
+        });
+      }
+      var head = cols.map(function (col) { return '<th>' + esc(col) + '</th>'; }).join('');
+      var wide = sourceRows.map(function (row) {
+        var cells = (row.cells || []).map(function (cell) { return '<td>' + esc(cell) + '</td>'; }).join('');
+        return '<tr data-store="' + esc(row.store || '') + '"><td>' + esc(row.store || '') + '</td>' + cells + '</tr>';
+      }).join('');
+      var stacked = sourceRows.map(function (row) {
+        var bits = cols.map(function (col, i) {
+          return '<div><span>' + esc(col) + '</span><span>' + esc((row.cells || [])[i] || '') + '</span></div>';
+        }).join('');
+        return '<div class="rowcard" data-store="' + esc(row.store || '') + '"><div><span>' + esc(S.tableStore) + '</span><strong>' + esc(row.store || '') + '</strong></div>' + bits + '</div>';
+      }).join('');
+      return '<section class="block"><h3>' + esc(table.title || '') + '</h3>' + stacked
+        + '<table class="grid"><thead><tr><th>' + esc(S.tableStore) + '</th>' + head + '</tr></thead><tbody>' + wide + '</tbody></table></section>';
+    }).join('');
+    var tracking = (post.tracking || []).map(function (row) {
+      var link = row.url ? '<a href="' + esc(row.url) + '">' + esc(row.number) + '</a>' : esc(row.number);
+      return '<p>' + esc(row.carrier || '') + ' ' + link + (row.status ? ' · ' + esc(row.status) : '') + (row.store ? ' · ' + esc(row.store) : '') + '</p>';
+    }).join('');
+    var earlier = (post.earlierVersions || []).map(function (rev) {
+      return '<details><summary>' + esc(S.earlier) + ' ' + when(rev.at) + '</summary><div class="stale"><p>' + esc(rev.title) + '</p>' + (rev.html || '') + '</div></details>';
+    }).join('');
+    var langBtn = post.translations && post.translations.pt
+      ? '<button type="button" id="langBtn" class="hit">' + esc(state.lang === 'pt' ? S.english : S.language) + '</button>'
+      : '';
+    document.getElementById('post').innerHTML = '<div class="post-inner">'
+      + '<button type="button" id="back" class="hit">' + esc(S.back) + '</button> ' + langBtn
+      + '<h2>' + esc(title) + '</h2>'
+      + '<p class="kicker">' + esc(programLabel(post.program || post.reel)) + ' · ' + esc(statusLabel(post.status)) + '</p>'
+      + '<div>' + stores + '</div>'
+      + '<p class="meta">' + esc([weeks, dates].filter(Boolean).join(' · ')) + '</p>'
+      + '<p class="meta">' + esc(S.posted) + ' ' + when(post.sentAt) + (post.updatedAt ? ' · ' + esc(S.updated) + ' ' + when(post.updatedAt) : '') + '</p>'
+      + changes
+      + (summary ? '<section class="block"><h3>' + esc(S.summary) + '</h3><p>' + esc(summary) + '</p></section>' : '')
+      + '<div class="body">' + html + '</div>'
+      + (images ? '<div class="shots">' + images + '</div>' : '')
+      + docs + tables
+      + (tracking ? '<section class="block"><h3>' + esc(S.tracking) + '</h3>' + tracking + '</section>' : '')
+      + (post.filedPath ? '<p class="meta">' + esc(S.filed) + ' ' + esc(post.filedPath) + '</p>' : '')
+      + earlier
+      + '</div>';
+    document.getElementById('post').hidden = false;
+    document.querySelector('.app').classList.toggle('is-post', true);
+    var back = document.getElementById('back');
+    if (back) back.onclick = closePost;
+    var langButton = document.getElementById('langBtn');
+    if (langButton) langButton.onclick = function () {
+      state.lang = state.lang === 'pt' ? 'en' : 'pt';
+      renderPost(post);
     };
   }
 
-  async function openPost(slug, replace) {
-    var res = await dumpBinAuthFetch('/api/reel/post/' + encodeURIComponent(slug));
-    if (!res.ok) return;
-    var data = await res.json();
-    var post = data.post;
-    var holder = document.createElement('div');
-    holder.innerHTML = post.html || '';
-    var folder = holder.querySelector('a.reel-folder');
-    if (folder && folder.href) {
-      window.open(folder.href, '_blank', 'noopener');
-      return;
-    }
-    openSlug = slug;
-    document.getElementById('detailTitle').textContent = post.subject || post.title;
-    document.getElementById('detailMeta').textContent = [(post.stores || []).join(', ') || 'All stores', post.periodWeek].filter(Boolean).join(' · ');
-    document.getElementById('detailHtml').innerHTML = post.html || '';
-    document.getElementById('overlay').hidden = false;
-    var url = '/newsreel/?reel=' + reel + '&p=' + encodeURIComponent(slug);
-    var state = remember();
-    if (replace) history.replaceState(state, '', url);
-    else history.pushState(state, '', url);
-    document.getElementById('openPdf').onclick = function () { showPdf(slug, post.title); };
-    document.getElementById('shareBtn').onclick = function () { sharePdf(slug, post); };
-    document.getElementById('printBtn').onclick = function () { printPdf(slug); };
-  }
-
-  async function pdfBlob(slug) {
-    var res = await dumpBinAuthFetch('/api/reel/post/' + encodeURIComponent(slug) + '/document');
-    if (!res.ok) throw new Error('No PDF');
-    return res.blob();
-  }
-
-  async function showPdf(slug, title) {
-    var blob = await pdfBlob(slug);
-    if (pdfBlobUrl) URL.revokeObjectURL(pdfBlobUrl);
-    pdfBlobUrl = URL.createObjectURL(blob);
-    if (!window.MaterialsPdfViewer) return;
-    await MaterialsPdfViewer.open({
-      title: title || 'Notice',
-      fileName: 'notice.pdf',
-      url: pdfBlobUrl,
-      onShare: function () { sharePdf(slug, { title: title }); },
-      onPrintAtStore: function () { printPdf(slug); },
+  function openPost(slug, push) {
+    state.slug = slug;
+    state.lang = 'en';
+    return api('/api/reel/post/' + encodeURIComponent(slug)).then(function (data) {
+      renderPost(data.post || {});
+      syncUrl(push);
     });
   }
 
-  async function sharePdf(slug, post) {
-    if (!window.DocShareCompose) return;
-    var blob = await pdfBlob(slug);
-    var buf = await blob.arrayBuffer();
-    var bytes = new Uint8Array(buf);
-    var bin = '';
-    for (var i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
-    var b64 = btoa(bin);
-    DocShareCompose.open({
-      authFetch: dumpBinAuthFetch,
-      toast: function (msg) { window.alert(msg); },
-      getPayload: function () {
-        return {
-          attachments: [{ filename: (post.title || 'notice') + '.pdf', content: b64 }],
-          storeNumber: (post.stores || [])[0] || '',
-          source: 'news-reel',
-        };
-      },
-    });
+  function closePost() {
+    state.slug = '';
+    document.getElementById('post').hidden = true;
+    document.querySelector('.app').classList.remove('is-post');
+    syncUrl(false);
   }
 
-  function printPdf(slug) {
-    var store = window.prompt('Store number');
-    if (!store) return;
-    var known = STORES.filter(function (row) { return row.num === String(store).replace(/^0+/, ''); })[0];
-    dumpBinAuthFetch('/api/reel/post/' + encodeURIComponent(slug) + '/print-at-store', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ storeNumber: store, storeCity: known ? known.city : '' }),
-    }).then(function (res) {
-      window.alert(res.ok ? 'Sent to the store.' : 'Print did not send.');
-    });
-  }
-
-  document.getElementById('back').addEventListener('click', function () {
-    if (history.state && history.state.slug) history.back();
-    else closeOverlay();
-  });
-
-  function closeOverlay() {
-    document.getElementById('overlay').hidden = true;
-    openSlug = '';
-    var state = remember();
-    history.replaceState(state, '', '/newsreel/?reel=' + reel);
-    if (state.scroll) document.getElementById('cards').scrollTop = state.scroll;
-  }
-
-  window.addEventListener('popstate', function (event) {
-    var state = event.state || {};
-    if (state.slug) {
-      openPost(state.slug, true);
-      return;
-    }
-    document.getElementById('overlay').hidden = true;
-    openSlug = '';
-    if (state.stop && roller) {
-      stopId = state.stop;
-    }
-    renderCards();
-    if (typeof state.scroll === 'number') document.getElementById('cards').scrollTop = state.scroll;
-  });
-
-  ['q', 'store', 'district', 'day'].forEach(function (id) {
-    document.getElementById(id).addEventListener('input', renderCards);
-    document.getElementById(id).addEventListener('change', renderCards);
+  document.getElementById('chips').addEventListener('click', function (event) {
+    var button = event.target.closest('[data-program]');
+    if (!button) return;
+    setProgram(button.getAttribute('data-program'));
   });
 
   document.getElementById('cards').addEventListener('click', function (event) {
-    var row = event.target.closest('[data-slug]');
-    if (!row) return;
-    var box = document.getElementById('cards');
-    history.replaceState(Object.assign(remember(), { scroll: box.scrollTop }), '', location.href);
-    openPost(row.dataset.slug, false);
+    var more = event.target.closest('#more');
+    if (more) {
+      state.offset += 20;
+      loadFeed(true);
+      return;
+    }
+    var card = event.target.closest('[data-slug]');
+    if (!card) return;
+    openPost(card.getAttribute('data-slug'), true);
   });
 
-  load().catch(function (err) {
-    document.getElementById('cards').innerHTML = '<p class="empty">' + esc(err.message) + '</p>';
+  document.getElementById('post').addEventListener('click', function (event) {
+    var chip = event.target.closest('[data-store]');
+    if (chip && chip.classList.contains('store-chip')) {
+      state.stores = [chip.getAttribute('data-store')];
+      state.useMine = false;
+      closePost();
+      applyStoreFilter();
+      return;
+    }
+    var pic = event.target.closest('[data-zoom]');
+    if (!pic) return;
+    document.getElementById('zoomImg').src = pic.getAttribute('data-zoom');
+    document.getElementById('zoom').hidden = false;
   });
+
+  document.getElementById('zoomClose').onclick = function () {
+    document.getElementById('zoom').hidden = true;
+  };
+
+  var timer = 0;
+  document.getElementById('q').addEventListener('input', function () {
+    var value = document.getElementById('q').value.trim();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      state.q = value;
+      state.offset = 0;
+      syncUrl(false);
+      loadFeed(false).catch(showError);
+    }, 300);
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+  });
+
+  document.getElementById('filterBtn').onclick = function () {
+    document.getElementById('sheet').hidden = false;
+  };
+  document.getElementById('sheetClose').onclick = function () {
+    document.getElementById('sheet').hidden = true;
+  };
+  document.getElementById('week').onchange = function () {
+    state.week = document.getElementById('week').value;
+    state.offset = 0;
+    remember();
+    syncUrl(false);
+    loadFeed(false);
+  };
+  document.getElementById('storeList').addEventListener('change', function () {
+    state.stores = Array.prototype.map.call(document.querySelectorAll('#storeList input:checked'), function (box) {
+      return box.value;
+    });
+    state.useMine = false;
+    applyStoreFilter();
+  });
+  document.getElementById('allBtn').onclick = function () {
+    state.stores = [];
+    state.useMine = false;
+    applyStoreFilter();
+  };
+  document.getElementById('mineBtn').onclick = function () {
+    if (!state.mine.length) return;
+    state.stores = state.mine.slice();
+    state.useMine = true;
+    applyStoreFilter();
+  };
+  document.getElementById('olderBtn').onclick = function () {
+    state.scope = state.scope === 'older' ? 'active' : 'older';
+    state.offset = 0;
+    remember();
+    paintStores();
+    syncUrl(false);
+    loadFeed(false);
+  };
+
+  window.addEventListener('popstate', function () {
+    var next = new URLSearchParams(location.search);
+    state.slug = next.get('p') || '';
+    if (state.slug) openPost(state.slug, false);
+    else closePost();
+  });
+
+  function showError(err) {
+    document.getElementById('cards').innerHTML = '<p class="empty">' + esc(err.message || S.loadError) + '</p>';
+  }
+
+  var stored = savedFilters();
+  api('/api/reel/meta').then(function (meta) {
+    state.meta = meta;
+    return api('/api/reel/viewer').then(function (viewer) {
+      state.mine = viewer.stores || [];
+      if (params.get('stores') || params.get('store')) {
+        state.stores = (params.get('stores') || params.get('store')).split(',').filter(Boolean);
+      } else if (stored && (Array.isArray(stored.stores) || stored.useMine === false)) {
+        state.stores = stored.stores || [];
+        state.useMine = Boolean(stored.useMine);
+        state.program = state.program || stored.program || '';
+        state.week = state.week || stored.week || '';
+        if (stored.scope === 'older' && !params.get('scope')) state.scope = 'older';
+      } else if (state.mine.length) {
+        state.stores = state.mine.slice();
+        state.useMine = true;
+      }
+      paintChips();
+      paintStores();
+      return loadFeed(false);
+    });
+  }).then(function () {
+    if (state.slug) return openPost(state.slug, false);
+    return null;
+  }).catch(showError);
 })();
