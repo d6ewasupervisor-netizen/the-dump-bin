@@ -1,3 +1,7 @@
+## 2026-12-13 — removed allowlist clears the session
+
+A 403 whose body says EOD access is not enabled for this account clears the stored session and sends the page to sign-in. Other 403s stay with the caller. The newsreel script tag is `/auth-gate.js?v=20261213-allowlist`. Not published.
+
 ## 2026-12-13 — Portuguese labels on an updated post
 
 Switching a post to Portuguese also translates Updated, What changed, was, now, Added, Withdrawn, Previous information, Earlier versions, Active, and Expired. The rest of the page stays English.

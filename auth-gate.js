@@ -298,6 +298,13 @@
         bounceToSignIn('401 from ' + url);
       }
     }
+    if (res.status === 403 && !opts.noBounceOn401) {
+      var denied = '';
+      try { denied = await res.clone().text(); } catch (_) {}
+      if (/EOD access is not enabled for this account/i.test(denied)) {
+        bounceToSignIn('403 allowlist');
+      }
+    }
     return res;
   }
 

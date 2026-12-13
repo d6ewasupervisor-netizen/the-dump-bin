@@ -1,5 +1,7 @@
 # Audit
 
+Newsreel v2 (2026-12-13, not published). `auth-gate.js` treats the allowlist 403 (`EOD access is not enabled for this account`) like a session 401: it clears `dumpBinSession` and replaces the page with sign-in. A 403 for anything else is left to the caller. `/newsreel/` loads `/auth-gate.js?v=20261213-allowlist`.
+
 Newsreel v2 (2026-12-12, not published). `/newsreel/` loads `/auth-gate.js`, then `strings.js` and `newsreel.js` (`?v=8`). Feed, meta, and viewer are `/api/reel/feed`, `/api/reel/meta`, and `/api/reel/viewer`. A post is `?p=`. Old `?reel=` still selects the program. The page does not ship a store list.
 
 Employee Board v2.45 (2026-12-08). Get new requests posts `/api/pto/pull`, then polls `/api/pto/pull/:runId` every 2 seconds without the busy mark. A missing run says to try again. Cache key is `welcome-letter-board.js?v=2.45`.

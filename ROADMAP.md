@@ -1,6 +1,6 @@
 # Roadmap
 
-- Newsreel v2 (2026-12-12, branch `feat/reel-v2`, not published). `/newsreel/` is the single feed. Publish with Pages only after eod-api migration 223 is live.
+- Newsreel v2 (2026-12-13, branch `feat/reel-v2`, not published). `/newsreel/` is the single feed. The allowlist 403 now returns the page to sign-in. Publish with Pages only after eod-api migration 223 is live, in the order in eod-api `docs/reel-v2-release.md`.
 
 - Employee Board v2.45 (2026-12-08): Get new requests starts the Oracle pull and polls for the count. Needs Pages and the matching eod-api deploy.
 
