@@ -36,4 +36,17 @@ window.REEL_STRINGS = {
   matchPrevious: 'previous, no longer current',
   pages: 'Pages',
   tableStore: 'Store',
+  pt: {
+    updated: 'Atualizado',
+    whatChanged: 'O que mudou',
+    was: 'era',
+    now: 'agora',
+    added: 'Adicionado',
+    withdrawn: 'Retirado',
+    previous: 'Informação anterior, já não vigente',
+    earlier: 'Versões anteriores',
+    statusActive: 'Ativo',
+    statusUpdated: 'Atualizado',
+    statusExpired: 'Expirado',
+  },
 };

@@ -73,10 +73,24 @@
     return hit ? hit.label : id;
   }
 
+  function labels() {
+    return state.lang === 'pt' ? S.pt : null;
+  }
+
   function statusLabel(status) {
-    if (status === 'updated') return S.statusUpdated;
-    if (status === 'expired') return S.statusExpired;
-    return S.statusActive;
+    var pt = labels();
+    if (status === 'updated') return pt ? pt.statusUpdated : S.statusUpdated;
+    if (status === 'expired') return pt ? pt.statusExpired : S.statusExpired;
+    return pt ? pt.statusActive : S.statusActive;
+  }
+
+  function lineText(line) {
+    var pt = labels();
+    if (!pt || !line.outcome) return line.text || '';
+    if (line.outcome === 'changed') return line.label + ': ' + pt.was + ' ' + (line.was || '') + ' → ' + pt.now + ' ' + (line.now || '');
+    if (line.outcome === 'added') return pt.added + ' ' + (line.label || '') + ': ' + (line.now || '');
+    if (line.outcome === 'withdrawn') return pt.withdrawn + ' ' + (line.label || '') + ': ' + (line.was || '');
+    return line.text || '';
   }
 
   function queryString() {
@@ -185,13 +199,14 @@
     var weeks = (post.periodWeeks && post.periodWeeks.length ? post.periodWeeks : (post.periodWeek ? [post.periodWeek] : [])).join(', ');
     var dates = [post.appliesFrom, post.appliesTo].filter(Boolean).join(' – ');
     var changes = (post.whatChanged || []).map(function (block, index) {
-      var lines = (block.lines || []).map(function (line) { return '<li>' + esc(line.text || '') + '</li>'; }).join('');
+      var lines = (block.lines || []).map(function (line) { return '<li>' + esc(lineText(line)) + '</li>'; }).join('');
       var prev = (block.previous || []).map(function (item) {
         return '<li>' + esc(item.label) + ': ' + esc(item.value) + '</li>';
       }).join('');
-      var body = '<p><strong>' + esc(S.updated) + ' ' + when(block.at) + '</strong></p>'
-        + '<h3>' + esc(S.whatChanged) + '</h3><ul>' + lines + '</ul>'
-        + '<h3>' + esc(S.previous) + '</h3><ul class="stale">' + prev + '</ul>';
+      var L = labels();
+      var body = '<p><strong>' + esc(L ? L.updated : S.updated) + ' ' + when(block.at) + '</strong></p>'
+        + '<h3>' + esc(L ? L.whatChanged : S.whatChanged) + '</h3><ul>' + lines + '</ul>'
+        + '<h3>' + esc(L ? L.previous : S.previous) + '</h3><ul class="stale">' + prev + '</ul>';
       if (index === 0 || block.open) return '<section class="changed">' + body + '</section>';
       return '<details class="changed"><summary>' + esc(S.updated) + ' ' + when(block.at) + '</summary>' + body + '</details>';
     }).join('');
@@ -236,7 +251,8 @@
       return '<p>' + esc(row.carrier || '') + ' ' + link + (row.status ? ' · ' + esc(row.status) : '') + (row.store ? ' · ' + esc(row.store) : '') + '</p>';
     }).join('');
     var earlier = (post.earlierVersions || []).map(function (rev) {
-      return '<details><summary>' + esc(S.earlier) + ' ' + when(rev.at) + '</summary><div class="stale"><p>' + esc(rev.title) + '</p>' + (rev.html || '') + '</div></details>';
+      var word = labels() ? labels().earlier : S.earlier;
+      return '<details><summary>' + esc(word) + ' ' + when(rev.at) + '</summary><div class="stale"><p>' + esc(rev.title) + '</p>' + (rev.html || '') + '</div></details>';
     }).join('');
     var langBtn = post.translations && post.translations.pt
       ? '<button type="button" id="langBtn" class="hit">' + esc(state.lang === 'pt' ? S.english : S.language) + '</button>'

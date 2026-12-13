@@ -1,3 +1,7 @@
+## 2026-12-13 — Portuguese labels on an updated post
+
+Switching a post to Portuguese also translates Updated, What changed, was, now, Added, Withdrawn, Previous information, Earlier versions, Active, and Expired. The rest of the page stays English.
+
 ## 2026-12-12 — Newsreel page is one feed
 
 `/newsreel/` reads `GET /api/reel/feed` and opens the post on the page. Strings are `newsreel/strings.js`. Stores and programs come from the API. Not published. Needs the matching eod-api branch before the page can load live posts.
