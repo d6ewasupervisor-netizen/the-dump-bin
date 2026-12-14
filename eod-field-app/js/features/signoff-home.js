@@ -1093,12 +1093,13 @@
         return `<button type="button" class="btn btn-secondary${on ? ' on' : ''}" data-row="${row.id}" data-mark="${type}">${label}</button>`;
       };
       const errMsg = String(row.errorMessage || row.error_message || '').trim();
-      const canOpen = !!row.dbkey;
+      const support = String(row.pageBucket || '').toLowerCase() === 'store-support';
+      const canOpen = !!row.dbkey && !support;
       const catNum = String(row.catId || '').trim();
       const issueWeek = global.EodCategoryCardStatus?.issueWeekLabel?.(row) || '';
       const meatPusher = String(row.pageBucket || '').toLowerCase() === 'meat-pusher';
       const metaBits = [
-        meatPusher ? 'pending PROD' : (row.dbkey ? `DB ${row.dbkey}` : ''),
+        support ? '' : (meatPusher ? 'pending PROD' : (row.dbkey ? `DB ${row.dbkey}` : '')),
         aisleLabel,
         footage ? String(footage) : '',
         version,
@@ -1142,13 +1143,15 @@
         </div>
         ${catNum ? `<div class="ds-row-catnum" title="Category"><span class="ds-row-catnum-n">${esc(catNum)}</span>${issueWeek ? `<span class="ds-row-issue">${esc(issueWeek)}</span>` : ''}</div>` : ''}
         ${canOpen ? `<div class="ds-row-capture"><button type="button" class="btn btn-primary" data-capture-start="${row.id}" data-dbkey="${esc(row.dbkey)}" data-name="${esc(row.catName || row.catId || '')}" data-cat="${esc(catNum)}" data-bucket="${esc(row.pageBucket || '')}" data-slot="${esc(captureSlot)}" data-bay="${captureBay}"${captureSlot ? '' : ' disabled'}>Capture</button></div>` : ''}
-        <div class="ds-actions">
+        ${support
+          ? '<div class="ds-actions"><button type="button" class="btn btn-primary" data-store-support="1">Sign</button></div>'
+          : `<div class="ds-actions">
           ${btn('not_in_store', 'Not in Store')}
           ${btn('not_in_si', 'Not in SI')}
           ${btn('backlog', 'Backlog')}
           ${btn('out_of_scope', 'Out of Scope')}
           ${btn('not_executable', 'Not Executable')}
-        </div>
+        </div>`}
       </div>`;
     }).join('');
   }
@@ -1553,6 +1556,9 @@
           paintBulkBar();
           paintSelectAll();
         });
+      });
+      rowsEl.querySelectorAll('[data-store-support]').forEach((btn) => {
+        btn.onclick = () => { try { global.EodRouter.go('signatures'); } catch (_) {} };
       });
       rowsEl.querySelectorAll('[data-mark]').forEach((btn) => {
         btn.onclick = async () => {

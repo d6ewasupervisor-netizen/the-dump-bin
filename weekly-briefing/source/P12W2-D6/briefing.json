@@ -1,0 +1,496 @@
+{
+ "week": "P12W2",
+ "district": "D6",
+ "district_label": "District 6",
+ "title": "Period 12 · Week 2",
+ "rev": "P12W2 · District 6 · Rev 2 · 2026-12-13",
+ "sets": [],
+ "handout": {
+  "pages": [
+   [
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  ]
+ },
+ "frames": [
+  {
+   "kind": "title",
+   "stop_title": "Welcome",
+   "title": "Period 12 · Week 2",
+   "blocks": [],
+   "narration": "Here we go, folks. Period twelve, week two, District six. The schedule says zero hours of new Compass sets. The to-do list did not get that memo."
+  },
+  {
+   "stop_title": "The Week",
+   "kicker": "Blackout Week",
+   "title": "Zero New Sets. Four Deadlines.",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "act",
+     "text": "No new Kompass sets this week, next week, or the week after. Everything open gets finished: 100% by end of day Friday, December 18."
+    },
+    {
+     "kind": "table",
+     "compact": true,
+     "columns": [
+      {
+       "label": "Due"
+      },
+      {
+       "label": "What"
+      }
+     ],
+     "rows": [
+      [
+       "Fri 12/18",
+       "Backlog, carryover and sign-offs at 100%"
+      ],
+      [
+       "Fri 12/18",
+       "Pet wing panels"
+      ],
+      [
+       "Fri 12/18",
+       "Everyday Dose audit"
+      ],
+      [
+       "Jan 1",
+       "Meat pusher install"
+      ]
+     ]
+    },
+    {
+     "kind": "card",
+     "head": "Order of work",
+     "bullets": [
+      "1. Backlog and open sign-offs.",
+      "2. The projects with dates on them.",
+      "3. The blackout work list: cart, equipment, strips, store support."
+     ]
+    }
+   ],
+   "narration": "This is a blackout week. No new Compass sets this week, next week, or the week after. What fills the time is on screen, with dates. Backlog, carryover, and sign-offs are at one hundred percent by end of day Friday, December eighteenth. The pet wing panels and the Everyday Dose audit are due that same Friday. The meat pusher install runs to January first. Work it in that order: backlog first, then the projects with dates on them, then the blackout work list."
+  },
+  {
+   "stop_title": "Wing Panels: Your Store",
+   "kicker": "Phillips Pet · Due Fri 12/18",
+   "title": "Wing Panels on the Pet End Caps",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "act",
+     "text": "The panels and product shipped with the pet order. If they are in the store, install them this week."
+    },
+    {
+     "kind": "table",
+     "compact": true,
+     "columns": [
+      {
+       "label": "Store"
+      },
+      {
+       "label": "Where"
+      },
+      {
+       "label": "New panels"
+      }
+     ],
+     "rows": [
+      [
+       "49",
+       "End of crates · Bed promo end cap · Dry dog (Jacent panel there)",
+       "3"
+      ],
+      [
+       "163",
+       "Cedar end cap · Milk-Bone end cap · Training pad end cap · Bowls end cap",
+       "4"
+      ],
+      [
+       "214",
+       "Milk-Bone end cap (Jacent panel there)",
+       "1"
+      ],
+      [
+       "351",
+       "Dog food end cap (Jacent panel there) · End of wet dog · Milk-Bone end cap",
+       "3"
+      ],
+      [
+       "654",
+       "Friskies end cap · Pedigree end cap",
+       "2"
+      ]
+     ]
+    },
+    {
+     "kind": "info",
+     "html": "Panels fill in this order: 1 Lennox · 2 MP toys · 3 Savory Prime · 4 RedBarn. Every project store also gets one cat clip strip and one dog clip strip."
+    },
+    {
+     "kind": "info",
+     "html": "Not in the project: 286, 486, 652 and 657."
+    },
+    {
+     "kind": "card",
+     "head": "Cannot find the panels?",
+     "bullets": [
+      "Ask the receiver or the PIC, and look in the backroom.",
+      "Not there: note it and tell your supervisor."
+     ],
+     "cls": "orange"
+    }
+   ],
+   "narration": "The Phillips Pet wing panels, the ones that hang on the pet end caps. The stores in the project, where each panel goes, and how many new panels each store gets are on screen. The panels and the product shipped with the pet order, and every store on the list is past its delivery date. If the panels are in the store, install them this week. They are due Friday, December eighteenth. The panels fill in order: Lennox first, then toys, then Savory Prime, then RedBarn. Every project store also gets one cat clip strip and one dog clip strip. Now the part I want you to hear. If you cannot find the panels, ask the receiver or the person in charge, and look in the backroom. If they are not there, note it and tell your supervisor."
+  },
+  {
+   "stop_title": "Wing Panels: Install and Photos",
+   "kicker": "Phillips Pet · Due Fri 12/18",
+   "title": "Install It Straight. Photograph Every Panel.",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "card",
+     "head": "Install",
+     "bullets": [
+      "No tools. Two brackets per panel.",
+      "Each bracket: bolt, washer on the back side, <b>wing nut</b>. Do not use the standard nut in the bag.",
+      "Panel straight, wing nut tight all the way.",
+      "Old panel with a Jacent sticker: remove it and put it with the Jacent backstock in the Home backroom.",
+      "New panel carries a Jacent sticker: zip tie the Phillips tag over it.",
+      "Panel already in the spot with no Jacent sticker: remerchandise it with the right product."
+     ]
+    },
+    {
+     "kind": "card",
+     "head": "Photos and time",
+     "bullets": [
+      "<b>One photo for every panel installed or changed.</b> Four panels, four photos.",
+      "Photos go in the <b>After</b> section of the commodity, not Maintenance. After is what the client sees.",
+      "Time goes on the CP Reset Surge shift.",
+      "No sign-off in Store Intelligence for this project."
+     ],
+     "cls": "red"
+    }
+   ],
+   "narration": "Installing them. No tools. Each panel takes two brackets, and each bracket takes a bolt, a washer on the back side, and a wing nut. There is a standard nut in the bag. Do not use it. Set the panel straight and tighten the wing nut all the way. An old panel with a Jacent sticker comes down and goes with the Jacent backstock in the Home backroom. If the new panel carries that same sticker, zip tie the Phillips tag over it. Now the photos, and this part is new. One photo for every panel you install or change. Four panels, four photos. They go in the After section of the commodity, not Maintenance. The After section is what the client sees, and missing photos are being followed up. Your time goes on the C P Reset Surge shift, and there is no sign-off in Store Intelligence for this project."
+  },
+  {
+   "stop_title": "Everyday Dose Audit",
+   "kicker": "Side Project · Due Fri 12/18",
+   "title": "Everyday Dose Audit",
+   "blocks": [
+    {
+     "kind": "act",
+     "text": "About 15 minutes a store. Enter the time you used."
+    },
+    {
+     "kind": "card",
+     "head": "Redo",
+     "bullets": [
+      "A new survey loaded Thursday 12/10 and wiped the earlier entries.",
+      "Any store audited before 10 AM that Thursday gets done again.",
+      "<b>In this district: 286 and 486.</b>"
+     ],
+     "cls": "orange"
+    },
+    {
+     "kind": "card",
+     "head": "Get it right",
+     "bullets": [
+      "The photo and the answers have to match. Do not mark everything in stock when the photo shows holes.",
+      "Leave the text boxes alone unless the question asks for text.",
+      "The customer sees these photos and answers directly."
+     ]
+    }
+   ],
+   "narration": "The Everyday Dose audit, due Friday, December eighteenth. It runs about fifteen minutes a store, and the time you enter should say so. A new survey was loaded on Thursday, December tenth, and it wiped the earlier entries. Any store audited before ten that morning gets done again. In this district, that is two eight six and four eight six. Two things on accuracy. The photo and the answers have to match. Audits have come in marked fully in stock with a photo full of holes. And leave the text boxes alone unless the question asks for text. The customer sees these photos and these answers directly."
+  },
+  {
+   "stop_title": "Meat Pushers",
+   "kicker": "Side Project · Due Jan 1",
+   "title": "Meat Pushers: Only If the Parts Are There",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "act",
+     "text": "The back rails shipped later than planned. If the rails and pushers for a set are in the store, install the whole set. If not, move on."
+    },
+    {
+     "kind": "table",
+     "compact": true,
+     "columns": [
+      {
+       "label": "Store"
+      },
+      {
+       "label": "Sets that were waiting on back rails"
+      }
+     ],
+     "rows": [
+      [
+       "49",
+       "Bacon"
+      ],
+      [
+       "214",
+       "Ham Bar · Heat & Serve · Dinner Sausage · Bacon"
+      ],
+      [
+       "486",
+       "Ham Bar"
+      ],
+      [
+       "652",
+       "Ham Bar"
+      ]
+     ]
+    },
+    {
+     "kind": "info",
+     "html": "Already installed? Nothing to do. Stores not listed had no sets waiting on rails."
+    },
+    {
+     "kind": "card",
+     "head": "Rules",
+     "bullets": [
+      "Whole set in one visit, or do not start. No partial installs.",
+      "Pushers go <b>only</b> on combined Kevin's / Amylu + Heat & Serve sets. Kevin's / Amylu standing alone gets no pushers.",
+      "No new shelves. Do not replace grid pushers. Bunkers, Titanic displays and slanted meat shelves stay untouched.",
+      "Short on parts or the mapping is off: put a note on the tracker and tell your supervisor.",
+      "Look for the rails. Not there: note it and move on."
+     ]
+    }
+   ],
+   "narration": "Meat pushers. The back rails shipped later than planned, and that is the reason this project is behind. The sets that were waiting on rails are on screen, by store. If a set is already installed, there is nothing to do. If the rails and pushers for a set are in the store, install the whole set. The rule has not changed: the whole set in one visit, or do not start. Pushers go only on the combined Kevin's and Amy Lu and Heat and Serve sets. Where Kevin's and Amy Lu stands alone, it gets no pushers. No new shelves, no replacing grid pushers, and the bunkers and slanted meat shelves stay untouched. If parts are short or the mapping is off, put a note on the tracker and tell your supervisor. And the same rule as the wing panels: look for the rails. If they are not there, note it and move on."
+  },
+  {
+   "stop_title": "Go-Back Strips",
+   "kicker": "Store Callouts",
+   "title": "Strips Waiting on a Sign-Out",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "act",
+     "text": "Check that these strips are up. Up already: tell your supervisor. In the store and not up: install them, then tell your supervisor."
+    },
+    {
+     "kind": "table",
+     "compact": true,
+     "columns": [
+      {
+       "label": "Store"
+      },
+      {
+       "label": "Strips"
+      }
+     ],
+     "rows": [
+      [
+       "654",
+       "Bakery: Bread"
+      ]
+     ]
+    },
+    {
+     "kind": "info",
+     "html": "These events stay open until your supervisor hears the strips are installed."
+    },
+    {
+     "kind": "info",
+     "html": "<b>654:</b> a Vestcom box was delivered Thursday 12/10. Vendor materials in it go to the department heads."
+    }
+   ],
+   "narration": "A few store callouts on strips. The stores on screen have strip events that are still open, waiting on a sign-out. If you are in one of those stores, check that the strips are up. If they are up, tell your supervisor. If they are in the store and not up, install them, then tell your supervisor. Either way the answer comes back, and then your supervisor can get the event signed out. One more. A Vestcom box was delivered to six five four on Thursday, December tenth. Vendor materials in it go to the department heads."
+  },
+  {
+   "stop_title": "Blackout List: Cart and Strips",
+   "kicker": "Blackout Work List · 1 of 2",
+   "title": "Cart, Equipment, Strips",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "act",
+     "text": "Backlog and the dated projects come first. Then this list."
+    },
+    {
+     "kind": "card",
+     "head": "Kompass cart and equipment area",
+     "bullets": [
+      "Clean and organize the Kompass cart.",
+      "Work every product on the cart to the sales floor.",
+      "Clean and organize the equipment area: shelving, pegs, overlays."
+     ]
+    },
+    {
+     "kind": "card",
+     "head": "Channel strips, data skins, overlays",
+     "bullets": [
+      "Every set Kompass completed should have strips, except Packaged Meat and Bagged Salad.",
+      "Clean all channel strips. Careful with the price tags.",
+      "Clean, hang, or replace damaged data skins and overlays in the areas below."
+     ]
+    },
+    {
+     "kind": "card",
+     "head": "Areas",
+     "chips": {
+      "stores": [
+       "Produce (Kompass sets only)",
+       "Check lane candy",
+       "Bread",
+       "Chips",
+       "Single serve beverage roller shelves",
+       "Freezers",
+       "Dry goods",
+       "HABA"
+      ],
+      "color": "teal"
+     }
+    }
+   ],
+   "narration": "Once the backlog and the dated projects are handled, the blackout work list. It is the same list as the last blackout. Start with the Compass cart. Clean it, organize it, and work every product on it to the sales floor. Then the equipment area: shelving, pegs, and overlays, cleaned up and organized. Then the strips. Every set Compass completed should have strips, except Packaged Meat and Bagged Salad. Clean all the channel strips, and be careful with the price tags. Then clean, hang, or replace damaged data skins and overlays in the areas on screen, from the produce sets Compass handles through health and beauty."
+  },
+  {
+   "stop_title": "Blackout List: Store Support",
+   "kicker": "Blackout Work List · 2 of 2",
+   "title": "Store Support",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "card",
+     "head": "The work",
+     "bullets": [
+      "Walk every aisle for missing price tags. Give the list to the PIC.",
+      "Shelf extenders: check stock levels and tagging.",
+      "Code date check Kroger, Simple Truth and Private Selection in Chips, Cookies and Crackers, Gondola Candy, and Shelf Stable Juice.",
+      "Expired product: pull it, label it, box it, give it to the store."
+     ]
+    },
+    {
+     "kind": "card",
+     "head": "Logging it",
+     "bullets": [
+      "<b>20 hours maximum per store, per week</b>, combined.",
+      "Log the whole crew's hours under <b>Kompass Maintenance</b>, with the comment <b>Store Support</b>.",
+      "<b>Sign off Store Support on the printed sheet</b>: tasks, times, and the PIC's name and signature.",
+      "Your store's sheet is in this week's Dump Bin."
+     ],
+     "cls": "orange"
+    }
+   ],
+   "narration": "The second half of the list is store support. Walk every aisle for missing price tags and give the list to the person in charge. Check the shelf extenders for stock levels and tagging. Then code dates on Kroger, Simple Truth, and Private Selection in four places: chips, cookies and crackers, gondola candy, and shelf stable juice. Expired product gets pulled, labeled, boxed, and given to the store. Now the logging. Store support is capped at twenty hours per store, per week, combined across everyone. The whole crew's hours go under Compass Maintenance, and the comment on that category has to say store support. Then sign it off. Store Support is signed off on the printed sheet this week, with the tasks, the times, and the name and signature of the person in charge. Your store's sheet is in this week's Dump Bin."
+  },
+  {
+   "stop_title": "Looking Ahead",
+   "kicker": "Looking Ahead",
+   "title": "After This Week",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "table",
+     "compact": true,
+     "columns": [
+      {
+       "label": "Week"
+      },
+      {
+       "label": "Hrs"
+      },
+      {
+       "label": "Notes"
+      }
+     ],
+     "rows": [
+      [
+       "P12W3",
+       "0",
+       "Blackout · Mobility and Snack Nuts strips arrive"
+      ],
+      [
+       "P12W4",
+       "0",
+       "Blackout"
+      ],
+      [
+       "P13W1",
+       "~39",
+       "Cereal 12 · Fluid Milk 4 · Plant Based Milk 3 · Coffee Creamer 3 · GM: Food Storage, Auto"
+      ],
+      [
+       "P13W2",
+       "~38",
+       "Energy Drinks 7 · Checklane Candy 3 · GM: Cookware 2"
+      ],
+      [
+       "P13W3",
+       "~41",
+       "Hair Care 25 · Textured Hair Care 4"
+      ],
+      [
+       "P13W4",
+       "~34",
+       "Cookies 8 · Meat Snacks 4 · Popcorn 2"
+      ]
+     ]
+    },
+    {
+     "kind": "card",
+     "head": "P12W3 strips",
+     "bullets": [
+      "Mobility strips arrive for every store.",
+      "Snack Nuts strips arrive for the make-up stores: 214, 486, 652, 654.",
+      "Install them that week."
+     ]
+    },
+    {
+     "kind": "card",
+     "head": "Cooler relay · tentative · awareness only",
+     "bullets": [
+      "654 Tue 1/5 · 486 Wed 1/6 · 286 Thu 1/7 · 214 Fri 1/8",
+      "The Relay crew runs it."
+     ]
+    }
+   ],
+   "narration": "Looking ahead. Next week and the week after are blackout weeks too, with zero new sets. Next week the Mobility strips arrive for every store, along with the Snack Nuts strips for the make-up stores, and they get installed that week. New sets come back in Period thirteen, week one, at about thirty-nine hours, with Cereal as the big one at twelve. The rest of Period thirteen is on screen. Hair Care in week three is twenty-five hours on its own, so use the quiet while it lasts. And the single serve cooler relay picks up again in January. The tentative dates for this district are on screen, for awareness only. The Relay crew runs it."
+  },
+  {
+   "stop_title": "Key Facts",
+   "kicker": "P12W2 · District 6",
+   "title": "Key Facts",
+   "fit": "tight",
+   "blocks": [
+    {
+     "kind": "keyfacts",
+     "head": "Key Facts for P12W2",
+     "items": [
+      "Zero new sets · everything open at 100% by Fri 12/18",
+      "Wing panels: due Fri 12/18 · one photo per panel, in After, not Maintenance",
+      "Wing nut, not the standard nut",
+      "Cannot find panels or rails: look, then note it and tell your supervisor",
+      "Everyday Dose: due Fri 12/18 · redo at 286 and 486",
+      "Meat pushers: whole set in one visit, combined sets only",
+      "Store support: 20 hours max per store per week, under Kompass Maintenance, comment Store Support, signed off on the printed sheet"
+     ]
+    },
+    {
+     "kind": "info",
+     "html": "That is the briefing.",
+     "big": true
+    }
+   ],
+   "narration": "That is the week. Zero new sets, and everything open at one hundred percent by Friday. Wing panels are due Friday, with one photo per panel in the After section. They take the wing nut. If you look and the panels or the rails are not there, note it and tell your supervisor. The Everyday Dose audit is due Friday, with the redo at the stores I named. Meat pushers go in whole, on the combined sets only. Store support stops at twenty hours per store, and it gets signed off on the printed sheet. Three weeks with no new sets, and somehow the list still ran eleven stops. That is the briefing."
+  }
+ ]
+}

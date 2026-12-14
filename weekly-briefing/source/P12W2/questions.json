@@ -1,0 +1,184 @@
+[
+ {
+  "id": "q01",
+  "stop": 2,
+  "type": "choice",
+  "q": "How many hours of new Kompass sets are on the schedule this week?",
+  "options": [
+   "0",
+   "13",
+   "25",
+   "39"
+  ],
+  "correct": 0,
+  "explain": "This is a blackout week. Zero new sets this week, next week, and the week after."
+ },
+ {
+  "id": "q02",
+  "stop": 2,
+  "type": "choice",
+  "q": "What comes first this week?",
+  "options": [
+   "The blackout work list",
+   "Backlog and open sign-offs",
+   "Store support",
+   "Cleaning the Kompass cart"
+  ],
+  "correct": 1,
+  "explain": "Backlog and sign-offs first, then the dated projects, then the blackout work list."
+ },
+ {
+  "id": "q03",
+  "stop": 3,
+  "type": "choice",
+  "q": "You asked the receiver and looked in the backroom, and the wing panels are not there. What now?",
+  "options": [
+   "Keep searching until they turn up",
+   "Note it and tell me",
+   "Order new panels",
+   "Use a panel from another section"
+  ],
+  "correct": 1,
+  "explain": "Ask, look, and if they are not there, note it and tell me."
+ },
+ {
+  "id": "q04",
+  "stop": 4,
+  "type": "choice",
+  "q": "Which fastener tightens each wing panel bracket?",
+  "options": [
+   "The standard nut in the bag",
+   "The wing nut, with the washer on the back side",
+   "A zip tie",
+   "No fastener is needed"
+  ],
+  "correct": 1,
+  "explain": "Washer on the back side, then the wing nut. The standard nut in the bag is not used."
+ },
+ {
+  "id": "q05",
+  "stop": 4,
+  "type": "choice",
+  "q": "You install three wing panels. How many photos go up, and where?",
+  "options": [
+   "One photo, in Maintenance",
+   "Three photos, in Maintenance",
+   "Three photos, in the After section of the commodity",
+   "No photos are needed"
+  ],
+  "correct": 2,
+  "explain": "One photo per panel, in the After section. After is what the client sees."
+ },
+ {
+  "id": "q06",
+  "stop": 4,
+  "type": "tf",
+  "q": "The wing panel project has a sign-off in Store Intelligence.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correct": 1,
+  "explain": "There is no sign-off or completion event in Store Intelligence for this project."
+ },
+ {
+  "id": "q07",
+  "stop": 5,
+  "type": "choice",
+  "q": "Which stores redo the Everyday Dose audit?",
+  "options": [
+   "Every store",
+   "Stores audited before 10 AM on Thursday 12/10",
+   "Stores audited after Friday 12/11",
+   "No store"
+  ],
+  "correct": 1,
+  "explain": "The new survey wiped entries made before 10 AM on Thursday 12/10."
+ },
+ {
+  "id": "q08",
+  "stop": 5,
+  "type": "tf",
+  "q": "It is fine to mark every item in stock when the photo shows holes.",
+  "options": [
+   "True",
+   "False"
+  ],
+  "correct": 1,
+  "explain": "The photo and the answers have to match. The customer sees both."
+ },
+ {
+  "id": "q09",
+  "stop": 6,
+  "type": "choice",
+  "q": "Where do meat pushers get installed on Kevin's / Amylu?",
+  "options": [
+   "Everywhere it is set",
+   "Only where it is combined with Heat & Serve",
+   "Only where it stands alone",
+   "Nowhere"
+  ],
+  "correct": 1,
+  "explain": "Combined sets only. Kevin's / Amylu standing alone gets no pushers."
+ },
+ {
+  "id": "q10",
+  "stop": 6,
+  "type": "choice",
+  "q": "The store has the pushers and only some of the back rails. What do you do?",
+  "options": [
+   "Install what is there and return later",
+   "Do not start; note it on the tracker and tell me",
+   "Install new shelves instead",
+   "Replace the grid pushers"
+  ],
+  "correct": 1,
+  "explain": "Whole set in one visit, or do not start. No partial installs."
+ },
+ {
+  "id": "q11",
+  "stop": 9,
+  "type": "choice",
+  "q": "What is the cap on store support time?",
+  "options": [
+   "20 hours per person per week",
+   "20 hours per store per week, combined",
+   "8 hours per store per day",
+   "There is no cap"
+  ],
+  "correct": 1,
+  "explain": "20 hours maximum per store, per week, logged under Kompass Maintenance with the comment Store Support."
+ },
+ {
+  "id": "q12",
+  "stop": 9,
+  "type": "multi",
+  "q": "Which areas get a code date check on Kroger, Simple Truth and Private Selection? Pick all that apply.",
+  "options": [
+   "Chips",
+   "Cookies and Crackers",
+   "Shelf Stable Juice",
+   "Frozen Pizza"
+  ],
+  "correct": [
+   0,
+   1,
+   2
+  ],
+  "explain": "Chips, Cookies and Crackers, Gondola Candy, and Shelf Stable Juice all get the check. Frozen Pizza does not."
+ },
+ {
+  "id": "q13",
+  "stop": 9,
+  "type": "choice",
+  "q": "Where does the Store Support sign-off get done this week?",
+  "options": [
+   "It does not need a sign-off",
+   "In the EOD field app, with the PIC's name and signature",
+   "In Store Intelligence",
+   "By text message"
+  ],
+  "correct": 1,
+  "explain": "Store Support is signed off in the EOD field app. A printable sheet is in this week's Dump Bin as the backup."
+ }
+]
