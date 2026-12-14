@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "week": "P12W2-D6",
- "build": "20261214020706",
- "buildRequest": "20261214-3",
+ "build": "20261214021547",
+ "buildRequest": "20261214-4",
  "district": "D6",
  "title": "Period 12 · Week 2",
  "dueAt": "2026-12-14T06:00:00-08:00",
@@ -42,7 +42,7 @@
    ]
   }
  ],
- "totalSeconds": 407.8,
+ "totalSeconds": 407.5,
  "questionCount": 13,
  "stops": [
   {
@@ -270,9 +270,9 @@
    "title": "Blackout List: Store Support",
    "frame": "frames/f09.webp",
    "audio": "audio/a09.m4a",
-   "seconds": 51.6,
-   "narration": "The second half of the list is store support. Walk every aisle for missing price tags and give the list to the person in charge. Check the shelf extenders for stock levels and tagging. Then code dates on Kroger, Simple Truth, and Private Selection in four places: chips, cookies and crackers, gondola candy, and shelf stable juice. Expired product gets pulled, labeled, boxed, and given to the store. Now the logging. Store support is capped at twenty hours per store, per week, combined across everyone. The whole crew's hours go under Compass Maintenance, and the comment on that category has to say store support. Then sign it off. The Store Support sign-off is in the E O D field app this week, with the tasks, the times, and the name and signature of the person in charge. A printable sheet is in this week's Dump Bin as the backup.",
-   "words": 149,
+   "seconds": 51.84,
+   "narration": "The second half of the list is store support. Walk every aisle for missing price tags and give the list to the person in charge. Check the shelf extenders for stock levels and tagging. Then code dates on Kroger, Simple Truth, and Private Selection in four places: chips, cookies and crackers, gondola candy, and shelf stable juice. Expired product gets pulled, labeled, boxed, and given to the store. Now the logging. Store support is capped at twenty hours per store, per week, combined across everyone. The whole crew's hours go under Compass Maintenance, and the comment on that category has to say store support. Then sign it off. Store Support is signed off on the printed sheet this week, with the tasks, the times, and the name and signature of the person in charge. Your store's sheet is in this week's Dump Bin.",
+   "words": 143,
    "checkpoint": [
     {
      "id": "q11",
@@ -310,12 +310,12 @@
      "q": "Where does the Store Support sign-off get done this week?",
      "options": [
       "It does not need a sign-off",
-      "In the EOD field app, with the PIC's name and signature",
+      "On the printed Store Support sheet, with the PIC's name and signature",
       "In Store Intelligence",
       "By text message"
      ],
      "correct": 1,
-     "explain": "Store Support is signed off in the EOD field app. A printable sheet is in this week's Dump Bin as the backup."
+     "explain": "Store Support is signed off on the printed sheet. Your store's sheet is in this week's Dump Bin."
     }
    ]
   },
@@ -336,9 +336,9 @@
    "title": "Key Facts",
    "frame": "frames/f11.webp",
    "audio": "audio/a11.m4a",
-   "seconds": 36.72,
-   "narration": "That is the week. Zero new sets, and everything open at one hundred percent by Friday. Wing panels are due Friday, with one photo per panel in the After section. They take the wing nut. If you look and the panels or the rails are not there, note it and tell your supervisor. The Everyday Dose audit is due Friday, with the redo at the stores I named. Meat pushers go in whole, on the combined sets only. Store support stops at twenty hours per store, and it gets signed off in the app. Three weeks with no new sets, and somehow the list still ran eleven stops. That is the briefing.",
-   "words": 112,
+   "seconds": 36.16,
+   "narration": "That is the week. Zero new sets, and everything open at one hundred percent by Friday. Wing panels are due Friday, with one photo per panel in the After section. They take the wing nut. If you look and the panels or the rails are not there, note it and tell your supervisor. The Everyday Dose audit is due Friday, with the redo at the stores I named. Meat pushers go in whole, on the combined sets only. Store support stops at twenty hours per store, and it gets signed off on the printed sheet. Three weeks with no new sets, and somehow the list still ran eleven stops. That is the briefing.",
+   "words": 113,
    "checkpoint": []
   }
  ]
