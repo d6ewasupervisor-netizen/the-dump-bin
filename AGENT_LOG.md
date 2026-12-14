@@ -1,3 +1,12 @@
+## 2026-12-14 — Newsreel: one feed, no filters, live at /newsreel/
+
+`/newsreel/` now serves the new page. Every filter is gone from the code, not hidden: the program chips, the store picker, the week picker, Show older, the bottom sheet, and My stores. `newsreel.js` clears `reelFilters` in localStorage on boot. One feed merges the API's active and older lists on newest activity, pages in as the reader scrolls, and keeps expired posts in date order, dimmed, with the Expired badge. Search is the only narrowing and stays pinned with a Clear button. A card or post store chip runs a store search. The program is a plain label, and "kompass" or "central pet" typed on its own is sent as the API's `program` lookup. Every card and post shows the later of posted and updated as a full Pacific date and time; an updated post shows its posted time under it. `?reel=kompass`, `?reel=cp`, and either with `&p=` open the full feed, and `?p=` opens that post.
+
+The previous page is at `/newsreel-old/` (unlinked, `noindex`, own assets, its links stay on itself) for two weeks. `/newsreel-preview/` redirects to `/newsreel/` and keeps `p` and `q`. The hub cards still point at `/newsreel/?reel=kompass` and `?reel=cp`, and `/central-pet/updates/?p=` still forwards.
+
+`scripts/reel-nofilters-check.mjs` runs fixtures at 360x740, 768x1024, and 1440x900: 91 checks green, screenshots and `report.json` in `docs/reel-v2/no-filters/`. The 768 split view had collapsed cards from a flex shrink; `.card` is now `flex: 0 0 auto`. Nothing was sent.
+
+
 ## 2026-12-08 — Opening a request no longer banners a dropped log call
 
 Employee Board v2.46 still shows the request when the log call does not return. Cache key is `welcome-letter-board.js?v=2.46`.

@@ -10,7 +10,7 @@
 
 - Field app 3.5.48 (2026-11-30): phone header is one row of icons and lights. Waiting-photo counts clear once the server has them. Hold the version badge until it reads v3.5.48.
 
-- News reel (2026-11-23, branch `feat/news-reel`, not published). Page is `/newsreel/`. Publish with Pages only after eod-api migration 217 is live, or the list calls 404.
+- News reel (2026-12-14): `/newsreel/` is one feed with search only; every filter is removed from the code. The previous page is at `/newsreel-old/` (unlinked, noindex) and comes out after 2026-12-28. When it goes, eod-api can drop `GET /api/reel/:reel` (the 14-day list) and `listReel` — the new page calls `/api/reel/feed`, `/api/reel/meta`, and `/api/reel/post/:slug`. Screenshots and the check report are in `docs/reel-v2/no-filters/`.
 
 
 

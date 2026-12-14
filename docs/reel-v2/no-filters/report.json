@@ -1,0 +1,616 @@
+{
+  "at": "2026-12-14T21:08:35.184Z",
+  "page": "/newsreel/ (no filters)",
+  "fixtures": {
+    "posts": 31,
+    "active": 23,
+    "expired": 8
+  },
+  "passed": 91,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "/newsreel/?reel=kompass opens the full feed",
+      "pass": true,
+      "detail": "20 cards"
+    },
+    {
+      "name": "/newsreel/?reel=kompass drops the reel filter",
+      "pass": true,
+      "detail": " / Central Pet+Kompass"
+    },
+    {
+      "name": "/newsreel/?reel=cp opens the full feed",
+      "pass": true,
+      "detail": "20 cards"
+    },
+    {
+      "name": "/newsreel/?reel=cp drops the reel filter",
+      "pass": true,
+      "detail": " / Central Pet+Kompass"
+    },
+    {
+      "name": "/newsreel/?reel=kompass&p=bread-bay-store-23 opens the post",
+      "pass": true,
+      "detail": "Bread bay at store 23"
+    },
+    {
+      "name": "/newsreel/?reel=kompass&p=bread-bay-store-23 keeps p in the address",
+      "pass": true,
+      "detail": "?p=bread-bay-store-23"
+    },
+    {
+      "name": "/newsreel/?reel=cp&p=wing-panel-shipment opens the post",
+      "pass": true,
+      "detail": "Wing panel shipment"
+    },
+    {
+      "name": "/newsreel/?reel=cp&p=wing-panel-shipment keeps p in the address",
+      "pass": true,
+      "detail": "?p=wing-panel-shipment"
+    },
+    {
+      "name": "/newsreel/?p=bread-bay-store-23 opens the post",
+      "pass": true,
+      "detail": "Bread bay at store 23"
+    },
+    {
+      "name": "/newsreel/?p=bread-bay-store-23 keeps p in the address",
+      "pass": true,
+      "detail": "?p=bread-bay-store-23"
+    },
+    {
+      "name": "/central-pet/updates/?p=wing-panel-shipment opens the post",
+      "pass": true,
+      "detail": "Wing panel shipment"
+    },
+    {
+      "name": "/central-pet/updates/?p=wing-panel-shipment keeps p in the address",
+      "pass": true,
+      "detail": "?p=wing-panel-shipment"
+    },
+    {
+      "name": "a stored filter is cleared",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the filter controls are gone",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "scrolling loads everything",
+      "pass": true,
+      "detail": "31/31"
+    },
+    {
+      "name": "every card carries a program label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every card carries a full date and time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no card uses a relative time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expired posts stay in the list with the badge",
+      "pass": true,
+      "detail": "8"
+    },
+    {
+      "name": "expired posts are dimmed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "newest activity is first",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a store number narrows the feed",
+      "pass": true,
+      "detail": "5/31"
+    },
+    {
+      "name": "clear is offered with a search",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "clear returns the full feed",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "name": "\"kompass\" finds the Kompass posts",
+      "pass": true,
+      "detail": "18 cards"
+    },
+    {
+      "name": "\"kompass\" is sent as the program lookup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "\"central pet\" finds the Central Pet posts",
+      "pass": true,
+      "detail": "13 cards"
+    },
+    {
+      "name": "a card store chip runs a search",
+      "pass": true,
+      "detail": "19"
+    },
+    {
+      "name": "the chip search does not open the post",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the chip results carry that store",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "an updated post shows the updated date and time",
+      "pass": true,
+      "detail": "Updated Sat Dec 12, 10:42 AM"
+    },
+    {
+      "name": "an updated post shows the original posted time under it",
+      "pass": true,
+      "detail": "Posted Wed Dec 9, 2:14 PM"
+    },
+    {
+      "name": "a post store chip runs a search",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a post store chip closes the post",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a post that was never updated shows its posted time",
+      "pass": true,
+      "detail": "Posted Sun Dec 13, 9:05 AM"
+    },
+    {
+      "name": "no posted line when the post was never updated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/newsreel-old/ answers",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "name": "/newsreel-old/ is marked not to be indexed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/newsreel-old/ keeps its own scripts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/newsreel-old/ keeps its own styles",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "name": "/newsreel-old/ keeps its own script",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "name": "/newsreel-preview/ redirects to /newsreel/",
+      "pass": true,
+      "detail": "http://127.0.0.1:61658/newsreel/?p=bread-bay-store-23"
+    },
+    {
+      "name": "/newsreel-preview/ keeps the post link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "feed 360x740 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "348/0 of 360"
+    },
+    {
+      "name": "feed 360x740 starts content below the search bar",
+      "pass": true,
+      "detail": "111 vs 99"
+    },
+    {
+      "name": "feed 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "search 360x740 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "278/348 of 360"
+    },
+    {
+      "name": "search 360x740 starts content below the search bar",
+      "pass": true,
+      "detail": "111 vs 99"
+    },
+    {
+      "name": "search 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "post 360x740 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "348/0 of 360"
+    },
+    {
+      "name": "post 360x740 starts content below the search bar",
+      "pass": true,
+      "detail": "164 vs 99"
+    },
+    {
+      "name": "post 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "post-updated 360x740 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "348/0 of 360"
+    },
+    {
+      "name": "post-updated 360x740 starts content below the search bar",
+      "pass": true,
+      "detail": "164 vs 99"
+    },
+    {
+      "name": "post-updated 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "feed 768x1024 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "752/0 of 768"
+    },
+    {
+      "name": "feed 768x1024 starts content below the search bar",
+      "pass": true,
+      "detail": "111 vs 99"
+    },
+    {
+      "name": "feed 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "search 768x1024 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "682/752 of 768"
+    },
+    {
+      "name": "search 768x1024 starts content below the search bar",
+      "pass": true,
+      "detail": "111 vs 99"
+    },
+    {
+      "name": "search 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "post 768x1024 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "752/0 of 768"
+    },
+    {
+      "name": "post 768x1024 starts content below the search bar",
+      "pass": true,
+      "detail": "164 vs 99"
+    },
+    {
+      "name": "post 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "post-updated 768x1024 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "752/0 of 768"
+    },
+    {
+      "name": "post-updated 768x1024 starts content below the search bar",
+      "pass": true,
+      "detail": "164 vs 99"
+    },
+    {
+      "name": "post-updated 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "feed 1440x900 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "1424/0 of 1440"
+    },
+    {
+      "name": "feed 1440x900 starts content below the search bar",
+      "pass": true,
+      "detail": "111 vs 99"
+    },
+    {
+      "name": "feed 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "search 1440x900 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "1354/1424 of 1440"
+    },
+    {
+      "name": "search 1440x900 starts content below the search bar",
+      "pass": true,
+      "detail": "111 vs 99"
+    },
+    {
+      "name": "search 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "post 1440x900 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "1424/0 of 1440"
+    },
+    {
+      "name": "post 1440x900 starts content below the search bar",
+      "pass": true,
+      "detail": "176 vs 99"
+    },
+    {
+      "name": "post 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "post-updated 1440x900 keeps the search bar inside the page",
+      "pass": true,
+      "detail": "1424/0 of 1440"
+    },
+    {
+      "name": "post-updated 1440x900 starts content below the search bar",
+      "pass": true,
+      "detail": "176 vs 99"
+    },
+    {
+      "name": "post-updated 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "layout": [
+    {
+      "viewport": "360x740",
+      "shot": "feed",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 99,
+      "searchRight": 348,
+      "clearRight": 0,
+      "firstTop": 111,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "search",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 99,
+      "searchRight": 278,
+      "clearRight": 348,
+      "firstTop": 111,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "post",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 99,
+      "searchRight": 348,
+      "clearRight": 0,
+      "firstTop": 164,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "post-updated",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 99,
+      "searchRight": 348,
+      "clearRight": 0,
+      "firstTop": 164,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "feed",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 99,
+      "searchRight": 752,
+      "clearRight": 0,
+      "firstTop": 111,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "search",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 99,
+      "searchRight": 682,
+      "clearRight": 752,
+      "firstTop": 111,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "post",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 99,
+      "searchRight": 752,
+      "clearRight": 0,
+      "firstTop": 164,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "post-updated",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 99,
+      "searchRight": 752,
+      "clearRight": 0,
+      "firstTop": 164,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "feed",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 99,
+      "searchRight": 1424,
+      "clearRight": 0,
+      "firstTop": 111,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 99,
+      "searchRight": 1354,
+      "clearRight": 1424,
+      "firstTop": 111,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "post",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 99,
+      "searchRight": 1424,
+      "clearRight": 0,
+      "firstTop": 176,
+      "cardOverlap": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "post-updated",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 99,
+      "searchRight": 1424,
+      "clearRight": 0,
+      "firstTop": 176,
+      "cardOverlap": false
+    }
+  ],
+  "screenshots": [
+    "feed-360x740.png",
+    "feed-768x1024.png",
+    "feed-1440x900.png",
+    "search-360x740.png",
+    "search-768x1024.png",
+    "search-1440x900.png",
+    "post-360x740.png",
+    "post-768x1024.png",
+    "post-1440x900.png",
+    "post-updated-360x740.png",
+    "post-updated-768x1024.png",
+    "post-updated-1440x900.png"
+  ]
+}

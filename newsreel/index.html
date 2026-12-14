@@ -3,47 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>News reel</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Newsreel</title>
   <link rel="icon" type="image/png" href="/favicon.png?v=2">
-  <link rel="stylesheet" href="newsreel.css?v=4">
-  <script src="/auth-gate.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
-  <link rel="stylesheet" href="/shared/pdf-viewer/materials-pdf-viewer.css?v=1.1.6">
-  <script src="/shared/pdf-viewer/materials-pdf-viewer.js?v=1.1.6"></script>
-  <script src="/shared/doc-share/share-compose.js?v=1"></script>
-  <script src="week-roller.js?v=3"></script>
+  <link rel="stylesheet" href="newsreel.css?v=9">
+  <script src="/auth-gate.js?v=20261213-allowlist"></script>
 </head>
 <body>
-  <div class="reel-app">
-    <div class="reel-top">
-      <nav class="reel-switch" aria-label="Reel">
-        <a id="linkKompass" href="/newsreel/?reel=kompass">Kompass</a>
-        <a id="linkCp" href="/newsreel/?reel=cp">Central Pet</a>
-      </nav>
-    </div>
-    <div class="filters">
-      <input id="q" type="search" placeholder="Search" autocomplete="off">
-      <input id="store" inputmode="numeric" placeholder="Store" autocomplete="off">
-      <select id="district"><option value="">District</option><option>6</option><option>8</option><option>9</option></select>
-      <input id="day" type="date">
-    </div>
-    <div class="reel-body">
-      <div id="cards" class="cards"></div>
-      <div id="roller" class="roller"></div>
+  <div class="app">
+    <header class="top">
+      <div class="top-row">
+        <h1 id="pageTitle">Newsreel</h1>
+      </div>
+      <form id="searchForm" role="search">
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off">
+        <button type="button" id="clearQ" class="hit" hidden>Clear</button>
+      </form>
+    </header>
+    <div class="layout">
+      <div class="list-col">
+        <div id="cards" class="cards"></div>
+        <p id="feedStatus" class="feed-status" aria-live="polite"></p>
+        <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+      </div>
+      <article id="post" class="post" hidden></article>
     </div>
   </div>
-  <div id="overlay" class="overlay" hidden>
-    <button type="button" id="back" class="reel-back">Back to newsreel</button>
-    <h1 id="detailTitle"></h1>
-    <p id="detailMeta" class="card-meta"></p>
-    <div class="reel-actions">
-      <button type="button" id="openPdf">PDF</button>
-      <button type="button" id="shareBtn">Share</button>
-      <button type="button" id="printBtn">Print at store</button>
-    </div>
-    <div id="detailHtml" class="detail-html"></div>
+  <div id="zoom" class="zoom" hidden>
+    <button type="button" id="zoomClose" class="hit">Close</button>
+    <img id="zoomImg" alt="">
   </div>
-  <script src="newsreel.js?v=7"></script>
+  <script src="strings.js?v=9"></script>
+  <script src="newsreel.js?v=9"></script>
 </body>
 </html>
