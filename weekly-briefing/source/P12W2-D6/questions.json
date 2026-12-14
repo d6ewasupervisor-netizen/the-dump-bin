@@ -174,11 +174,11 @@
   "q": "Where does the Store Support sign-off get done this week?",
   "options": [
    "It does not need a sign-off",
-   "In the EOD field app, with the PIC's name and signature",
+   "On the printed Store Support sheet, with the PIC's name and signature",
    "In Store Intelligence",
    "By text message"
   ],
   "correct": 1,
-  "explain": "Store Support is signed off in the EOD field app. A printable sheet is in this week's Dump Bin as the backup."
+  "explain": "Store Support is signed off on the printed sheet. Your store's sheet is in this week's Dump Bin."
  }
 ]
