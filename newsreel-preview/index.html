@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Newsreel</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="stylesheet" href="newsreel.css?v=8">
+  <script src="/auth-gate.js?v=20261213-allowlist"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="top-row">
+        <h1 id="pageTitle">Newsreel</h1>
+        <button type="button" id="filterBtn" class="hit">Filters</button>
+      </div>
+      <form id="searchForm" role="search">
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off">
+      </form>
+      <div id="chips" class="chips"></div>
+    </header>
+    <div class="layout">
+      <div class="list-col">
+        <div id="sheet" class="sheet" hidden>
+          <div class="sheet-bar">
+            <strong id="sheetTitle">Filters</strong>
+            <button type="button" id="sheetClose" class="hit">Close</button>
+          </div>
+          <div class="sheet-body">
+            <div class="pair">
+              <button type="button" id="mineBtn" class="hit">My stores</button>
+              <button type="button" id="allBtn" class="hit">All stores</button>
+            </div>
+            <label id="weekLabel" for="week"></label>
+            <select id="week"></select>
+            <div id="storeList" class="store-list"></div>
+            <button type="button" id="olderBtn" class="hit wide">Show older</button>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+      </div>
+      <article id="post" class="post" hidden></article>
+    </div>
+  </div>
+  <div id="zoom" class="zoom" hidden>
+    <button type="button" id="zoomClose" class="hit">Close</button>
+    <img id="zoomImg" alt="">
+  </div>
+  <script src="strings.js?v=8"></script>
+  <script src="newsreel.js?v=8"></script>
+</body>
+</html>
