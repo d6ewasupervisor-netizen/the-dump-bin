@@ -49,6 +49,8 @@
       'js/lib/person-name.js',
       'js/features/dept-signatures.js',
       'js/features/pic-qr.js',
+      'js/lib/store-support-signoff.js',
+      'js/features/store-support-signoff.js',
       'js/features/signatures.js',
     ],
     dumpbin: [

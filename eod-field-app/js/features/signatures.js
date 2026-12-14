@@ -6,8 +6,10 @@
     const S = global.EodSession;
     mount.innerHTML = `
       <div id="eodPicQrMount"></div>
+      <div id="eodStoreSupportMount"></div>
       <div class="card heart dept-sig-card" id="deptSigMount"></div>`;
     try { await global.EodPicQr?.mount?.(document.getElementById('eodPicQrMount')); } catch (_) {}
+    try { await global.EodStoreSupportSignoff?.mount?.(document.getElementById('eodStoreSupportMount')); } catch (_) {}
     const deptHost = document.getElementById('deptSigMount');
     if (deptHost && global.EodDeptSignatures?.mountInline) {
       await global.EodDeptSignatures.mountInline(deptHost);
