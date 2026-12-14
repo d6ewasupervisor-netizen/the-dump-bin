@@ -147,7 +147,7 @@
    "There is no cap"
   ],
   "correct": 1,
-  "explain": "20 hours maximum per store, per week, logged in Maintenance with the comment STORE SUPPORT."
+  "explain": "20 hours maximum per store, per week, logged under Kompass Maintenance with the comment Store Support."
  },
  {
   "id": "q12",
@@ -157,7 +157,7 @@
   "options": [
    "Chips",
    "Cookies and Crackers",
-   "Gondola Candy",
+   "Shelf Stable Juice",
    "Frozen Pizza"
   ],
   "correct": [
@@ -165,7 +165,7 @@
    1,
    2
   ],
-  "explain": "Chips, Cookies and Crackers, Gondola Candy, and Shelf Stable Juice."
+  "explain": "Chips, Cookies and Crackers, Gondola Candy, and Shelf Stable Juice all get the check. Frozen Pizza does not."
  },
  {
   "id": "q13",
