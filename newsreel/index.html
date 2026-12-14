@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Newsreel</title>
   <link rel="icon" type="image/png" href="/favicon.png?v=2">
-  <link rel="stylesheet" href="newsreel.css?v=9">
+  <link rel="stylesheet" href="newsreel.css?v=10">
   <script src="/auth-gate.js?v=20261213-allowlist"></script>
 </head>
 <body>
@@ -15,6 +15,10 @@
       <div class="top-row">
         <h1 id="pageTitle">Newsreel</h1>
       </div>
+      <div class="tabs" role="tablist" aria-label="Reel">
+        <button type="button" class="tab" data-reel="kompass" role="tab" aria-selected="true"><span class="tab-label">Kompass</span><span class="dot" hidden></span></button>
+        <button type="button" class="tab" data-reel="cp" role="tab" aria-selected="false"><span class="tab-label">Central Pet</span><span class="dot" hidden></span></button>
+      </div>
       <form id="searchForm" role="search">
         <input id="q" type="search" enterkeyhint="search" autocomplete="off">
         <button type="button" id="clearQ" class="hit" hidden>Clear</button>
@@ -22,9 +26,17 @@
     </header>
     <div class="layout">
       <div class="list-col">
-        <div id="cards" class="cards"></div>
-        <p id="feedStatus" class="feed-status" aria-live="polite"></p>
-        <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+        <button type="button" id="otherReel" class="other-reel" hidden></button>
+        <div id="feed-kompass" class="feed">
+          <div id="cards-kompass" class="cards"></div>
+          <p id="status-kompass" class="feed-status" aria-live="polite"></p>
+          <div id="sentinel-kompass" class="sentinel" aria-hidden="true"></div>
+        </div>
+        <div id="feed-cp" class="feed" hidden>
+          <div id="cards-cp" class="cards"></div>
+          <p id="status-cp" class="feed-status" aria-live="polite"></p>
+          <div id="sentinel-cp" class="sentinel" aria-hidden="true"></div>
+        </div>
       </div>
       <article id="post" class="post" hidden></article>
     </div>
@@ -33,7 +45,7 @@
     <button type="button" id="zoomClose" class="hit">Close</button>
     <img id="zoomImg" alt="">
   </div>
-  <script src="strings.js?v=9"></script>
-  <script src="newsreel.js?v=9"></script>
+  <script src="strings.js?v=10"></script>
+  <script src="newsreel.js?v=10"></script>
 </body>
 </html>

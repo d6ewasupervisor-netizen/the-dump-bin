@@ -8,6 +8,7 @@
   <script>
     var params = new URLSearchParams(location.search);
     var keep = new URLSearchParams();
+    if (params.get('reel') === 'kompass' || params.get('reel') === 'cp') keep.set('reel', params.get('reel'));
     if (params.get('p')) keep.set('p', params.get('p'));
     if (params.get('q')) keep.set('q', params.get('q'));
     location.replace('/newsreel/' + (keep.toString() ? '?' + keep.toString() : ''));

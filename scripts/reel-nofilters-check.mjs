@@ -1,9 +1,10 @@
 /**
- * Local check for the newsreel page with no filters. Fixture data only.
+ * Local check for the tabbed newsreel page. Fixture data only.
  *   node scripts/reel-nofilters-check.mjs
  *
- * Serves the repo root plus a fixture reel API, drives every link form, checks
- * the feed, search, and post rules, and writes docs/reel-v2/no-filters/*.png.
+ * Serves the repo root plus a fixture reel API, drives both tabs, every link
+ * form, search with the other-reel line, and the new-post dot. Writes
+ * docs/reel-v2/tabs/*.png and report.json.
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -13,18 +14,16 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const outDir = path.join(root, 'docs', 'reel-v2', 'no-filters');
+const outDir = path.join(root, 'docs', 'reel-v2', 'tabs');
 const requireFromApi = createRequire('C:/Users/tgaut/eod-api/package.json');
 const playwright = requireFromApi('playwright-core');
 const CHROME = 'C:/Users/tgaut/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe';
 
 const TODAY = '2026-12-14';
-const DAY = 24 * 60 * 60 * 1000;
 
 function at(day, hour, minute) {
   // Pacific wall clock on a December 2026 day, returned as an ISO instant.
-  const stamp = Date.UTC(2026, 11, day, hour + 8, minute || 0);
-  return new Date(stamp).toISOString();
+  return new Date(Date.UTC(2026, 11, day, hour + 8, minute || 0)).toISOString();
 }
 
 const pageSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000">
@@ -157,16 +156,16 @@ const explicit = [
 ];
 
 
-// Filler posts so the feed pages and the archive is reachable by scrolling.
+// Filler so each reel pages, and the archive is reachable by scrolling.
 const filler = [];
-for (let i = 0; i < 18; i += 1) {
+for (let i = 0; i < 30; i += 1) {
   const day = 13 - (i % 6);
   const store = String([23, 28, 49, 215, 391, 459][i % 6]);
   filler.push(fixture({
-    slug: `kompass-note-${i + 1}`,
+    slug: `notice-${i + 1}`,
     reel: i % 3 === 0 ? 'cp' : 'kompass',
     title: `Notice ${i + 1} for store ${store}`,
-    summary: `Follow the ${i % 3 === 0 ? 'Central Pet' : 'Kompass'} direction for store ${store}.`,
+    summary: `Follow the direction for store ${store}.`,
     summaryShort: `Direction ${i + 1} for the store.`,
     html: `<p>Direction ${i + 1}. Work the reset and send the after photos.</p>`,
     stores: [store],
@@ -177,7 +176,7 @@ for (let i = 0; i < 18; i += 1) {
     sentAt: at(day, 8 + (i % 8), (i * 7) % 60),
   }));
 }
-for (let i = 0; i < 8; i += 1) {
+for (let i = 0; i < 10; i += 1) {
   filler.push(fixture({
     slug: `archived-notice-${i + 1}`,
     reel: i % 2 ? 'cp' : 'kompass',
@@ -211,6 +210,14 @@ function statusOf(post) {
 function blob(post) {
   return [post.title, post.summary, post.summaryShort, post.html, (post.stores || []).join(' ')]
     .join(' ').replace(/<[^>]+>/g, ' ').toLowerCase();
+}
+
+function matchesText(post, q) {
+  return blob(post).includes(String(q || '').toLowerCase());
+}
+
+function reelPosts(reel) {
+  return posts.filter((post) => post.reel === reel);
 }
 
 function card(post, q) {
@@ -253,7 +260,7 @@ function feed(params) {
     ? statusOf(post) === 'expired'
     : statusOf(post) !== 'expired'));
   if (program) rows = rows.filter((post) => post.reel === program);
-  if (q) rows = rows.filter((post) => blob(post).includes(q));
+  if (q) rows = rows.filter((post) => matchesText(post, q));
   rows = rows.slice().sort((a, b) => {
     if (q) {
       const diff = (Number(card(b, q).textRank) || 0) - (Number(card(a, q).textRank) || 0);
@@ -319,47 +326,74 @@ function startServer() {
   });
 }
 
+
+
 const results = [];
 function check(name, pass, detail) {
-  results.push({ name, pass: Boolean(pass), detail: detail === undefined ? '' : detail });
+  results.push({ name, pass: Boolean(pass), detail: detail === undefined ? '' : String(detail) });
   if (!pass) console.log(`FAIL ${name}${detail ? ' :: ' + detail : ''}`);
 }
 
 const STAMP = /^(Posted|Updated) [A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2}(, \d{4})?, \d{1,2}:\d{2} (AM|PM)$/;
 const AGO = /\b(ago|today|yesterday|just now)\b/i;
+const OTHER_LINE = /^(\d+) more in (Kompass|Central Pet)$/;
 
-async function cardsText(page) {
-  return page.$$eval('#cards .card', (nodes) => nodes.map((node) => ({
-    slug: node.getAttribute('data-slug'),
-    text: node.textContent,
-    program: node.querySelector('.program') ? node.querySelector('.program').textContent : '',
-    stamp: node.querySelector('.stamp') ? node.querySelector('.stamp').textContent : '',
-    expired: node.classList.contains('is-expired'),
-    badge: node.querySelector('.badge') ? node.querySelector('.badge').textContent : '',
-    opacity: Number(getComputedStyle(node).opacity),
-    chips: Array.from(node.querySelectorAll('.store-chip')).map((chip) => chip.textContent),
-    sentAt: null,
-  })));
-}
-
-async function loadAll(page, limit) {
-  for (let i = 0; i < 12; i += 1) {
-    const before = (await page.$$('#cards .card')).length;
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(350);
-    const after = (await page.$$('#cards .card')).length;
-    if (after === before || after >= limit) break;
-  }
-  await page.evaluate(() => window.scrollTo(0, 0));
-}
+const expected = { kompass: reelPosts('kompass').length, cp: reelPosts('cp').length };
+const slugSet = {
+  kompass: new Set(reelPosts('kompass').map((post) => post.slug)),
+  cp: new Set(reelPosts('cp').map((post) => post.slug)),
+};
 
 async function open(browser, base, route, width, height) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(base + route, { waitUntil: 'networkidle' });
-  const selector = /[?&]p=/.test(route) ? '#post h2' : '#cards .card, #cards .empty';
-  await page.waitForSelector(selector);
+  if (/[?&]p=/.test(route)) {
+    await page.waitForSelector('#post h2');
+  } else {
+    await page.waitForSelector('#cards-kompass .card, #cards-cp .card, #cards-kompass .empty, #cards-cp .empty');
+  }
+  await page.waitForTimeout(250);
   return page;
 }
+
+async function tabState(page) {
+  return page.evaluate(() => {
+    const on = document.querySelector('.tab.is-on');
+    const dotOn = (reel) => {
+      const node = document.querySelector('.tab[data-reel="' + reel + '"] .dot');
+      return Boolean(node) && !node.hidden && getComputedStyle(node).display !== 'none';
+    };
+    const other = document.getElementById('otherReel');
+    return {
+      reel: on ? on.getAttribute('data-reel') : '',
+      kompassHidden: document.getElementById('feed-kompass').hidden,
+      cpHidden: document.getElementById('feed-cp').hidden,
+      dots: { kompass: dotOn('kompass'), cp: dotOn('cp') },
+      q: document.getElementById('q').value,
+      other: other.hidden ? '' : other.textContent.trim(),
+      otherReel: other.hidden ? '' : other.getAttribute('data-reel'),
+      search: location.search,
+      scrollY: Math.round(window.scrollY),
+    };
+  });
+}
+
+async function slugs(page, reel) {
+  return page.$$eval('#cards-' + reel + ' .card', (nodes) => nodes.map((node) => node.getAttribute('data-slug')));
+}
+
+async function loadReel(page, reel, total) {
+  for (let i = 0; i < 20; i += 1) {
+    const before = (await page.$$('#cards-' + reel + ' .card')).length;
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(320);
+    const after = (await page.$$('#cards-' + reel + ' .card')).length;
+    if (after === before || after >= total) break;
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(120);
+}
+
 
 const server = await startServer();
 const base = `http://127.0.0.1:${server.address().port}`;
@@ -369,152 +403,320 @@ const browser = await playwright.chromium.launch({
   executablePath: fs.existsSync(CHROME) ? CHROME : undefined,
 });
 
-// Part 1 step 7: every old link form opens the full feed, and p= opens the post.
+// Every old link form lands on the right reel, or on that post's reel.
 const linkForms = [
-  { route: '/newsreel/?reel=kompass', slug: '' },
-  { route: '/newsreel/?reel=cp', slug: '' },
-  { route: '/newsreel/?reel=kompass&p=bread-bay-store-23', slug: 'bread-bay-store-23' },
-  { route: '/newsreel/?reel=cp&p=wing-panel-shipment', slug: 'wing-panel-shipment' },
-  { route: '/newsreel/?p=bread-bay-store-23', slug: 'bread-bay-store-23' },
-  { route: '/central-pet/updates/?p=wing-panel-shipment', slug: 'wing-panel-shipment' },
+  { route: '/newsreel/?reel=kompass', reel: 'kompass', slug: '' },
+  { route: '/newsreel/?reel=cp', reel: 'cp', slug: '' },
+  { route: '/newsreel/?reel=kompass&p=bread-bay-store-23', reel: 'kompass', slug: 'bread-bay-store-23' },
+  { route: '/newsreel/?reel=cp&p=wing-panel-shipment', reel: 'cp', slug: 'wing-panel-shipment' },
+  { route: '/newsreel/?p=bread-bay-store-23', reel: 'kompass', slug: 'bread-bay-store-23' },
+  { route: '/central-pet/updates/?p=wing-panel-shipment', reel: 'cp', slug: 'wing-panel-shipment' },
+  { route: '/newsreel-preview/?reel=cp', reel: 'cp', slug: '' },
 ];
 for (const form of linkForms) {
-  const page = await open(browser, base, form.route, 360, 740);
-  const postOpen = await page.$eval('#post', (node) => !node.hidden);
-  const programs = await page.$$eval('#cards .card .program', (nodes) => nodes.map((n) => n.textContent));
-  const url = new URL(page.url());
-  const kinds = [...new Set(programs)];
+  const formPage = await open(browser, base, form.route, 360, 740);
+  const tab = await tabState(formPage);
+  check(`${form.route} opens the ${form.reel} reel`, tab.reel === form.reel, tab.reel);
+  check(`${form.route} keeps the reel in the address`,
+    new URLSearchParams(tab.search).get('reel') === form.reel, tab.search);
   if (form.slug) {
-    const title = await page.$eval('#post h2', (n) => n.textContent);
+    const postOpen = await formPage.$eval('#post', (node) => !node.hidden);
+    const title = await formPage.$eval('#post h2', (node) => node.textContent.trim());
+    const p = new URLSearchParams(formPage.url().split('?').slice(1).join('?')).get('p');
     check(`${form.route} opens the post`, postOpen && title.length > 0, title);
-    check(`${form.route} keeps p in the address`, url.searchParams.get('p') === form.slug, url.search);
+    check(`${form.route} keeps p in the address`, p === form.slug, String(p));
   } else {
-    check(`${form.route} opens the full feed`, programs.length > 0 && !postOpen, `${programs.length} cards`);
-    check(`${form.route} drops the reel filter`, !url.searchParams.has('reel') && kinds.length > 1, `${url.search} / ${kinds.join('+')}`);
+    const list = await slugs(formPage, form.reel);
+    const otherReelId = form.reel === 'kompass' ? 'cp' : 'kompass';
+    const other = await slugs(formPage, otherReelId);
+    check(`${form.route} shows only ${form.reel} posts`,
+      list.length > 0 && list.every((slug) => slugSet[form.reel].has(slug)), list.slice(0, 3).join(','));
+    check(`${form.route} keeps the other reel out of view`, other.length === 0, String(other.length));
   }
-  await page.close();
+  await formPage.close();
 }
 
-const page = await open(browser, base, '/newsreel/', 360, 740);
-const feedRequests = [];
-page.on('request', (req) => {
-  if (req.url().includes('/api/reel/feed')) feedRequests.push(req.url());
-});
-
-await page.evaluate(() => localStorage.setItem('reelFilters', JSON.stringify({ stores: ['23'], useMine: true })));
-await page.reload({ waitUntil: 'networkidle' });
-await page.waitForSelector('#cards .card');
-check('a stored filter is cleared', await page.evaluate(() => localStorage.getItem('reelFilters')) === null);
+// Tabs: two, half the width on a phone, the current one marked, nothing else.
+const page = await open(browser, base, '/newsreel/?reel=kompass', 360, 740);
+const tabBoxes = await page.evaluate(() => Array.from(document.querySelectorAll('.tab')).map((tab) => {
+  const box = tab.getBoundingClientRect();
+  return {
+    reel: tab.getAttribute('data-reel'),
+    width: Math.round(box.width),
+    on: tab.classList.contains('is-on'),
+    selected: tab.getAttribute('aria-selected'),
+  };
+}));
+check('there are two tabs', tabBoxes.length === 2 && tabBoxes[0].reel === 'kompass' && tabBoxes[1].reel === 'cp',
+  tabBoxes.map((tab) => tab.reel).join(','));
+check('each tab is half the width on a phone',
+  Math.abs(tabBoxes[0].width - tabBoxes[1].width) <= 2 && tabBoxes[0].width >= 140,
+  tabBoxes.map((tab) => tab.width).join('/'));
+check('the current tab is marked',
+  tabBoxes[0].on && tabBoxes[0].selected === 'true' && !tabBoxes[1].on && tabBoxes[1].selected === 'false',
+  JSON.stringify(tabBoxes));
+const topControls = await page.evaluate(() => Array.from(document.querySelectorAll('.top button, .top input, .top select, .top a'))
+  .map((node) => node.id || node.getAttribute('data-reel') || node.className));
+check('the tabs and the search are the only controls', topControls.length === 4, topControls.join('|'));
 const filterNodes = await page.$$eval(
   '#chips, #sheet, #filterBtn, #mineBtn, #allBtn, #olderBtn, #week, #storeList, .chips, .sheet, .store-list',
   (nodes) => nodes.length,
 );
-check('the filter controls are gone', filterNodes === 0, String(filterNodes));
+check('no filter control is left', filterNodes === 0, String(filterNodes));
 
-const total = posts.length;
-await loadAll(page, total);
-const cards = await page.$$eval('#cards .card', (nodes) => nodes.map((node) => ({
-  slug: node.getAttribute('data-slug'),
-  program: node.querySelector('.program') ? node.querySelector('.program').textContent : '',
-  stamp: node.querySelector('.stamp') ? node.querySelector('.stamp').textContent.trim() : '',
-  expired: node.classList.contains('is-expired'),
-  badges: Array.from(node.querySelectorAll('.badge')).map((b) => b.textContent),
-  opacity: Number(getComputedStyle(node).opacity),
-  chips: Array.from(node.querySelectorAll('.store-chip')).map((chip) => chip.textContent),
-})));
+// Each reel is its own feed: only its posts, newest first, expired kept.
 const byslug = new Map(posts.map((post) => [post.slug, post]));
-
-check('scrolling loads everything', cards.length === total, `${cards.length}/${total}`);
-check('every card carries a program label', cards.every((row) => row.program === 'Kompass' || row.program === 'Central Pet'));
-check('every card carries a full date and time', cards.every((row) => STAMP.test(row.stamp)),
-  (cards.find((row) => !STAMP.test(row.stamp)) || {}).stamp);
-check('no card uses a relative time', cards.every((row) => !AGO.test(row.stamp)));
-check('expired posts stay in the list with the badge', cards.some((row) => row.expired && row.badges.includes('Expired')),
-  String(cards.filter((row) => row.expired).length));
-check('expired posts are dimmed', cards.filter((row) => row.expired).every((row) => row.opacity < 1));
-let monotonic = true;
-for (let i = 1; i < cards.length; i += 1) {
-  const prev = byslug.get(cards[i - 1].slug);
-  const next = byslug.get(cards[i].slug);
-  if (prev && next && activity(next) > activity(prev)) monotonic = false;
+function orderedByActivity(list) {
+  for (let i = 1; i < list.length; i += 1) {
+    const prev = byslug.get(list[i - 1]);
+    const next = byslug.get(list[i]);
+    if (prev && next && activity(next) > activity(prev)) return false;
+  }
+  return true;
 }
-check('newest activity is first', monotonic);
+function cardsOf(selector) {
+  return page.$$eval(selector, (nodes) => nodes.map((node) => ({
+    slug: node.getAttribute('data-slug'),
+    stamp: node.querySelector('.stamp') ? node.querySelector('.stamp').textContent.trim() : '',
+    expired: node.classList.contains('is-expired'),
+    badges: Array.from(node.querySelectorAll('.badge')).map((badge) => badge.textContent),
+    opacity: Number(getComputedStyle(node).opacity),
+    chips: Array.from(node.querySelectorAll('.store-chip')).map((chip) => chip.textContent),
+  })));
+}
+
+await loadReel(page, 'kompass', expected.kompass);
+const kompassSlugs = await slugs(page, 'kompass');
+const kompassCards = await cardsOf('#cards-kompass .card');
+check('the Kompass reel loads every post on scroll',
+  kompassSlugs.length === expected.kompass, `${kompassSlugs.length}/${expected.kompass}`);
+check('the Kompass reel shows only Kompass posts',
+  kompassSlugs.every((slug) => slugSet.kompass.has(slug)));
+check('every Kompass card carries a full date and time',
+  kompassCards.every((row) => STAMP.test(row.stamp)),
+  (kompassCards.find((row) => !STAMP.test(row.stamp)) || {}).stamp);
+check('no card uses a relative time', kompassCards.every((row) => !AGO.test(row.stamp)));
+check('cards do not repeat the program', (await page.$$eval('.card .program', (nodes) => nodes.length)) === 0);
+check('expired posts stay in the Kompass reel, dimmed and badged',
+  kompassCards.some((row) => row.expired)
+    && kompassCards.filter((row) => row.expired).every((row) => row.opacity < 1 && row.badges.includes('Expired')),
+  String(kompassCards.filter((row) => row.expired).length));
+check('the Kompass reel is newest activity first', orderedByActivity(kompassSlugs));
+
+await page.click('.tab[data-reel="cp"]');
+await page.waitForTimeout(600);
+const cpTabState = await tabState(page);
+check('the Central Pet tab opens its own feed',
+  cpTabState.cpHidden === false && cpTabState.kompassHidden === true && (await slugs(page, 'cp')).length > 0,
+  `${cpTabState.cpHidden}/${cpTabState.kompassHidden}`);
+await loadReel(page, 'cp', expected.cp);
+const cpSlugs = await slugs(page, 'cp');
+const cpCards = await cardsOf('#cards-cp .card');
+check('the Central Pet reel loads every post on scroll',
+  cpSlugs.length === expected.cp, `${cpSlugs.length}/${expected.cp}`);
+check('the Central Pet reel shows only Central Pet posts',
+  cpSlugs.every((slug) => slugSet.cp.has(slug)));
+check('every Central Pet card carries a full date and time',
+  cpCards.every((row) => STAMP.test(row.stamp)),
+  (cpCards.find((row) => !STAMP.test(row.stamp)) || {}).stamp);
+check('expired posts stay in the Central Pet reel, dimmed and badged',
+  cpCards.some((row) => row.expired)
+    && cpCards.filter((row) => row.expired).every((row) => row.opacity < 1 && row.badges.includes('Expired')),
+  String(cpCards.filter((row) => row.expired).length));
+check('the Central Pet reel is newest activity first', orderedByActivity(cpSlugs));
+
+// Switching tabs keeps each feed's scroll.
+await page.evaluate(() => window.scrollTo(0, 520));
+await page.waitForTimeout(150);
+const cpScroll = (await tabState(page)).scrollY;
+await page.click('.tab[data-reel="kompass"]');
+await page.waitForTimeout(600);
+const kompassAtTop = (await tabState(page)).scrollY;
+check('a tab opens where it was left (Kompass at the top)', kompassAtTop <= 24, String(kompassAtTop));
+await page.evaluate(() => window.scrollTo(0, 620));
+await page.waitForTimeout(150);
+const kompassScroll = (await tabState(page)).scrollY;
+await page.click('.tab[data-reel="cp"]');
+await page.waitForTimeout(600);
+const cpBack = (await tabState(page)).scrollY;
+check('the Central Pet scroll survives the switch', Math.abs(cpBack - cpScroll) <= 24, `${cpScroll} -> ${cpBack}`);
+await page.click('.tab[data-reel="kompass"]');
+await page.waitForTimeout(600);
+const kompassBack = (await tabState(page)).scrollY;
+check('the Kompass scroll survives the switch', Math.abs(kompassBack - kompassScroll) <= 24, `${kompassScroll} -> ${kompassBack}`);
+
+// The back button walks the tab history.
+const backPage = await open(browser, base, '/newsreel/?reel=kompass', 360, 740);
+await backPage.click('.tab[data-reel="cp"]');
+await backPage.waitForTimeout(600);
+const afterClick = (await tabState(backPage)).reel;
+await backPage.goBack();
+await backPage.waitForTimeout(800);
+const afterBack = (await tabState(backPage)).reel;
+check('the back button returns to the previous reel',
+  afterClick === 'cp' && afterBack === 'kompass', `${afterClick} -> ${afterBack}`);
+await backPage.close();
+
+// Which tab opens.
+const storedPage = await browser.newPage({ viewport: { width: 360, height: 740 } });
+await storedPage.addInitScript(() => localStorage.setItem('reelTab', 'cp'));
+await storedPage.goto(base + '/newsreel/', { waitUntil: 'networkidle' });
+await storedPage.waitForSelector('#cards-cp .card');
+const storedTab = await tabState(storedPage);
+check('a device that used Central Pet last opens Central Pet',
+  storedTab.reel === 'cp' && /reel=cp/.test(storedTab.search), `${storedTab.reel} ${storedTab.search}`);
+await storedPage.close();
+
+const freshPage = await browser.newPage({ viewport: { width: 360, height: 740 } });
+await freshPage.goto(base + '/newsreel/', { waitUntil: 'networkidle' });
+await freshPage.waitForSelector('#cards-kompass .card');
+const freshTab = await tabState(freshPage);
+check('a first visit opens Kompass and writes it to the address',
+  freshTab.reel === 'kompass' && /reel=kompass/.test(freshTab.search), `${freshTab.reel} ${freshTab.search}`);
+await freshPage.close();
 
 
+// Search stays in the current reel, with one line to the other reel.
+const searchPage = await open(browser, base, '/newsreel/?reel=kompass', 360, 740);
+const kompassHits = reelPosts('kompass').filter((post) => matchesText(post, '23')).length;
+const cpHits = reelPosts('cp').filter((post) => matchesText(post, '23')).length;
+await searchPage.fill('#q', '23');
+await searchPage.waitForTimeout(900);
+let searchState = await tabState(searchPage);
+const hitSlugs = await slugs(searchPage, 'kompass');
+check('search narrows the current reel',
+  hitSlugs.length === kompassHits && hitSlugs.length < expected.kompass, `${hitSlugs.length}/${kompassHits}`);
+check('every hit belongs to the current reel', hitSlugs.every((slug) => slugSet.kompass.has(slug)));
+const line = OTHER_LINE.exec(searchState.other || '');
+check('the other reel is offered with its count',
+  Boolean(line) && line[2] === 'Central Pet' && Number(line[1]) === cpHits, searchState.other);
+check('clear is offered with a search', await searchPage.$eval('#clearQ', (node) => !node.hidden));
 
-// Search is the only narrowing.
-await page.fill('#q', '23');
-await page.waitForTimeout(700);
-const storeCards = await page.$$eval('#cards .card', (nodes) => nodes.map((node) => ({
-  chips: Array.from(node.querySelectorAll('.store-chip')).map((chip) => chip.textContent),
-  text: node.textContent,
-})));
-check('a store number narrows the feed', storeCards.length > 0 && storeCards.length < total, `${storeCards.length}/${total}`);
-check('clear is offered with a search', await page.$eval('#clearQ', (node) => !node.hidden));
-await page.click('#clearQ');
-await page.waitForTimeout(700);
-const cleared = (await page.$$('#cards .card')).length;
-check('clear returns the full feed', cleared > storeCards.length && (await page.$eval('#q', (node) => node.value)) === '', String(cleared));
+await searchPage.click('#otherReel');
+await searchPage.waitForTimeout(900);
+searchState = await tabState(searchPage);
+const cpHitSlugs = await slugs(searchPage, 'cp');
+check('the line switches to the other reel',
+  searchState.reel === 'cp' && /reel=cp/.test(searchState.search), searchState.reel);
+check('the line keeps the search',
+  searchState.q === '23' && cpHitSlugs.length === cpHits, `${searchState.q}/${cpHitSlugs.length}`);
+check('the switched reel shows only its own hits', cpHitSlugs.every((slug) => slugSet.cp.has(slug)));
+const lineBack = OTHER_LINE.exec(searchState.other || '');
+check('the line now points back at the first reel',
+  Boolean(lineBack) && lineBack[2] === 'Kompass' && Number(lineBack[1]) === kompassHits, searchState.other);
 
-await page.fill('#q', 'kompass');
-await page.waitForTimeout(800);
-const kompassCards = await page.$$eval('#cards .card .program', (nodes) => nodes.map((n) => n.textContent));
-check('"kompass" finds the Kompass posts', kompassCards.length > 0 && kompassCards.every((label) => label === 'Kompass'), `${kompassCards.length} cards`);
-check('"kompass" is sent as the program lookup', feedRequests.some((url) => url.includes('program=kompass')));
+await searchPage.click('#clearQ');
+await searchPage.waitForTimeout(900);
+searchState = await tabState(searchPage);
+const clearedCount = (await slugs(searchPage, 'cp')).length;
+check('clearing search returns the current reel feed',
+  searchState.q === '' && searchState.other === '' && clearedCount > cpHits, String(clearedCount));
 
-await page.fill('#q', 'central pet');
-await page.waitForTimeout(800);
-const cpCards = await page.$$eval('#cards .card .program', (nodes) => nodes.map((n) => n.textContent));
-check('"central pet" finds the Central Pet posts', cpCards.length > 0 && cpCards.every((label) => label === 'Central Pet'), `${cpCards.length} cards`);
+await searchPage.fill('#q', 'bread');
+await searchPage.waitForTimeout(900);
+searchState = await tabState(searchPage);
+const noneHere = (await slugs(searchPage, 'cp')).length;
+const lineOnly = OTHER_LINE.exec(searchState.other || '');
+check('a search with no hits here still offers the other reel',
+  noneHere === 0 && Boolean(lineOnly) && lineOnly[2] === 'Kompass', searchState.other);
+await searchPage.close();
 
-await page.fill('#q', '');
-await page.waitForTimeout(700);
-const chipStore = await page.$eval('#cards .card .store-chip', (node) => node.textContent);
-await page.click('#cards .card .store-chip');
-await page.waitForTimeout(700);
-check('a card store chip runs a search', (await page.$eval('#q', (node) => node.value)) === chipStore, chipStore);
-check('the chip search does not open the post', await page.$eval('#post', (node) => node.hidden));
-const chipCards = await page.$$eval('#cards .card', (nodes) => nodes.map((node) => (
-  Array.from(node.querySelectorAll('.store-chip')).map((chip) => chip.textContent)
-)));
-check('the chip results carry that store', chipCards.length > 0 && chipCards.every((chips) => chips.includes(chipStore)), String(chipCards.length));
+// A program name is plain text now; it must not switch tabs on its own.
+const mappingPage = await open(browser, base, '/newsreel/?reel=kompass', 360, 740);
+await mappingPage.fill('#q', 'central pet');
+await mappingPage.waitForTimeout(900);
+const mappingState = await tabState(mappingPage);
+const mappingSlugs = await slugs(mappingPage, 'kompass');
+check('a program name is a text search, not a tab switch',
+  mappingState.reel === 'kompass' && mappingSlugs.length === 0 && /q=central/.test(mappingState.search),
+  `${mappingState.reel} ${mappingSlugs.length} ${mappingState.search}`);
+await mappingPage.close();
 
-// Post page timestamps.
-const updatedPage = await open(browser, base, '/newsreel/?p=bread-bay-store-23', 360, 740);
+// The dot: newer activity in the reel that is not on screen.
+const dotPage = await browser.newPage({ viewport: { width: 360, height: 740 } });
+await dotPage.goto(base + '/newsreel/?reel=kompass', { waitUntil: 'networkidle' });
+await dotPage.waitForSelector('#cards-kompass .card');
+await dotPage.evaluate(() => {
+  const old = '2026-12-01T00:00:00.000Z';
+  localStorage.setItem('reelSeen', JSON.stringify({ kompass: old, cp: old }));
+});
+await dotPage.reload({ waitUntil: 'networkidle' });
+await dotPage.waitForSelector('#cards-kompass .card');
+await dotPage.waitForTimeout(900);
+let dotState = await tabState(dotPage);
+check('the other tab shows a dot for newer posts',
+  dotState.dots.cp === true && dotState.dots.kompass === false, JSON.stringify(dotState.dots));
+await dotPage.click('.tab[data-reel="cp"]');
+await dotPage.waitForTimeout(900);
+dotState = await tabState(dotPage);
+check('opening that reel clears its dot', dotState.dots.cp === false, JSON.stringify(dotState.dots));
+await dotPage.reload({ waitUntil: 'networkidle' });
+await dotPage.waitForSelector('#cards-cp .card');
+await dotPage.waitForTimeout(900);
+dotState = await tabState(dotPage);
+check('the dot stays clear after a reload',
+  dotState.reel === 'cp' && dotState.dots.cp === false, JSON.stringify(dotState));
+await dotPage.close();
+
+const freshDot = await browser.newPage({ viewport: { width: 360, height: 740 } });
+await freshDot.goto(base + '/newsreel/?reel=kompass', { waitUntil: 'networkidle' });
+await freshDot.waitForSelector('#cards-kompass .card');
+await freshDot.waitForTimeout(900);
+const freshDotState = await tabState(freshDot);
+check('no dot on a first visit',
+  freshDotState.dots.cp === false && freshDotState.dots.kompass === false, JSON.stringify(freshDotState.dots));
+await freshDot.close();
+
+
+// A post keeps its dates, its store chip, and its reel.
+const updatedPage = await open(browser, base, '/newsreel/?reel=kompass&p=bread-bay-store-23', 360, 740);
 const updatedStamp = await updatedPage.$eval('#post .stamp', (node) => node.textContent.trim());
-const postedUnder = await updatedPage.$$eval('#post .posted-under', (nodes) => nodes.map((n) => n.textContent.trim()));
+const postedUnder = await updatedPage.$$eval('#post .posted-under', (nodes) => nodes.map((node) => node.textContent.trim()));
 check('an updated post shows the updated date and time', /^Updated /.test(updatedStamp) && STAMP.test(updatedStamp), updatedStamp);
-check('an updated post shows the original posted time under it', postedUnder.length === 1 && /^Posted /.test(postedUnder[0]) && STAMP.test(postedUnder[0]), postedUnder.join('|'));
+check('an updated post shows the original posted time under it',
+  postedUnder.length === 1 && /^Posted /.test(postedUnder[0]) && STAMP.test(postedUnder[0]), postedUnder.join('|'));
 await updatedPage.click('#post .store-chip');
-await updatedPage.waitForTimeout(700);
+await updatedPage.waitForTimeout(900);
 check('a post store chip runs a search', (await updatedPage.$eval('#q', (node) => node.value)) === '23');
 check('a post store chip closes the post', await updatedPage.$eval('#post', (node) => node.hidden));
 await updatedPage.close();
 
-const plainPage = await open(browser, base, '/newsreel/?p=wing-panel-shipment', 360, 740);
+const plainPage = await open(browser, base, '/newsreel/?reel=cp&p=wing-panel-shipment', 360, 740);
 const plainStamp = await plainPage.$eval('#post .stamp', (node) => node.textContent.trim());
 check('a post that was never updated shows its posted time', /^Posted /.test(plainStamp) && STAMP.test(plainStamp), plainStamp);
 check('no posted line when the post was never updated', (await plainPage.$$('#post .posted-under')).length === 0);
 await plainPage.close();
 
+const closePage = await open(browser, base, '/newsreel/?p=bread-bay-store-23', 360, 740);
+await closePage.click('#back');
+await closePage.waitForTimeout(600);
+const closedState = await tabState(closePage);
+check('closing a post returns to its reel',
+  closedState.reel === 'kompass' && closedState.kompassHidden === false, `${closedState.reel} ${closedState.search}`);
+check('closing a post drops p from the address', !/p=/.test(closedState.search), closedState.search);
+await closePage.close();
 
+// No filter is stored on the device.
+const filterPage = await open(browser, base, '/newsreel/?reel=kompass', 360, 740);
+await filterPage.evaluate(() => localStorage.setItem('reelFilters', JSON.stringify({ stores: ['23'], useMine: true })));
+await filterPage.reload({ waitUntil: 'networkidle' });
+await filterPage.waitForSelector('#cards-kompass .card');
+await filterPage.waitForTimeout(500);
+check('a stored filter is cleared', await filterPage.evaluate(() => localStorage.getItem('reelFilters')) === null);
+check('a stored filter leaves no control behind',
+  (await filterPage.$$eval('#chips, #sheet, .chips, .sheet', (nodes) => nodes.length)) === 0);
+await filterPage.close();
 
-// Part 2 steps 4 and 5: the archive page and the preview redirect.
+// The old page and the redirects stay in place.
 const oldRes = await fetch(base + '/newsreel-old/');
 const oldHtml = await oldRes.text();
 check('/newsreel-old/ answers', oldRes.status === 200, String(oldRes.status));
 check('/newsreel-old/ is marked not to be indexed', /noindex/i.test(oldHtml));
 check('/newsreel-old/ keeps its own scripts', /newsreel-old\/\?reel=/.test(oldHtml));
-const oldCss = await fetch(base + '/newsreel-old/newsreel.css');
-check('/newsreel-old/ keeps its own styles', oldCss.status === 200, String(oldCss.status));
-const oldJs = await fetch(base + '/newsreel-old/newsreel.js');
-check('/newsreel-old/ keeps its own script', oldJs.status === 200, String(oldJs.status));
+const legacyRes = await fetch(base + '/central-pet/updates/?p=wing-panel-shipment');
+const legacyHtml = await legacyRes.text();
+check('/central-pet/updates/ still forwards to the reel', /\/newsreel\/\?reel=cp/.test(legacyHtml));
 
-const previewPage = await open(browser, base, '/newsreel-preview/?p=bread-bay-store-23', 360, 740);
-const previewUrl = previewPage.url();
-check('/newsreel-preview/ redirects to /newsreel/', /\/newsreel\/\?/.test(previewUrl) && !previewUrl.includes('-preview'), previewUrl);
-check('/newsreel-preview/ keeps the post link', (await previewPage.$eval('#post h2', (node) => node.textContent)).length > 0);
-await previewPage.close();
 
 // Layout and screenshots at the three sizes.
 fs.mkdirSync(outDir, { recursive: true });
@@ -524,50 +726,71 @@ const viewports = [
   { name: '1440x900', width: 1440, height: 900 },
 ];
 const shots = [
-  { name: 'feed', route: '/newsreel/' },
-  { name: 'search', route: '/newsreel/?q=23' },
-  { name: 'post', route: '/newsreel/?p=wing-panel-shipment' },
-  { name: 'post-updated', route: '/newsreel/?p=bread-bay-store-23' },
+  { name: 'feed', route: '/newsreel/?reel=kompass' },
+  { name: 'reel-cp', route: '/newsreel/?reel=cp' },
+  { name: 'search', route: '/newsreel/?reel=kompass&q=23' },
+  { name: 'dot', route: '/newsreel/?reel=cp', seed: { kompass: '2026-12-01T00:00:00.000Z', cp: '2026-12-01T00:00:00.000Z' } },
+  { name: 'post', route: '/newsreel/?reel=cp&p=wing-panel-shipment' },
+  { name: 'post-updated', route: '/newsreel/?reel=kompass&p=bread-bay-store-23' },
 ];
 const layoutRows = [];
 for (const viewport of viewports) {
   for (const shot of shots) {
-    const shotPage = await open(browser, base, shot.route, viewport.width, viewport.height);
-    await shotPage.waitForTimeout(450);
+    const shotPage = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+    if (shot.seed) {
+      await shotPage.addInitScript((seed) => {
+        localStorage.setItem('reelSeen', JSON.stringify(seed));
+      }, shot.seed);
+    }
+    await shotPage.goto(base + shot.route, { waitUntil: 'networkidle' });
+    if (/[?&]p=/.test(shot.route)) {
+      await shotPage.waitForSelector('#post h2');
+    } else {
+      await shotPage.waitForSelector('#cards-kompass .card, #cards-cp .card, #cards-kompass .empty, #cards-cp .empty');
+    }
+    await shotPage.waitForTimeout(500);
     const layout = await shotPage.evaluate(() => {
       const header = document.querySelector('.top').getBoundingClientRect();
       const search = document.getElementById('q').getBoundingClientRect();
-      const clear = document.getElementById('clearQ').getBoundingClientRect();
-      const first = document.getElementById('post').hidden
-        ? document.querySelector('#cards .card')
-        : document.querySelector('#post h2');
+      const reel = document.querySelector('.tab.is-on').getAttribute('data-reel');
+      const postOpen = !document.getElementById('post').hidden;
+      const first = postOpen
+        ? document.querySelector('#post h2')
+        : document.querySelector('#cards-' + reel + ' .card');
       const firstBox = first ? first.getBoundingClientRect() : null;
-      const cards = Array.from(document.querySelectorAll('#cards .card'))
+      const cards = Array.from(document.querySelectorAll('#cards-' + reel + ' .card'))
         .map((node) => node.getBoundingClientRect());
       let cardOverlap = false;
       for (let i = 1; i < cards.length; i += 1) {
         if (cards[i].top < cards[i - 1].bottom - 1) cardOverlap = true;
       }
+      const tabs = Array.from(document.querySelectorAll('.tab')).map((tab) => tab.getBoundingClientRect());
       return {
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
         headerBottom: Math.round(header.bottom),
         searchRight: Math.round(search.right),
-        clearRight: Math.round(clear.right),
         firstTop: firstBox ? Math.round(firstBox.top) : null,
         cardOverlap,
+        tabOverflow: tabs.some((box) => box.right > window.innerWidth + 1 || box.left < -1),
       };
     });
     layoutRows.push({ viewport: viewport.name, shot: shot.name, ...layout });
     check(`${shot.name} ${viewport.name} has no sideways overflow`,
       layout.scrollWidth <= layout.innerWidth + 1, `${layout.scrollWidth} > ${layout.innerWidth}`);
-    check(`${shot.name} ${viewport.name} keeps the search bar inside the page`,
-      layout.searchRight <= layout.innerWidth + 1 && layout.clearRight <= layout.innerWidth + 1,
-      `${layout.searchRight}/${layout.clearRight} of ${layout.innerWidth}`);
-    check(`${shot.name} ${viewport.name} starts content below the search bar`,
+    check(`${shot.name} ${viewport.name} keeps both tabs inside the page`, !layout.tabOverflow);
+    check(`${shot.name} ${viewport.name} keeps the search inside the page`,
+      layout.searchRight <= layout.innerWidth + 1, `${layout.searchRight} of ${layout.innerWidth}`);
+    check(`${shot.name} ${viewport.name} starts content below the tabs`,
       layout.firstTop === null || layout.firstTop >= layout.headerBottom - 1,
       `${layout.firstTop} vs ${layout.headerBottom}`);
     check(`${shot.name} ${viewport.name} keeps the cards from overlapping`, !layout.cardOverlap);
+    if (shot.seed) {
+      const dotVisible = await shotPage.$eval('.tab[data-reel="kompass"] .dot', (node) => (
+        !node.hidden && getComputedStyle(node).display !== 'none'
+      ));
+      check(`the dot shows on the other tab at ${viewport.name}`, dotVisible);
+    }
     await shotPage.screenshot({ path: path.join(outDir, `${shot.name}-${viewport.name}.png`), fullPage: true });
     await shotPage.close();
   }
@@ -580,10 +803,11 @@ server.close();
 const failed = results.filter((row) => !row.pass);
 const report = {
   at: new Date().toISOString(),
-  page: '/newsreel/ (no filters)',
+  page: '/newsreel/ (Kompass and Central Pet tabs)',
   fixtures: {
     posts: posts.length,
-    active: posts.filter((post) => statusOf(post) !== 'expired').length,
+    kompass: expected.kompass,
+    cp: expected.cp,
     expired: posts.filter((post) => statusOf(post) === 'expired').length,
   },
   passed: results.length - failed.length,
@@ -596,3 +820,4 @@ fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 
 console.log(JSON.stringify({ passed: report.passed, failed: report.failed, folder: outDir }));
 for (const row of failed) console.log(`FAILED: ${row.name} :: ${row.detail}`);
 if (failed.length) process.exitCode = 1;
+

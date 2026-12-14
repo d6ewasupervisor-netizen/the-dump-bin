@@ -1,0 +1,1104 @@
+{
+  "at": "2026-12-14T21:57:44.378Z",
+  "page": "/newsreel/ (Kompass and Central Pet tabs)",
+  "fixtures": {
+    "posts": 45,
+    "kompass": 27,
+    "cp": 18,
+    "expired": 10
+  },
+  "passed": 174,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "/newsreel/?reel=kompass opens the kompass reel",
+      "pass": true,
+      "detail": "kompass"
+    },
+    {
+      "name": "/newsreel/?reel=kompass keeps the reel in the address",
+      "pass": true,
+      "detail": "?reel=kompass"
+    },
+    {
+      "name": "/newsreel/?reel=kompass shows only kompass posts",
+      "pass": true,
+      "detail": "notice-8,notice-14,notice-20"
+    },
+    {
+      "name": "/newsreel/?reel=kompass keeps the other reel out of view",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "/newsreel/?reel=cp opens the cp reel",
+      "pass": true,
+      "detail": "cp"
+    },
+    {
+      "name": "/newsreel/?reel=cp keeps the reel in the address",
+      "pass": true,
+      "detail": "?reel=cp"
+    },
+    {
+      "name": "/newsreel/?reel=cp shows only cp posts",
+      "pass": true,
+      "detail": "store-19-wufers-shipper,notice-7,notice-13"
+    },
+    {
+      "name": "/newsreel/?reel=cp keeps the other reel out of view",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "/newsreel/?reel=kompass&p=bread-bay-store-23 opens the kompass reel",
+      "pass": true,
+      "detail": "kompass"
+    },
+    {
+      "name": "/newsreel/?reel=kompass&p=bread-bay-store-23 keeps the reel in the address",
+      "pass": true,
+      "detail": "?reel=kompass&p=bread-bay-store-23"
+    },
+    {
+      "name": "/newsreel/?reel=kompass&p=bread-bay-store-23 opens the post",
+      "pass": true,
+      "detail": "Bread bay at store 23"
+    },
+    {
+      "name": "/newsreel/?reel=kompass&p=bread-bay-store-23 keeps p in the address",
+      "pass": true,
+      "detail": "bread-bay-store-23"
+    },
+    {
+      "name": "/newsreel/?reel=cp&p=wing-panel-shipment opens the cp reel",
+      "pass": true,
+      "detail": "cp"
+    },
+    {
+      "name": "/newsreel/?reel=cp&p=wing-panel-shipment keeps the reel in the address",
+      "pass": true,
+      "detail": "?reel=cp&p=wing-panel-shipment"
+    },
+    {
+      "name": "/newsreel/?reel=cp&p=wing-panel-shipment opens the post",
+      "pass": true,
+      "detail": "Wing panel shipment"
+    },
+    {
+      "name": "/newsreel/?reel=cp&p=wing-panel-shipment keeps p in the address",
+      "pass": true,
+      "detail": "wing-panel-shipment"
+    },
+    {
+      "name": "/newsreel/?p=bread-bay-store-23 opens the kompass reel",
+      "pass": true,
+      "detail": "kompass"
+    },
+    {
+      "name": "/newsreel/?p=bread-bay-store-23 keeps the reel in the address",
+      "pass": true,
+      "detail": "?reel=kompass&p=bread-bay-store-23"
+    },
+    {
+      "name": "/newsreel/?p=bread-bay-store-23 opens the post",
+      "pass": true,
+      "detail": "Bread bay at store 23"
+    },
+    {
+      "name": "/newsreel/?p=bread-bay-store-23 keeps p in the address",
+      "pass": true,
+      "detail": "bread-bay-store-23"
+    },
+    {
+      "name": "/central-pet/updates/?p=wing-panel-shipment opens the cp reel",
+      "pass": true,
+      "detail": "cp"
+    },
+    {
+      "name": "/central-pet/updates/?p=wing-panel-shipment keeps the reel in the address",
+      "pass": true,
+      "detail": "?reel=cp&p=wing-panel-shipment"
+    },
+    {
+      "name": "/central-pet/updates/?p=wing-panel-shipment opens the post",
+      "pass": true,
+      "detail": "Wing panel shipment"
+    },
+    {
+      "name": "/central-pet/updates/?p=wing-panel-shipment keeps p in the address",
+      "pass": true,
+      "detail": "wing-panel-shipment"
+    },
+    {
+      "name": "/newsreel-preview/?reel=cp opens the cp reel",
+      "pass": true,
+      "detail": "cp"
+    },
+    {
+      "name": "/newsreel-preview/?reel=cp keeps the reel in the address",
+      "pass": true,
+      "detail": "?reel=cp"
+    },
+    {
+      "name": "/newsreel-preview/?reel=cp shows only cp posts",
+      "pass": true,
+      "detail": "store-19-wufers-shipper,notice-7,notice-13"
+    },
+    {
+      "name": "/newsreel-preview/?reel=cp keeps the other reel out of view",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "there are two tabs",
+      "pass": true,
+      "detail": "kompass,cp"
+    },
+    {
+      "name": "each tab is half the width on a phone",
+      "pass": true,
+      "detail": "164/164"
+    },
+    {
+      "name": "the current tab is marked",
+      "pass": true,
+      "detail": "[{\"reel\":\"kompass\",\"width\":164,\"on\":true,\"selected\":\"true\"},{\"reel\":\"cp\",\"width\":164,\"on\":false,\"selected\":\"false\"}]"
+    },
+    {
+      "name": "the tabs and the search are the only controls",
+      "pass": true,
+      "detail": "kompass|cp|q|clearQ"
+    },
+    {
+      "name": "no filter control is left",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "the Kompass reel loads every post on scroll",
+      "pass": true,
+      "detail": "27/27"
+    },
+    {
+      "name": "the Kompass reel shows only Kompass posts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every Kompass card carries a full date and time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no card uses a relative time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cards do not repeat the program",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expired posts stay in the Kompass reel, dimmed and badged",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "the Kompass reel is newest activity first",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the Central Pet tab opens its own feed",
+      "pass": true,
+      "detail": "false/true"
+    },
+    {
+      "name": "the Central Pet reel loads every post on scroll",
+      "pass": true,
+      "detail": "18/18"
+    },
+    {
+      "name": "the Central Pet reel shows only Central Pet posts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "every Central Pet card carries a full date and time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "expired posts stay in the Central Pet reel, dimmed and badged",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "the Central Pet reel is newest activity first",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a tab opens where it was left (Kompass at the top)",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "the Central Pet scroll survives the switch",
+      "pass": true,
+      "detail": "520 -> 520"
+    },
+    {
+      "name": "the Kompass scroll survives the switch",
+      "pass": true,
+      "detail": "620 -> 620"
+    },
+    {
+      "name": "the back button returns to the previous reel",
+      "pass": true,
+      "detail": "cp -> kompass"
+    },
+    {
+      "name": "a device that used Central Pet last opens Central Pet",
+      "pass": true,
+      "detail": "cp ?reel=cp"
+    },
+    {
+      "name": "a first visit opens Kompass and writes it to the address",
+      "pass": true,
+      "detail": "kompass ?reel=kompass"
+    },
+    {
+      "name": "search narrows the current reel",
+      "pass": true,
+      "detail": "2/2"
+    },
+    {
+      "name": "every hit belongs to the current reel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the other reel is offered with its count",
+      "pass": true,
+      "detail": "6 more in Central Pet"
+    },
+    {
+      "name": "clear is offered with a search",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the line switches to the other reel",
+      "pass": true,
+      "detail": "cp"
+    },
+    {
+      "name": "the line keeps the search",
+      "pass": true,
+      "detail": "23/6"
+    },
+    {
+      "name": "the switched reel shows only its own hits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the line now points back at the first reel",
+      "pass": true,
+      "detail": "2 more in Kompass"
+    },
+    {
+      "name": "clearing search returns the current reel feed",
+      "pass": true,
+      "detail": "18"
+    },
+    {
+      "name": "a search with no hits here still offers the other reel",
+      "pass": true,
+      "detail": "1 more in Kompass"
+    },
+    {
+      "name": "a program name is a text search, not a tab switch",
+      "pass": true,
+      "detail": "kompass 0 ?reel=kompass&q=central+pet"
+    },
+    {
+      "name": "the other tab shows a dot for newer posts",
+      "pass": true,
+      "detail": "{\"kompass\":false,\"cp\":true}"
+    },
+    {
+      "name": "opening that reel clears its dot",
+      "pass": true,
+      "detail": "{\"kompass\":false,\"cp\":false}"
+    },
+    {
+      "name": "the dot stays clear after a reload",
+      "pass": true,
+      "detail": "{\"reel\":\"cp\",\"kompassHidden\":true,\"cpHidden\":false,\"dots\":{\"kompass\":false,\"cp\":false},\"q\":\"\",\"other\":\"\",\"otherReel\":\"\",\"search\":\"?reel=cp\",\"scrollY\":0}"
+    },
+    {
+      "name": "no dot on a first visit",
+      "pass": true,
+      "detail": "{\"kompass\":false,\"cp\":false}"
+    },
+    {
+      "name": "an updated post shows the updated date and time",
+      "pass": true,
+      "detail": "Updated Sat Dec 12, 10:42 AM"
+    },
+    {
+      "name": "an updated post shows the original posted time under it",
+      "pass": true,
+      "detail": "Posted Wed Dec 9, 2:14 PM"
+    },
+    {
+      "name": "a post store chip runs a search",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a post store chip closes the post",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a post that was never updated shows its posted time",
+      "pass": true,
+      "detail": "Posted Sun Dec 13, 9:05 AM"
+    },
+    {
+      "name": "no posted line when the post was never updated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "closing a post returns to its reel",
+      "pass": true,
+      "detail": "kompass ?reel=kompass"
+    },
+    {
+      "name": "closing a post drops p from the address",
+      "pass": true,
+      "detail": "?reel=kompass"
+    },
+    {
+      "name": "a stored filter is cleared",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "a stored filter leaves no control behind",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/newsreel-old/ answers",
+      "pass": true,
+      "detail": "200"
+    },
+    {
+      "name": "/newsreel-old/ is marked not to be indexed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/newsreel-old/ keeps its own scripts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/central-pet/updates/ still forwards to the reel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "feed 360x740 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 360x740 keeps the search inside the page",
+      "pass": true,
+      "detail": "348 of 360"
+    },
+    {
+      "name": "feed 360x740 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "feed 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reel-cp 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "reel-cp 360x740 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reel-cp 360x740 keeps the search inside the page",
+      "pass": true,
+      "detail": "348 of 360"
+    },
+    {
+      "name": "reel-cp 360x740 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "reel-cp 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "search 360x740 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 360x740 keeps the search inside the page",
+      "pass": true,
+      "detail": "278 of 360"
+    },
+    {
+      "name": "search 360x740 starts content below the tabs",
+      "pass": true,
+      "detail": "220 vs 152"
+    },
+    {
+      "name": "search 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dot 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "dot 360x740 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dot 360x740 keeps the search inside the page",
+      "pass": true,
+      "detail": "348 of 360"
+    },
+    {
+      "name": "dot 360x740 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "dot 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the dot shows on the other tab at 360x740",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "post 360x740 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 360x740 keeps the search inside the page",
+      "pass": true,
+      "detail": "348 of 360"
+    },
+    {
+      "name": "post 360x740 starts content below the tabs",
+      "pass": true,
+      "detail": "216 vs 152"
+    },
+    {
+      "name": "post 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 360x740 has no sideways overflow",
+      "pass": true,
+      "detail": "360 > 360"
+    },
+    {
+      "name": "post-updated 360x740 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 360x740 keeps the search inside the page",
+      "pass": true,
+      "detail": "348 of 360"
+    },
+    {
+      "name": "post-updated 360x740 starts content below the tabs",
+      "pass": true,
+      "detail": "216 vs 152"
+    },
+    {
+      "name": "post-updated 360x740 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "feed 768x1024 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 768x1024 keeps the search inside the page",
+      "pass": true,
+      "detail": "752 of 768"
+    },
+    {
+      "name": "feed 768x1024 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "feed 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reel-cp 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "reel-cp 768x1024 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reel-cp 768x1024 keeps the search inside the page",
+      "pass": true,
+      "detail": "752 of 768"
+    },
+    {
+      "name": "reel-cp 768x1024 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "reel-cp 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "search 768x1024 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 768x1024 keeps the search inside the page",
+      "pass": true,
+      "detail": "682 of 768"
+    },
+    {
+      "name": "search 768x1024 starts content below the tabs",
+      "pass": true,
+      "detail": "220 vs 152"
+    },
+    {
+      "name": "search 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dot 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "dot 768x1024 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dot 768x1024 keeps the search inside the page",
+      "pass": true,
+      "detail": "752 of 768"
+    },
+    {
+      "name": "dot 768x1024 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "dot 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the dot shows on the other tab at 768x1024",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "post 768x1024 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 768x1024 keeps the search inside the page",
+      "pass": true,
+      "detail": "752 of 768"
+    },
+    {
+      "name": "post 768x1024 starts content below the tabs",
+      "pass": true,
+      "detail": "216 vs 152"
+    },
+    {
+      "name": "post 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 768x1024 has no sideways overflow",
+      "pass": true,
+      "detail": "768 > 768"
+    },
+    {
+      "name": "post-updated 768x1024 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 768x1024 keeps the search inside the page",
+      "pass": true,
+      "detail": "752 of 768"
+    },
+    {
+      "name": "post-updated 768x1024 starts content below the tabs",
+      "pass": true,
+      "detail": "216 vs 152"
+    },
+    {
+      "name": "post-updated 768x1024 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "feed 1440x900 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 1440x900 keeps the search inside the page",
+      "pass": true,
+      "detail": "1424 of 1440"
+    },
+    {
+      "name": "feed 1440x900 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "feed 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reel-cp 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "reel-cp 1440x900 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reel-cp 1440x900 keeps the search inside the page",
+      "pass": true,
+      "detail": "1424 of 1440"
+    },
+    {
+      "name": "reel-cp 1440x900 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "reel-cp 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "search 1440x900 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "search 1440x900 keeps the search inside the page",
+      "pass": true,
+      "detail": "1354 of 1440"
+    },
+    {
+      "name": "search 1440x900 starts content below the tabs",
+      "pass": true,
+      "detail": "220 vs 152"
+    },
+    {
+      "name": "search 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dot 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "dot 1440x900 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dot 1440x900 keeps the search inside the page",
+      "pass": true,
+      "detail": "1424 of 1440"
+    },
+    {
+      "name": "dot 1440x900 starts content below the tabs",
+      "pass": true,
+      "detail": "164 vs 152"
+    },
+    {
+      "name": "dot 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the dot shows on the other tab at 1440x900",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "post 1440x900 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post 1440x900 keeps the search inside the page",
+      "pass": true,
+      "detail": "1424 of 1440"
+    },
+    {
+      "name": "post 1440x900 starts content below the tabs",
+      "pass": true,
+      "detail": "228 vs 152"
+    },
+    {
+      "name": "post 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 1440x900 has no sideways overflow",
+      "pass": true,
+      "detail": "1440 > 1440"
+    },
+    {
+      "name": "post-updated 1440x900 keeps both tabs inside the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "post-updated 1440x900 keeps the search inside the page",
+      "pass": true,
+      "detail": "1424 of 1440"
+    },
+    {
+      "name": "post-updated 1440x900 starts content below the tabs",
+      "pass": true,
+      "detail": "228 vs 152"
+    },
+    {
+      "name": "post-updated 1440x900 keeps the cards from overlapping",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "layout": [
+    {
+      "viewport": "360x740",
+      "shot": "feed",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 152,
+      "searchRight": 348,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "reel-cp",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 152,
+      "searchRight": 348,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "search",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 152,
+      "searchRight": 278,
+      "firstTop": 220,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "dot",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 152,
+      "searchRight": 348,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "post",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 152,
+      "searchRight": 348,
+      "firstTop": 216,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "360x740",
+      "shot": "post-updated",
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "headerBottom": 152,
+      "searchRight": 348,
+      "firstTop": 216,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "feed",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 152,
+      "searchRight": 752,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "reel-cp",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 152,
+      "searchRight": 752,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "search",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 152,
+      "searchRight": 682,
+      "firstTop": 220,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "dot",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 152,
+      "searchRight": 752,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "post",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 152,
+      "searchRight": 752,
+      "firstTop": 216,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "shot": "post-updated",
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "headerBottom": 152,
+      "searchRight": 752,
+      "firstTop": 216,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "feed",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 152,
+      "searchRight": 1424,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "reel-cp",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 152,
+      "searchRight": 1424,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "search",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 152,
+      "searchRight": 1354,
+      "firstTop": 220,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "dot",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 152,
+      "searchRight": 1424,
+      "firstTop": 164,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "post",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 152,
+      "searchRight": 1424,
+      "firstTop": 228,
+      "cardOverlap": false,
+      "tabOverflow": false
+    },
+    {
+      "viewport": "1440x900",
+      "shot": "post-updated",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "headerBottom": 152,
+      "searchRight": 1424,
+      "firstTop": 228,
+      "cardOverlap": false,
+      "tabOverflow": false
+    }
+  ],
+  "screenshots": [
+    "feed-360x740.png",
+    "feed-768x1024.png",
+    "feed-1440x900.png",
+    "reel-cp-360x740.png",
+    "reel-cp-768x1024.png",
+    "reel-cp-1440x900.png",
+    "search-360x740.png",
+    "search-768x1024.png",
+    "search-1440x900.png",
+    "dot-360x740.png",
+    "dot-768x1024.png",
+    "dot-1440x900.png",
+    "post-360x740.png",
+    "post-768x1024.png",
+    "post-1440x900.png",
+    "post-updated-360x740.png",
+    "post-updated-768x1024.png",
+    "post-updated-1440x900.png"
+  ]
+}

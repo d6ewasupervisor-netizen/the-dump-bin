@@ -7,22 +7,68 @@
   var BASE = location.pathname.replace(/[^/]*$/, '');
   var params = new URLSearchParams(location.search);
   var PROGRAM_LABELS = { kompass: 'Kompass', cp: 'Central Pet' };
+  var TAB_KEY = 'reelTab';
+  var SEEN_KEY = 'reelSeen';
   var stampFormat = null;
 
   var state = {
+    reel: 'kompass',
     raw: params.get('q') || '',
-    program: '',
-    q: '',
     slug: params.get('p') || '',
     lang: 'en',
-    loading: false,
-    done: false,
     meta: { programs: [] },
-    streams: { active: blankStream(), older: blankStream() },
+    dots: { kompass: false, cp: false },
+    feeds: { kompass: blankFeed(), cp: blankFeed() },
   };
 
   function blankStream() {
     return { offset: 0, buffer: [], done: false, total: null };
+  }
+
+  function blankFeed() {
+    return {
+      gen: 0,
+      streams: { active: blankStream(), older: blankStream() },
+      loading: false,
+      done: false,
+      q: '',
+      cards: 0,
+      scroll: { win: 0, box: 0 },
+      loaded: false,
+    };
+  }
+
+  function asReel(id) {
+    return id === 'cp' ? 'cp' : 'kompass';
+  }
+
+  function otherReel() {
+    return state.reel === 'kompass' ? 'cp' : 'kompass';
+  }
+
+  function readSeen() {
+    try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch (err) { return {}; }
+  }
+
+  function writeSeen(map) {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(map)); } catch (err) { /* private mode */ }
+  }
+
+  function markSeen(reel) {
+    var map = readSeen();
+    map[reel] = new Date().toISOString();
+    writeSeen(map);
+  }
+
+  function storedReel() {
+    try {
+      var value = localStorage.getItem(TAB_KEY);
+      return value === 'cp' || value === 'kompass' ? value : '';
+    } catch (err) { return ''; }
+  }
+
+  function storeReel(reel) {
+    try { localStorage.setItem(TAB_KEY, reel); } catch (err) { /* private mode */ }
   }
 
   // The filter build kept its choices in localStorage. Drop that key so a
@@ -114,38 +160,26 @@
     return { text: '', posted: '' };
   }
 
-
-  // Search is the only narrowing. A program name typed on its own becomes the
-  // program lookup the API already supports, so "kompass" and "central pet"
-  // return that program's posts.
-  function searchPlan(raw) {
-    var text = String(raw == null ? '' : raw).trim();
-    if (!text) return { program: '', q: '' };
-    var cp = /\bcentral\s+pets?\b/i.test(text);
-    var kompass = /\bkompass\b/i.test(text);
-    if (cp === kompass) return { program: '', q: text };
-    var rest = text
-      .replace(/\bcentral\s+pets?\b/ig, ' ')
-      .replace(/\bkompass\b/ig, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    return { program: cp ? 'cp' : 'kompass', q: rest };
+  function cardsBox(reel) {
+    return document.getElementById('cards-' + reel);
   }
 
-  function feedUrl(scope) {
-    var stream = state.streams[scope];
-    var q = new URLSearchParams();
-    q.set('scope', scope);
-    q.set('limit', String(PAGE));
-    q.set('offset', String(stream.offset));
-    if (state.program) q.set('program', state.program);
-    if (state.q) q.set('q', state.q);
-    return '/api/reel/feed?' + q.toString();
+  function feedUrl(reel, scope, offset, q, limit) {
+    var url = new URLSearchParams();
+    url.set('program', reel);
+    url.set('scope', scope);
+    url.set('limit', String(limit || PAGE));
+    url.set('offset', String(offset || 0));
+    if (q) url.set('q', q);
+    return '/api/reel/feed?' + url.toString();
   }
 
-  function fetchStream(scope) {
-    var stream = state.streams[scope];
-    return api(feedUrl(scope)).then(function (data) {
+  function fetchStream(reel, scope) {
+    var feed = state.feeds[reel];
+    var gen = feed.gen;
+    var stream = feed.streams[scope];
+    return api(feedUrl(reel, scope, stream.offset, feed.q)).then(function (data) {
+      if (feed.gen !== gen) return;
       var rows = data.posts || [];
       stream.offset += rows.length;
       if (stream.total == null) stream.total = Number(data.total || 0);
@@ -154,8 +188,8 @@
     });
   }
 
-  function comesBefore(a, b) {
-    if (state.q) {
+  function comesBefore(q, a, b) {
+    if (q) {
       var ra = Number(a.textRank) || 0;
       var rb = Number(b.textRank) || 0;
       if (ra !== rb) return ra > rb;
@@ -163,46 +197,49 @@
     return activity(a) > activity(b);
   }
 
-  // One feed: active and expired are two pages of the same API, merged on
-  // newest activity. Each page is fetched only as far as the merged order
-  // needs it, so a reader never waits on the archive to see today's notices.
-  function takeNext() {
+  // Each reel is two pages of the same API (active and expired), merged on
+  // newest activity. A page is fetched only as far as the merged order needs.
+  function takeNext(reel) {
+    var feed = state.feeds[reel];
     function step() {
       var ready = [];
       var waiting = '';
       SCOPES.forEach(function (scope) {
-        var stream = state.streams[scope];
+        var stream = feed.streams[scope];
         if (stream.buffer.length) ready.push(scope);
         else if (!stream.done && !waiting) waiting = scope;
       });
-      if (waiting) return fetchStream(waiting).then(step);
+      if (waiting) return fetchStream(reel, waiting).then(step);
       if (!ready.length) return null;
       var pick = ready[0];
       ready.forEach(function (scope) {
-        if (scope !== pick && comesBefore(state.streams[scope].buffer[0], state.streams[pick].buffer[0])) {
+        if (scope !== pick && comesBefore(feed.q, feed.streams[scope].buffer[0], feed.streams[pick].buffer[0])) {
           pick = scope;
         }
       });
-      return state.streams[pick].buffer.shift();
+      return feed.streams[pick].buffer.shift();
     }
     return Promise.resolve().then(step);
   }
 
-  function setStatus(text) {
-    var node = document.getElementById('feedStatus');
+  function setStatus(reel, text) {
+    var node = document.getElementById('status-' + reel);
     if (node) node.textContent = text || '';
   }
 
-  function loadMore() {
-    if (state.loading || state.done) return Promise.resolve();
-    state.loading = true;
-    setStatus(S.loading);
+  function loadMore(reel) {
+    var feed = state.feeds[reel];
+    if (feed.loading || feed.done) return Promise.resolve();
+    var gen = feed.gen;
+    feed.loading = true;
+    setStatus(reel, S.loading);
     var added = [];
     function step(count) {
       if (count >= PAGE) return Promise.resolve();
-      return takeNext().then(function (card) {
+      return takeNext(reel).then(function (card) {
+        if (feed.gen !== gen) return null;
         if (!card) {
-          state.done = true;
+          feed.done = true;
           return null;
         }
         added.push(card);
@@ -210,38 +247,51 @@
       });
     }
     return step(0).then(function () {
-      state.loading = false;
-      if (added.length) appendCards(added);
-      paintEmpty();
-      setStatus('');
-      fill();
+      if (feed.gen !== gen) return;
+      feed.loading = false;
+      if (added.length) appendCards(reel, added);
+      feed.loaded = true;
+      paintEmpty(reel);
+      setStatus(reel, '');
+      fill(reel);
     }).catch(function (err) {
-      state.loading = false;
-      setStatus('');
-      showError(err);
+      if (feed.gen !== gen) return;
+      feed.loading = false;
+      setStatus(reel, '');
+      showError(reel, err);
     });
   }
 
-  function resetFeed() {
-    state.streams = { active: blankStream(), older: blankStream() };
-    state.done = false;
-    document.getElementById('cards').innerHTML = '';
-    setStatus('');
+  function resetFeed(reel) {
+    var feed = state.feeds[reel];
+    feed.gen += 1;
+    feed.streams = { active: blankStream(), older: blankStream() };
+    feed.loading = false;
+    feed.done = false;
+    feed.cards = 0;
+    feed.loaded = false;
+    var box = cardsBox(reel);
+    if (box) box.innerHTML = '';
+    setStatus(reel, '');
   }
 
-  function fill() {
-    if (state.loading || state.done) return;
-    var sentinel = document.getElementById('sentinel');
+  function fill(reel) {
+    if (reel !== state.reel) return;
+    var feed = state.feeds[reel];
+    if (feed.loading || feed.done) return;
+    var sentinel = document.getElementById('sentinel-' + reel);
     if (!sentinel) return;
     var box = sentinel.getBoundingClientRect();
-    if (box.top < (window.innerHeight || 0) + 600) loadMore();
+    if (box.top < (window.innerHeight || 0) + 600) loadMore(reel);
   }
 
-  function paintEmpty() {
-    var box = document.getElementById('cards');
+  function paintEmpty(reel) {
+    var box = cardsBox(reel);
+    if (!box) return;
     if (box.querySelector('.card')) return;
     box.innerHTML = '<p class="empty">' + esc(S.empty) + '</p>';
   }
+
 
   function badge(text, kind) {
     var node = document.createElement('span');
@@ -250,6 +300,7 @@
     return node;
   }
 
+  // Inside a reel the program is the tab, so the card does not repeat it.
   function cardNode(post) {
     var expired = post.status === 'expired';
     var updated = post.status === 'updated';
@@ -271,15 +322,13 @@
     title.textContent = post.title || post.subject || '';
     node.appendChild(title);
 
-    var meta = document.createElement('span');
-    meta.className = 'meta';
-    var program = document.createElement('span');
-    program.className = 'program';
-    program.textContent = programLabel(post.program || post.reel);
-    meta.appendChild(program);
     var weeks = weeksOf(post);
-    if (weeks.length) meta.appendChild(document.createTextNode(' · ' + weeks.join(', ')));
-    node.appendChild(meta);
+    if (weeks.length) {
+      var meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = weeks.join(', ');
+      node.appendChild(meta);
+    }
 
     var stamp = stampLine(post);
     if (stamp.text) {
@@ -331,15 +380,195 @@
     return node;
   }
 
-  function appendCards(rows) {
-    var box = document.getElementById('cards');
+  function appendCards(reel, rows) {
+    var box = cardsBox(reel);
+    if (!box) return;
     var empty = box.querySelector('.empty');
     if (empty) empty.remove();
     var frag = document.createDocumentFragment();
     rows.forEach(function (post) { frag.appendChild(cardNode(post)); });
     box.appendChild(frag);
+    state.feeds[reel].cards += rows.length;
   }
 
+  function showError(reel, err) {
+    var box = cardsBox(reel);
+    if (!box) return;
+    box.innerHTML = '<p class="empty">' + esc(err && err.message ? err.message : S.loadError) + '</p>';
+  }
+
+
+
+  function paintTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (tab) {
+      var reel = asReel(tab.getAttribute('data-reel'));
+      var on = reel === state.reel;
+      tab.classList.toggle('is-on', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      var dot = tab.querySelector('.dot');
+      if (dot) dot.hidden = on || !state.dots[reel];
+    });
+    ['kompass', 'cp'].forEach(function (reel) {
+      var feed = document.getElementById('feed-' + reel);
+      if (feed) feed.hidden = reel !== state.reel;
+    });
+  }
+
+  function paintTabLabels() {
+    (state.meta.programs || []).forEach(function (row) {
+      var label = document.querySelector('.tab[data-reel="' + row.id + '"] .tab-label');
+      if (label && row.label) label.textContent = row.label;
+    });
+  }
+
+  function captureScroll() {
+    if (!document.getElementById('post').hidden) return;
+    var feed = state.feeds[state.reel];
+    if (!feed) return;
+    var box = cardsBox(state.reel);
+    feed.scroll = { win: window.scrollY || 0, box: box ? box.scrollTop : 0 };
+  }
+
+  function restoreScroll() {
+    var feed = state.feeds[state.reel];
+    var scroll = (feed && feed.scroll) || { win: 0, box: 0 };
+    window.scrollTo(0, scroll.win || 0);
+    var box = cardsBox(state.reel);
+    if (box) box.scrollTop = scroll.box || 0;
+  }
+
+  // The reel is always in the address so a link and the back button land on
+  // the same reel. The open post is the only other parameter with text in it.
+  function syncUrl(push) {
+    var q = new URLSearchParams();
+    q.set('reel', state.reel);
+    if (state.raw) q.set('q', state.raw);
+    if (state.slug) q.set('p', state.slug);
+    var entry = { reel: state.reel, q: state.raw, slug: state.slug };
+    var url = BASE + '?' + q.toString();
+    if (push) history.pushState(entry, '', url);
+    else history.replaceState(entry, '', url);
+  }
+
+  function ensureQuery(reel) {
+    var feed = state.feeds[reel];
+    if (feed.q !== state.raw) {
+      feed.q = state.raw;
+      resetFeed(reel);
+    }
+  }
+
+  function setReel(reel, opts) {
+    var options = opts || {};
+    var next = asReel(reel);
+    if (next === state.reel) {
+      if (options.mark !== false) markSeen(next);
+      paintTabs();
+      if (options.sync !== false) syncUrl(Boolean(options.push));
+      return paintOther();
+    }
+    captureScroll();
+    state.reel = next;
+    storeReel(next);
+    if (options.mark !== false) markSeen(next);
+    ensureQuery(next);
+    paintTabs();
+    var feed = state.feeds[next];
+    var job = (feed.loaded || feed.loading) ? Promise.resolve() : loadMore(next);
+    checkDot();
+    if (options.sync !== false) syncUrl(Boolean(options.push));
+    return job.then(function () {
+      restoreScroll();
+      return paintOther();
+    });
+  }
+
+  function otherCount(q) {
+    var other = otherReel();
+    return Promise.all(SCOPES.map(function (scope) {
+      return api(feedUrl(other, scope, 0, q, 1)).then(function (data) {
+        return Number(data.total || 0);
+      }).catch(function () { return 0; });
+    })).then(function (values) {
+      return (values[0] || 0) + (values[1] || 0);
+    });
+  }
+
+  // One line above the results when the other reel also has matches.
+  function paintOther() {
+    var node = document.getElementById('otherReel');
+    if (!node) return Promise.resolve();
+    var feed = state.feeds[state.reel];
+    var q = feed ? feed.q : '';
+    if (!q) {
+      node.hidden = true;
+      node.textContent = '';
+      node.removeAttribute('data-reel');
+      return Promise.resolve();
+    }
+    var reelAtAsk = state.reel;
+    var genAtAsk = feed.gen;
+    return otherCount(q).then(function (count) {
+      if (state.reel !== reelAtAsk || state.feeds[reelAtAsk].gen !== genAtAsk) return;
+      if (!count) {
+        node.hidden = true;
+        node.textContent = '';
+        node.removeAttribute('data-reel');
+        return;
+      }
+      var other = otherReel();
+      node.hidden = false;
+      node.setAttribute('data-reel', other);
+      node.textContent = S.moreIn.replace('{n}', String(count)).replace('{reel}', programLabel(other));
+    }).catch(function () { /* leave the line as it is */ });
+  }
+
+  function newestActivity(reel) {
+    return Promise.all(SCOPES.map(function (scope) {
+      return api(feedUrl(reel, scope, 0, '', 1)).then(function (data) {
+        var row = (data.posts || [])[0];
+        return row ? activity(row) : 0;
+      }).catch(function () { return 0; });
+    })).then(function (values) {
+      return Math.max(values[0] || 0, values[1] || 0);
+    });
+  }
+
+  // A dot on the other tab when that reel has a post or update newer than the
+  // last time this device looked at it.
+  function checkDot() {
+    var other = otherReel();
+    var seen = readSeen();
+    var seenAt = Date.parse(seen[other] || '');
+    return newestActivity(other).then(function (newest) {
+      if (!Number.isFinite(seenAt)) {
+        seen[other] = new Date(Math.max(Date.now(), newest)).toISOString();
+        writeSeen(seen);
+        state.dots[other] = false;
+      } else {
+        state.dots[other] = newest > seenAt;
+      }
+      paintTabs();
+    }).catch(function () { /* leave the dot as it is */ });
+  }
+
+  function applySearch(raw) {
+    var text = String(raw == null ? '' : raw);
+    state.raw = text.trim();
+    document.getElementById('clearQ').hidden = !state.raw;
+    var feed = state.feeds[state.reel];
+    if (feed.q === state.raw && feed.loaded) {
+      syncUrl(false);
+      return paintOther();
+    }
+    feed.q = state.raw;
+    resetFeed(state.reel);
+    syncUrl(false);
+    return loadMore(state.reel).then(function () {
+      return paintOther();
+    });
+  }
 
   function labels() {
     return state.lang === 'pt' ? S.pt : null;
@@ -461,60 +690,48 @@
   }
 
 
-  function openPost(slug, push) {
+
+  function openPost(slug, push, opts) {
     if (!slug) return Promise.resolve();
+    var options = opts || {};
+    captureScroll();
     state.slug = slug;
     state.lang = 'en';
     return api('/api/reel/post/' + encodeURIComponent(slug)).then(function (data) {
-      renderPost(data.post || {});
-      syncUrl(push);
+      var post = data.post || {};
+      var reel = asReel(post.program || post.reel || state.reel);
+      if (reel !== state.reel) {
+        state.reel = reel;
+        storeReel(reel);
+        markSeen(reel);
+        ensureQuery(reel);
+        paintTabs();
+        var feed = state.feeds[reel];
+        if (!feed.loaded && !feed.loading) loadMore(reel);
+        checkDot();
+      }
+      renderPost(post);
+      if (options.skipSync !== true) syncUrl(push);
     }).catch(function (err) {
       state.slug = '';
-      document.getElementById('post').hidden = true;
-      document.querySelector('.app').classList.remove('is-post');
-      showError(err);
+      hidePost();
+      showError(state.reel, err);
     });
   }
 
-  function closePost() {
-    state.slug = '';
+  function hidePost() {
     var post = document.getElementById('post');
     post.hidden = true;
     post.innerHTML = '';
     document.querySelector('.app').classList.remove('is-post');
-    syncUrl(false);
   }
 
-  // Only the search text and the open post are in the address. Old links that
-  // carry reel, store, or week land on the same full feed.
-  function syncUrl(push) {
-    var q = new URLSearchParams();
-    if (state.raw) q.set('q', state.raw);
-    if (state.slug) q.set('p', state.slug);
-    var url = BASE + (q.toString() ? '?' + q.toString() : '');
-    var entry = { slug: state.slug };
-    if (push) history.pushState(entry, '', url);
-    else history.replaceState(entry, '', url);
-  }
-
-  var applied = '';
-
-  function applyQuery(raw) {
-    var text = String(raw == null ? '' : raw);
-    var plan = searchPlan(text);
-    state.raw = text.trim();
-    document.getElementById('clearQ').hidden = !state.raw;
-    var sig = plan.program + '\u0000' + plan.q;
-    if (sig === applied) {
-      syncUrl(false);
-      return Promise.resolve();
-    }
-    applied = sig;
-    state.program = plan.program;
-    state.q = plan.q;
-    resetFeed();
+  // Closing a post puts the reader back on that post's reel.
+  function closePost() {
+    state.slug = '';
+    hidePost();
     syncUrl(false);
-    return loadMore();
+    restoreScroll();
   }
 
   function runStoreSearch(store) {
@@ -522,15 +739,22 @@
     if (!value) return Promise.resolve();
     closePost();
     document.getElementById('q').value = value;
-    return applyQuery(value);
+    return applySearch(value);
   }
 
-  function showError(err) {
-    var box = document.getElementById('cards');
-    box.innerHTML = '<p class="empty">' + esc(err && err.message ? err.message : S.loadError) + '</p>';
-  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (tab) {
+    tab.addEventListener('click', function () {
+      setReel(tab.getAttribute('data-reel'), { push: true });
+    });
+  });
 
-  document.getElementById('cards').addEventListener('click', function (event) {
+  document.getElementById('otherReel').addEventListener('click', function (event) {
+    var reel = event.currentTarget.getAttribute('data-reel');
+    if (reel) setReel(reel, { push: true });
+  });
+
+  document.querySelector('.list-col').addEventListener('click', function (event) {
+    if (event.target.closest('#otherReel')) return;
     var chip = event.target.closest('[data-store]');
     if (chip) {
       runStoreSearch(chip.getAttribute('data-store'));
@@ -541,9 +765,9 @@
     openPost(card.getAttribute('data-slug'), true);
   });
 
-  document.getElementById('cards').addEventListener('keydown', function (event) {
+  document.querySelector('.list-col').addEventListener('keydown', function (event) {
     if (event.key !== 'Enter' && event.key !== ' ') return;
-    if (event.target.closest('[data-store]')) return;
+    if (event.target.closest('[data-store]') || event.target.closest('#otherReel')) return;
     var card = event.target.closest('[data-slug]');
     if (!card) return;
     event.preventDefault();
@@ -566,54 +790,75 @@
     document.getElementById('zoom').hidden = true;
   };
 
-
   var searchTimer = 0;
   document.getElementById('q').addEventListener('input', function () {
     clearTimeout(searchTimer);
     var value = document.getElementById('q').value;
-    searchTimer = setTimeout(function () { applyQuery(value); }, 300);
+    searchTimer = setTimeout(function () { applySearch(value); }, 300);
   });
   document.getElementById('q').addEventListener('search', function () {
     clearTimeout(searchTimer);
-    applyQuery(document.getElementById('q').value);
+    applySearch(document.getElementById('q').value);
   });
   document.getElementById('searchForm').addEventListener('submit', function (event) {
     event.preventDefault();
     clearTimeout(searchTimer);
-    applyQuery(document.getElementById('q').value);
+    applySearch(document.getElementById('q').value);
   });
   document.getElementById('clearQ').onclick = function () {
     clearTimeout(searchTimer);
     document.getElementById('q').value = '';
-    applyQuery('').then(function () {
+    applySearch('').then(function () {
       document.getElementById('q').focus();
     });
   };
 
   window.addEventListener('popstate', function () {
     var next = new URLSearchParams(location.search);
+    var reel = next.get('reel');
+    var slug = next.get('p') || '';
     var input = document.getElementById('q');
     input.value = next.get('q') || '';
-    var plan = searchPlan(input.value);
-    if (plan.program !== state.program || plan.q !== state.q) applyQuery(input.value);
-    else {
-      state.raw = input.value.trim();
-      document.getElementById('clearQ').hidden = !state.raw;
+    state.raw = input.value.trim();
+    document.getElementById('clearQ').hidden = !state.raw;
+    var jobs = [];
+    if ((reel === 'kompass' || reel === 'cp') && reel !== state.reel) {
+      captureScroll();
+      state.reel = reel;
+      storeReel(reel);
+      markSeen(reel);
+      ensureQuery(reel);
+      paintTabs();
+      var feed = state.feeds[reel];
+      if (!feed.loaded && !feed.loading) jobs.push(loadMore(reel));
     }
-    var slug = next.get('p') || '';
-    if (slug) openPost(slug, false);
-    else if (state.slug) closePost();
-    else syncUrl(false);
+    state.slug = slug;
+    if (slug) {
+      jobs.push(openPost(slug, false, { skipSync: true }));
+    } else {
+      hidePost();
+      restoreScroll();
+      jobs.push(paintOther());
+    }
+    Promise.all(jobs).then(function () {
+      checkDot();
+    });
   });
 
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
-      if (entries.some(function (entry) { return entry.isIntersecting; })) loadMore();
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        loadMore(entry.target.id.replace('sentinel-', ''));
+      });
     }, { rootMargin: '600px 0px' });
-    observer.observe(document.getElementById('sentinel'));
+    ['kompass', 'cp'].forEach(function (reel) {
+      var sentinel = document.getElementById('sentinel-' + reel);
+      if (sentinel) observer.observe(sentinel);
+    });
   } else {
-    window.addEventListener('scroll', fill);
-    window.addEventListener('resize', fill);
+    window.addEventListener('scroll', function () { fill(state.reel); });
+    window.addEventListener('resize', function () { fill(state.reel); });
   }
 
   document.getElementById('pageTitle').textContent = S.title;
@@ -625,17 +870,32 @@
 
   var initialQ = params.get('q') || '';
   document.getElementById('q').value = initialQ;
+  state.raw = initialQ.trim();
+  document.getElementById('clearQ').hidden = !state.raw;
+
+  var urlReel = params.get('reel');
+  var startReel = urlReel === 'kompass' || urlReel === 'cp' ? urlReel : (storedReel() || 'kompass');
+  state.reel = asReel(startReel);
+  storeReel(state.reel);
+  ensureQuery(state.reel);
+  paintTabs();
+  markSeen(state.reel);
 
   api('/api/reel/meta').then(function (meta) {
     state.meta = meta || {};
+    paintTabLabels();
   }).catch(function () {
     state.meta = { programs: [] };
   }).then(function () {
-    return applyQuery(initialQ);
+    return loadMore(state.reel);
   }).then(function () {
     syncUrl(false);
+    paintOther();
+    checkDot();
     if (state.slug) return openPost(state.slug, false);
     return null;
-  }).catch(showError);
+  }).catch(function (err) {
+    showError(state.reel, err);
+  });
 })();
 

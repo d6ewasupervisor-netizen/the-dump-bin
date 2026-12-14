@@ -4,6 +4,7 @@ window.REEL_STRINGS = {
   searchPlaceholder: 'Store, item, or tracking',
   clear: 'Clear',
   close: 'Close',
+  moreIn: '{n} more in {reel}',
   allStores: 'All stores',
   loading: 'Loading',
   empty: 'Nothing matches.',
