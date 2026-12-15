@@ -305,7 +305,8 @@
     // ── HELPERS ───────────────────────────────────────────────────────────────
     function sizeCanvas(canvas, small) {
       var wrap = canvas.parentElement || container;
-      var w = Math.max(240, Math.floor(wrap.clientWidth || container.clientWidth || 280));
+      var parentW = Math.floor(wrap.clientWidth || container.clientWidth || 0);
+      var w = parentW > 0 ? parentW : 280;
       var h = small
         ? Math.max(90, Math.floor(w * 0.25))
         : Math.max(160, Math.floor(w * 0.44));

@@ -1,5 +1,7 @@
 # Roadmap
 
+- Field app phone layout (2026-12-15): branch `feat/eod-phone-layout`. Phones at 560px and below use the desktop header and a closed side menu. Tablet tabs and the desktop sidebar stay. Publish to `/eod-field-app/` only when Tyson says go.
+
 - Employee Board v2.45 (2026-12-08): Get new requests starts the Oracle pull and polls for the count. Needs Pages and the matching eod-api deploy.
 
 - Employee Board v2.44 (2026-12-08): Time off shows the requested clock and a Shift time field. Create the paid shift uses that start. Needs Pages and the eod-api deploy that stores `run_start_time`.

@@ -684,6 +684,114 @@
     applyNavCollapsed(!document.body.classList.contains('nav-collapsed'));
   }
 
+  const PHONE_NAV_QUERY = '(max-width: 560px)';
+  let phoneNavReady = false;
+  let skipPhoneNavPop = false;
+
+  function phoneNavActive() {
+    return window.matchMedia(PHONE_NAV_QUERY).matches;
+  }
+
+  function syncPhoneNavA11y(open) {
+    const nav = document.getElementById('bottomNav');
+    const btn = document.getElementById('chromeMenuBtn');
+    const backdrop = document.getElementById('phoneNavBackdrop');
+    const phone = phoneNavActive();
+    const shown = !!(phone && open);
+    btn?.setAttribute('aria-expanded', shown ? 'true' : 'false');
+    if (backdrop) backdrop.hidden = !shown;
+    if (!nav) return;
+    if (shown) {
+      nav.setAttribute('role', 'dialog');
+      nav.setAttribute('aria-modal', 'true');
+      nav.removeAttribute('aria-hidden');
+      nav.inert = false;
+      return;
+    }
+    nav.removeAttribute('role');
+    nav.removeAttribute('aria-modal');
+    if (phone) {
+      nav.setAttribute('aria-hidden', 'true');
+      nav.inert = true;
+    } else {
+      nav.removeAttribute('aria-hidden');
+      nav.inert = false;
+    }
+  }
+
+  function closePhoneNav(opts) {
+    const options = opts || {};
+    const wasOpen = document.body.classList.contains('phone-nav-open');
+    document.body.classList.remove('phone-nav-open');
+    const nav = document.getElementById('bottomNav');
+    if (wasOpen) global.EodA11y?.deactivate?.(nav);
+    syncPhoneNavA11y(false);
+    if (!options.fromPop && history.state?.eodPhoneNav) {
+      if (options.replace) {
+        const state = Object.assign({}, history.state);
+        delete state.eodPhoneNav;
+        history.replaceState(Object.keys(state).length ? state : null, '');
+      } else {
+        skipPhoneNavPop = true;
+        history.back();
+      }
+    }
+    if (options.focusPage) {
+      setTimeout(() => {
+        document.getElementById('appMount')?.focus?.({ preventScroll: true });
+      }, 30);
+    }
+  }
+
+  function openPhoneNav() {
+    if (!phoneNavActive()) return;
+    const nav = document.getElementById('bottomNav');
+    document.body.classList.add('phone-nav-open');
+    syncPhoneNavA11y(true);
+    if (!history.state?.eodPhoneNav) {
+      history.pushState(Object.assign({}, history.state, { eodPhoneNav: 1 }), '');
+    }
+    global.EodA11y?.activate?.(nav);
+    nav?.querySelector?.('button[data-nav]:not([hidden])')?.focus?.({ preventScroll: true });
+  }
+
+  function togglePhoneNav() {
+    if (document.body.classList.contains('phone-nav-open')) closePhoneNav();
+    else openPhoneNav();
+  }
+
+  function setupPhoneNav() {
+    if (phoneNavReady) return;
+    phoneNavReady = true;
+    syncPhoneNavA11y(false);
+    document.getElementById('chromeMenuBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      togglePhoneNav();
+    });
+    document.getElementById('phoneNavBackdrop')?.addEventListener('click', () => closePhoneNav());
+    document.getElementById('bottomNav')?.addEventListener('eod-dialog-escape', () => closePhoneNav());
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !document.body.classList.contains('phone-nav-open')) return;
+      event.preventDefault();
+      closePhoneNav();
+    });
+    window.addEventListener('popstate', () => {
+      if (skipPhoneNavPop) {
+        skipPhoneNavPop = false;
+        return;
+      }
+      if (document.body.classList.contains('phone-nav-open')) closePhoneNav({ fromPop: true });
+    });
+    const query = window.matchMedia(PHONE_NAV_QUERY);
+    const onChange = () => {
+      if (!phoneNavActive()) closePhoneNav();
+      else syncPhoneNavA11y(document.body.classList.contains('phone-nav-open'));
+    };
+    if (query.addEventListener) query.addEventListener('change', onChange);
+    else query.addListener(onChange);
+  }
+
   function bindNav() {
     document.querySelectorAll('[data-nav], [data-open-sign-in]').forEach((btn) => {
       if (btn.dataset.navBound === '1') return;
@@ -697,12 +805,20 @@
         }
         const nav = btn.getAttribute('data-nav');
         if (nav === 'more') {
+          if (phoneNavActive()) {
+            togglePhoneNav();
+            return;
+          }
           openMoreMenu();
           return;
         }
         if (btn.hasAttribute('data-open-eod-board')) {
+          if (phoneNavActive()) closePhoneNav({ replace: true });
           openEodBoard();
           return;
+        }
+        if (phoneNavActive() && document.body.classList.contains('phone-nav-open')) {
+          closePhoneNav({ replace: true, focusPage: true });
         }
         dismissOverlays();
         if (global.EodRouter?.go) global.EodRouter.go(nav);
@@ -712,6 +828,7 @@
 
   function init() {
     bindNav();
+    setupPhoneNav();
     let collapsed = false;
     try { collapsed = localStorage.getItem(NAV_COLLAPSE_KEY) === '1'; } catch (_) {}
     applyNavCollapsed(collapsed);
@@ -891,6 +1008,9 @@
     goOverlayBack,
     paintOverlayBack,
     dismissOverlays,
+    openPhoneNav,
+    closePhoneNav,
   };
   bindNav();
+  setupPhoneNav();
 })(typeof window !== 'undefined' ? window : globalThis);

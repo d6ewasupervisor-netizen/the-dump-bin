@@ -974,7 +974,8 @@
 
     function size() {
       const wrap = canvas.parentElement;
-      const w = Math.max(240, Math.floor(wrap?.clientWidth || canvas.clientWidth || 280));
+      const parentW = Math.floor(wrap?.clientWidth || canvas.clientWidth || 0);
+      const w = parentW > 0 ? parentW : 280;
       const h = Math.max(160, Math.floor(canvas.clientHeight || 200));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(w * dpr);

@@ -1795,6 +1795,7 @@ body.role-admin .ds-row-catnum {
 .pill.ok { background: #065f46; color: #a7f3d0; }
 .pill.warn { background: #78350f; color: #fde68a; }
 .pill.bad { background: #7f1d1d; color: #fecaca; }
+#chromeGate[hidden] { display: none !important; }
 
 .photo-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px;
@@ -2354,7 +2355,7 @@ body.role-admin .ds-row-catnum {
 }
 .esi-font-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 6px;
   margin-bottom: 10px;
 }
@@ -2368,6 +2369,8 @@ body.role-admin .ds-row-catnum {
   font-size: 20px;
   text-align: center;
   min-height: 52px;
+  min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4200,3 +4203,248 @@ button:not(:disabled):active,
 .set-bay-count-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .set-bay-count-row.is-missing { opacity: 0.85; }
 .set-bay-count-card { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Phone drawer. 561px and up keeps the bottom tabs. 768px and up keeps the sidebar.
+   The drawer is absolute inside the visual-viewport frame, not position:fixed,
+   so iOS does not pin it to the layout viewport. */
+.chrome-menu-btn,
+.phone-nav-backdrop { display: none; }
+.bottom-nav [data-slot="force-live"] { display: none !important; }
+.eod-qr-preview,
+.eod-qr-full {
+  height: auto;
+  max-width: 100%;
+  margin: 8px auto;
+  background: #fff;
+}
+.eod-qr-preview:not([hidden]) { display: block; width: min(220px, 100%); }
+.eod-qr-full { display: block; width: 100%; max-width: 280px; }
+.ss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--heading);
+}
+.ss-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch);
+  font-weight: 400;
+}
+.ss-pair,
+.ss-times {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+.ss-emp {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.ss-emp [data-ss-sig="emp"],
+.ss-emp .btn { grid-column: 1 / -1; }
+.ss-check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 8px 0;
+  min-width: 0;
+  min-height: var(--touch);
+}
+.ss-check input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; }
+#storeSupportCard { container-type: inline-size; min-width: 0; }
+#storeSupportCard p { overflow-wrap: anywhere; }
+@container (max-width: 300px) {
+  .ss-pair,
+  .ss-times { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  :root { --nav-h: 0px; }
+  .chrome-menu-btn {
+    display: inline-flex;
+    appearance: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--chrome-bg);
+    color: var(--text);
+  }
+  .chrome-menu-bars,
+  .chrome-menu-bars::before,
+  .chrome-menu-bars::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .chrome-menu-bars { position: relative; }
+  .chrome-menu-bars::before,
+  .chrome-menu-bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .chrome-menu-bars::before { top: -6px; }
+  .chrome-menu-bars::after { top: 6px; }
+  .app-shell {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  #appChrome {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto minmax(0, 42vw);
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 2px;
+    padding: 6px 8px;
+  }
+  #appChrome .chrome-row-top,
+  #appChrome .chrome-store-stack { display: contents; }
+  #chromeMenuBtn { grid-column: 1; grid-row: 1; }
+  #chromeStore { grid-column: 2; grid-row: 1; min-width: 0; }
+  #chromeScanBtn { grid-column: 3; grid-row: 1; }
+  #chromeWorkflow { grid-column: 4; grid-row: 1; min-width: 0; margin-left: 0; }
+  #chromeGate:not([hidden]) { grid-column: 1 / -1; grid-row: 2; width: max-content; }
+  #chromeMeta { grid-column: 1 / -1; grid-row: 2; }
+  #appChrome:has(#chromeGate:not([hidden])) #chromeMeta { grid-row: 3; }
+  #chromeConn { grid-column: 1 / -1; grid-row: 3; }
+  #appChrome:has(#chromeGate:not([hidden])) #chromeConn { grid-row: 4; }
+  #appChrome .chrome-meta,
+  #appChrome .chrome-scan-label,
+  #appChrome .conn-label,
+  #appChrome .eod-signed-in,
+  #appChrome .chrome-next-label,
+  #appChrome #themeCycleBtn { display: inline-flex; }
+  #appChrome .chrome-meta {
+    display: block;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #appChrome .chrome-scan-btn,
+  #appChrome .chrome-next {
+    width: auto;
+    max-width: none;
+    min-width: 44px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  #appChrome .chrome-next { max-width: 42vw; }
+  #appChrome .chrome-next-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #appChrome .chrome-conn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    width: 100%;
+    margin: 0;
+  }
+  #appChrome .conn-dot { width: auto; min-width: 44px; padding: 0 8px; gap: 4px; }
+  #appChrome .eod-signed-in { max-width: 100%; }
+  #appMount {
+    padding: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .card,
+  .btn-row,
+  #storeSupportCard,
+  #eodPicQrCard { min-width: 0; max-width: 100%; }
+  .card { padding: 10px; }
+  #sectionNavHost { padding: 0 8px calc(8px + var(--safe-b)); }
+  .phone-nav-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 55;
+    border: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.45);
+  }
+  .phone-nav-backdrop[hidden] { display: none !important; }
+  .bottom-nav {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    width: min(240px, 86vw);
+    max-width: 86vw;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-top: 0;
+    border-right: 1px solid var(--border);
+    padding: 12px 12px calc(12px + var(--safe-b));
+    transform: translateX(-105%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  body.phone-nav-open .bottom-nav {
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .bottom-nav [data-slot="extra"] { display: flex; }
+  .bottom-nav [data-slot="phone-more"] { display: none !important; }
+  body.role-admin .bottom-nav [data-slot="force-live"],
+  body.role-supervisor .bottom-nav [data-slot="force-live"] { display: flex !important; }
+  .bottom-nav button[data-nav],
+  .bottom-nav #navOverlayBack {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    flex: 0 0 auto;
+  }
+  .bottom-nav .nav-label {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  #eodPicQrImg.eod-qr-preview { width: min(160px, 100%); }
+  #eodPicQrCard .btn-row { flex-wrap: nowrap; }
+  #eodPicQrCard .btn-row .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 13px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .esi-tab { min-height: 44px; min-width: 0; }
+  .esi-draw-canvas,
+  .esi-type-preview-wrap,
+  .dept-sig-pad-wrap { max-width: 100%; }
+  .esi-draw-canvas { min-height: 140px; }
+}

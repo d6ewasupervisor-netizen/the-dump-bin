@@ -21,15 +21,21 @@
     };
   }
 
+  function fieldHtml(label, name, attrs) {
+    return `<label class="ss-field">${esc(label)}<input data-ss="${name}" type="text" ${attrs || ''}></label>`;
+  }
+
   function rowHtml(index) {
     return `<div class="ss-emp" data-emp="${index}">
-      <label>Employee name <input data-ss="name" type="text" autocomplete="name"></label>
-      <label>Tasks performed <input data-ss="tasks" type="text"></label>
+      <div class="ss-pair">
+        ${fieldHtml('Employee name', 'name', 'autocomplete="name"')}
+        ${fieldHtml('Tasks performed', 'tasks', '')}
+      </div>
       <div class="ss-times">
-        <label>Clock in <input data-ss="clockIn" type="text" inputmode="text"></label>
-        <label>Lunch out <input data-ss="lunchOut" type="text"></label>
-        <label>Lunch in <input data-ss="lunchIn" type="text"></label>
-        <label>Clock out <input data-ss="clockOut" type="text"></label>
+        ${fieldHtml('Clock in', 'clockIn', 'inputmode="text"')}
+        ${fieldHtml('Lunch out', 'lunchOut', '')}
+        ${fieldHtml('Lunch in', 'lunchIn', '')}
+        ${fieldHtml('Clock out', 'clockOut', '')}
       </div>
       <div data-ss-sig="emp"></div>
       <button type="button" class="btn btn-secondary" data-ss-remove>Remove</button>
@@ -61,12 +67,6 @@
       host.innerHTML = '';
       return;
     }
-    if (!document.getElementById('ss-signoff-css')) {
-      const css = document.createElement('style');
-      css.id = 'ss-signoff-css';
-      css.textContent = '.ss-times{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ss-emp{margin-top:12px;padding-top:12px;border-top:1px solid #d5deea}.ss-check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}';
-      document.head.appendChild(css);
-    }
     const lines = logic.LINES.map((line) => `<p>${esc(line)}</p>`).join('');
     const checks = logic.CHECKLIST.map((item, i) => (
       `<label class="ss-check"><input type="checkbox" data-ss-check value="${esc(item)}"> ${esc(item)}</label>`
@@ -79,7 +79,7 @@
       <div id="ssEmps">${rowHtml(0)}</div>
       <button type="button" class="btn btn-secondary" id="ssAdd">Add employee</button>
       <h3>Person in charge</h3>
-      <label>PIC printed name <input id="ssPicName" type="text" autocomplete="name"></label>
+      <label class="ss-field">PIC printed name <input id="ssPicName" type="text" autocomplete="name"></label>
       <div id="ssPicSig"></div>
       <button type="button" class="btn btn-primary" id="ssSave">Save sign-off</button>
       <p id="ssStatus" class="muted"></p>
