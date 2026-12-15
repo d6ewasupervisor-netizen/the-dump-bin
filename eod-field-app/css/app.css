@@ -4208,7 +4208,8 @@ button:not(:disabled):active,
    The drawer is absolute inside the visual-viewport frame, not position:fixed,
    so iOS does not pin it to the layout viewport. */
 .chrome-menu-btn,
-.phone-nav-backdrop { display: none; }
+.phone-nav-backdrop,
+.phone-nav-back { display: none; }
 .bottom-nav [data-slot="force-live"] { display: none !important; }
 .eod-qr-preview,
 .eod-qr-full {
@@ -4420,6 +4421,28 @@ button:not(:disabled):active,
     visibility: visible;
     pointer-events: auto;
   }
+  #bottomNav #phoneNavBack {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    margin: 0 0 8px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #12151a;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  [data-theme="light"] #bottomNav #phoneNavBack { color: #fff; }
+  #bottomNav #phoneNavBack .phone-nav-back-arrow { font-size: 22px; line-height: 1; }
   .bottom-nav [data-slot="extra"] { display: flex; }
   .bottom-nav [data-slot="phone-more"] { display: none !important; }
   body.role-admin .bottom-nav [data-slot="force-live"],

@@ -752,7 +752,8 @@
       history.pushState(Object.assign({}, history.state, { eodPhoneNav: 1 }), '');
     }
     global.EodA11y?.activate?.(nav);
-    nav?.querySelector?.('button[data-nav]:not([hidden])')?.focus?.({ preventScroll: true });
+    (nav?.querySelector?.('#phoneNavBack') || nav?.querySelector?.('button[data-nav]:not([hidden])'))
+      ?.focus?.({ preventScroll: true });
   }
 
   function togglePhoneNav() {
@@ -768,6 +769,11 @@
       e.preventDefault();
       e.stopPropagation();
       togglePhoneNav();
+    });
+    document.getElementById('phoneNavBack')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closePhoneNav();
     });
     document.getElementById('phoneNavBackdrop')?.addEventListener('click', () => closePhoneNav());
     document.getElementById('bottomNav')?.addEventListener('eod-dialog-escape', () => closePhoneNav());

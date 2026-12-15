@@ -178,6 +178,16 @@ async function runPhoneLayout(browser, origin) {
   for (const name of ['Visit', 'Categories', 'Signatures', 'Send', 'Crew']) {
     if (!opened.labels.includes(name)) fail('phone drawer open', { missing: name, opened });
   }
+  const back = drawer.locator('#phoneNavBack');
+  const backBox = await back.boundingBox();
+  if (!backBox || backBox.height < 44 || backBox.width < 120) fail('phone drawer back', backBox);
+  await back.click();
+  await drawer.waitForTimeout(50);
+  if (await drawer.evaluate(() => document.body.classList.contains('phone-nav-open'))) {
+    fail('phone drawer back', { open: true });
+  }
+  await menu.click();
+  await drawer.waitForTimeout(50);
   await drawer.keyboard.press('Escape');
   await drawer.waitForTimeout(50);
   const escaped = await drawer.evaluate(() => ({

@@ -1,3 +1,7 @@
+## 2026-12-15 — Phone menu Back
+
+The phone side menu has a Back button at the top. It closes the menu. Version 3.5.55 is the live pilot.
+
 ## 2026-12-15 — Phone header uses words
 
 On a phone, Scan and the current step in the top bar are words. The barcode icon and the step icon stay off that row. The menu button stays. Version 3.5.54 is the live pilot.
