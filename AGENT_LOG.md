@@ -1,3 +1,7 @@
+## 2026-12-15 — Phone header uses words
+
+On a phone, Scan and the current step in the top bar are words. The barcode icon and the step icon stay off that row. The menu button stays. Version on this branch is 3.5.54.
+
 ## 2026-12-15 — Field app phone layout
 
 Phones at 560px and below get the desktop header and a side menu that starts closed. The menu, store, Scan, and current step are on the first row. The date, theme, PROD, SI, and version are on the second. The drawer uses the same icons and labels as the sidebar, including the role limits, and it closes on a choice, a tap outside, Back, or Escape. Categories, Top, and Send stay at the bottom above the phone's safe area. Store Support labels sit above the fields, paired fields can shrink, and they stack when the card is under 300px. The Daily PIC QR preview is smaller, the three actions stay on one row, and Show QR remains the large code. 561px through 767px still uses the bottom tabs. 768px and up still uses the sidebar. This is `feat/eod-phone-layout` at 3.5.53 and is not on `/eod-field-app/` yet.

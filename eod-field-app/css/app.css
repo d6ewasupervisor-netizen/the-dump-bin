@@ -4345,8 +4345,17 @@ button:not(:disabled):active,
     width: auto;
     max-width: none;
     min-width: 44px;
-    padding: 0 8px;
-    gap: 4px;
+    padding: 0 12px;
+    gap: 0;
+  }
+  #appChrome .chrome-scan-ico,
+  #appChrome .chrome-next-ico { display: none; }
+  #appChrome .chrome-scan-label,
+  #appChrome .chrome-next-label {
+    display: inline;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
   }
   #appChrome .chrome-next { max-width: 42vw; }
   #appChrome .chrome-next-label {
