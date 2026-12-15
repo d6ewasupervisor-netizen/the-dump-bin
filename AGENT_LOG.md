@@ -1,6 +1,6 @@
 ## 2026-12-15 — Phone header uses words
 
-On a phone, Scan and the current step in the top bar are words. The barcode icon and the step icon stay off that row. The menu button stays. Version on this branch is 3.5.54.
+On a phone, Scan and the current step in the top bar are words. The barcode icon and the step icon stay off that row. The menu button stays. Version 3.5.54 is the live pilot.
 
 ## 2026-12-15 — Field app phone layout
 

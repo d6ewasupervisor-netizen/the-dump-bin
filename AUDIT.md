@@ -1,6 +1,6 @@
 # Audit
 
-Field app phone layout (2026-12-15, not published). At 560px and below, `#chromeMenuBtn` opens `#bottomNav` as a left drawer inside the visual-viewport frame. It starts closed, lists the desktop destinations, and closes on a choice, the backdrop, Back, or Escape. Sent EODs stays on that drawer only for an admin or supervisor. The header is two rows: menu, store, Scan, and the current step, then the date, theme, PROD, SI, and version. Store Support fields use `minmax(0, 1fr)` and stack under 300px. The card QR is smaller. Show QR stays large and inside the dialog. From 561px to 767px the bottom tabs stay. At 768px and up the sidebar stays. Open: Pages publish.
+Field app phone layout (2026-12-15, 3.5.54, live pilot). At 560px and below, `#chromeMenuBtn` opens `#bottomNav` as a left drawer inside the visual-viewport frame. It starts closed, lists the desktop destinations, and closes on a choice, the backdrop, Back, or Escape. Sent EODs stays on that drawer only for an admin or supervisor. The header is two rows: menu, store, Scan, and the current step as words, then the date, theme, PROD, SI, and version. Store Support fields use `minmax(0, 1fr)` and stack under 300px. The card QR is smaller. Show QR stays large and inside the dialog. From 561px to 767px the bottom tabs stay. At 768px and up the sidebar stays.
 
 Employee Board v2.45 (2026-12-08). Get new requests posts `/api/pto/pull`, then polls `/api/pto/pull/:runId` every 2 seconds without the busy mark. A missing run says to try again. Cache key is `welcome-letter-board.js?v=2.45`.
 

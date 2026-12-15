@@ -1,6 +1,6 @@
 # Roadmap
 
-- Field app phone layout (2026-12-15): branch `feat/eod-phone-layout`. Phones at 560px and below use the desktop header and a closed side menu. Tablet tabs and the desktop sidebar stay. Publish to `/eod-field-app/` only when Tyson says go.
+- Field app phone layout (2026-12-15): 3.5.54 is the live pilot. A phone already open needs a long-press on the version badge until it reads v3.5.54.
 
 - Employee Board v2.45 (2026-12-08): Get new requests starts the Oracle pull and polls for the count. Needs Pages and the matching eod-api deploy.
 
