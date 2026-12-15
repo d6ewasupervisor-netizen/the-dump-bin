@@ -1,6 +1,6 @@
 # Roadmap
 
-- Field app phone layout (2026-12-15): 3.5.55 is the live pilot. A phone already open needs a long-press on the version badge until it reads v3.5.55.
+- Field app phone layout (2026-12-15): 3.5.56 is the live pilot. A phone already open needs a long-press on the version badge until it reads v3.5.56.
 
 - Employee Board v2.45 (2026-12-08): Get new requests starts the Oracle pull and polls for the count. Needs Pages and the matching eod-api deploy.
 

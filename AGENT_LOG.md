@@ -1,3 +1,7 @@
+## 2026-12-15 — Phone menu Back is one row
+
+The phone menu Back button stays 44px tall. It no longer grows to fill the menu. Version 3.5.56 is the live pilot.
+
 ## 2026-12-15 — Phone menu Back
 
 The phone side menu has a Back button at the top. It closes the menu. Version 3.5.55 is the live pilot.

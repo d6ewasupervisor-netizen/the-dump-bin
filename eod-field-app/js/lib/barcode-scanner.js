@@ -1,4 +1,4 @@
-/* Native BarcodeDetector + html5-qrcode fallback. All common retail formats. 3.5.55 */
+/* Native BarcodeDetector + html5-qrcode fallback. All common retail formats. 3.5.56 */
 (function (global) {
   'use strict';
 
